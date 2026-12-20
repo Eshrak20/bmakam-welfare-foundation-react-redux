@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.bmakam.org/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/bn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/about" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/about" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/bn/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/about" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/about" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/en/programs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/programs" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/programs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/programs" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/bn/programs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/programs" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/programs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/programs" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/en/initiatives</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/initiatives" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/initiatives" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/initiatives" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/bn/initiatives</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/initiatives" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/initiatives" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/initiatives" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/en/get-involved</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/get-involved" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/get-involved" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/get-involved" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/bn/get-involved</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/get-involved" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/get-involved" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/get-involved" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/en/impact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/impact" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/impact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/impact" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/bn/impact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/impact" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/impact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/impact" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/contact" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/contact" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/bn/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/contact" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/contact" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/en/donation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/donation" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/donation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/donation" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/bn/donation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/donation" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/donation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/donation" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/privacy" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/bn/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/privacy" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/en/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/terms" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/terms" />
+  </url>
+  <url>
+    <loc>https://www.bmakam.org/bn/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bmakam.org/en/terms" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://www.bmakam.org/bn/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bmakam.org/en/terms" />
+  </url>
+</urlset>

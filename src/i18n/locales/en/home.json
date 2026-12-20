@@ -1,0 +1,32 @@
+{
+  "hero":{"title":"B-MAKAM Welfare Foundation","tagline":"Build a Better Tomorrow","mission":"Improving lives through healthcare, education, humanitarian support and sustainable community development."},
+  "sections":{"programs":"Development Programs","initiatives":"Proposed Initiatives","support":"Why Support Us","donations":"Donation Opportunities","impact":"Our Impact","contact":"Contact Us","about":"About the Foundation"},
+  "aboutText":"B-MAKAM Welfare Foundation is a nonprofit, nonpolitical, private, voluntary and charitable organization dedicated to lasting community well-being.",
+  "supportItems":{"trust":"Transparent approach","community":"Community focused","sustainable":"Sustainable programs","inclusive":"Inclusive service"},
+  "impactHeading":"Verified impact information",
+  "impactText":"Verified information about activities and reports will be published as our work progresses.",
+  "ctaTitle":"Help build a better tomorrow",
+  "ctaText":"Explore ways to contribute, volunteer or connect with B-MAKAM Welfare Foundation.",
+  "programs":{"healthcare":{"title":"Healthcare & Wellness","description":"Community-oriented healthcare and wellness support, guided by qualified professionals and relevant approvals."},"education":{"title":"Education for All","description":"Inclusive education initiatives supporting learning, skills and opportunity."},"humanitarian":{"title":"Humanitarian & Charitable Support","description":"Compassionate assistance for people facing hardship and urgent need."},"hr":{"title":"Human Resource Development","description":"Training and development programs that strengthen knowledge and capability."},"environment":{"title":"Environment & Renewable Energy","description":"Environmental awareness and sustainable resource initiatives."},"research":{"title":"Research, Science & Technology","description":"Responsible research and technology initiatives that serve communities."},"culture":{"title":"Islamic Education & Cultural Heritage","description":"Education and cultural activities that preserve values and heritage."}},
+  "initiatives":{"treatment":{"title":"B-MAKAM Natural Specialized Treatment Centre","description":"A proposed treatment centre. Healthcare implementation remains subject to qualified professionals, evidence-based standards and relevant approvals."},"hospital":{"title":"B-MAKAM Natural Specialized Hospital & Research Institute","description":"A proposed hospital and research institute, not an operational facility."},"hr":{"title":"Human Resource Development & Management Institute","description":"A proposed institute for structured education and professional development."},"medical":{"title":"B-MAKAM Medical City","description":"A proposed integrated healthcare and community development concept."},"resort":{"title":"B-MAKAM Resort & Agro Industry","description":"A proposed resort and agro-industry initiative supporting sustainable enterprise."},"enterprise":{"title":"Entrepreneurship, Agriculture & Export Development","description":"A proposed program for enterprise, agriculture and responsible export development."}},
+  "donations":{"general":{"title":"General Welfare","description":"Support overall foundation activities and community priorities."},"healthcare":{"title":"Healthcare","description":"Support ethical, approved and professionally guided healthcare initiatives."},"education":{"title":"Education & Scholarship","description":"Help expand access to learning and scholarships."},"relief":{"title":"Humanitarian Relief","description":"Support assistance for people affected by hardship."},"food":{"title":"Food & Nutrition Support","description":"Contribute to essential food and nutrition efforts."},"children":{"title":"Orphan & Disadvantaged Children","description":"Support programs for vulnerable children."},"hr":{"title":"Human Resource Development","description":"Invest in training and practical skills."},"research":{"title":"Research & Innovation","description":"Support responsible, beneficial research initiatives."},"environment":{"title":"Environment & Renewable Energy","description":"Support sustainable environmental action."},"institution":{"title":"Institutional Development","description":"Help strengthen foundation systems and capacity."}},
+  "pages":{"about":{"title":"About Us","vision":"Our Vision","mission":"Our Mission","visionText":"A caring, capable and sustainable society where communities can thrive.","missionText":"Improve lives through ethical, inclusive and community-led development."},"involved":{"title":"Get Involved","volunteer":"Volunteer","partner":"Partner with Us","inquiry":"Send an inquiry"},"impact":{"heading":"Our Impact","description":"Verified information will be published as activities and reports become available."},"contact":{"title":"Contact Us","notice":"Send a local browser submission"},"privacy":"Privacy Policy","terms":"Terms & Conditions","programs":"Our Programs","initiatives":"Our Initiatives"},
+  "redesign": {
+    "heroFirst": "Give with purpose.",
+    "heroSecond": "Help change lives.",
+    "quickGive": "Quick donation",
+    "quickIntro": "Choose a cause to support.",
+    "continue": "Continue",
+    "campaigns": "Causes you can support",
+    "campaignIntro": "Help expand access to education, respond to hardship, and support community welfare.",
+    "allFunds": "View all funds",
+    "supportFund": "Support this cause",
+    "bank": "Bank transfer",
+    "paymentIntro": "Choose a bank transfer or bKash to give.",
+    "inquiry": "Donation inquiry",
+    "selectCategory": "Select a category",
+    "selected": "Your selected donation",
+    "invalidAmount": "Enter a positive whole amount in taka.",
+    "proposed": "Proposed initiative"
+  }
+}

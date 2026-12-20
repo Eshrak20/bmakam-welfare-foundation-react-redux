@@ -1,0 +1,13 @@
+.page-intro {
+  padding-block: 54px;
+  background: #103e30;
+  color: #fff;
+}
+
+.page-intro h1 {
+  font: 500 clamp(2.55rem, 6vw, 4.4rem)/1.1 Georgia, "Noto Sans Bengali", serif;
+  color: inherit;
+  margin-bottom: 12px;
+}
+
+.page-intro p { color: #e3eee5; }

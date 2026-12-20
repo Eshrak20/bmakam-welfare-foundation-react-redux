@@ -1,0 +1,28 @@
+{
+  "name": "B-MAKAM Welfare Foundation",
+  "nameBn": "বি-মাকাম ওয়েলফেয়ার ফাউন্ডেশন",
+  "tagline": "Build a Better Tomorrow",
+  "taglineBn": "একটি উন্নত আগামীর প্রত্যয়ে",
+  "description": "B-MAKAM Welfare Foundation is a nonprofit, nonpolitical, private, voluntary and charitable organization dedicated to improving lives through healthcare, education, humanitarian assistance, human resource development, environmental sustainability, research and community development.",
+  "phone": "+8801700809622",
+  "email": "bmakamwelfare@gmail.com",
+  "website": "https://www.bmakam.org",
+  "address": "74, Sher Shah Suri Road, Mohammadpur, Dhaka, Bangladesh",
+  "footer": {
+    "logo": "/images/Logobmakamwelfare.jpeg",
+    "about": "B-MAKAM Welfare Foundation is a nonprofit organization working to improve lives through healthcare, education, humanitarian support, and sustainable community development.",
+    "aboutBn": "বি-মাকাম ওয়েলফেয়ার ফাউন্ডেশন একটি অলাভজনক প্রতিষ্ঠান, যা স্বাস্থ্যসেবা, শিক্ষা, মানবিক সহায়তা এবং টেকসই কমিউনিটি উন্নয়নের মাধ্যমে মানুষের জীবনমান উন্নয়নে কাজ করে।",
+    "mission": "Together, we can build a healthier, more equitable future for every community.",
+    "missionBn": "একসাথে আমরা প্রতিটি কমিউনিটির জন্য আরও সুস্থ ও ন্যায়ভিত্তিক ভবিষ্যৎ গড়তে পারি।",
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "https://www.facebook.com/search/top?q=B-MAKAM%20Welfare%20Foundation"
+      },
+      {
+        "platform": "youtube",
+        "url": "https://www.youtube.com/results?search_query=B-MAKAM+Welfare+Foundation"
+      }
+    ]
+  }
+}

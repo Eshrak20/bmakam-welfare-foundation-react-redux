@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "B-MAKAM Welfare Foundation",
+  "lang": "en",
+  "short_name": "B-MAKAM",
+  "description": "Community-led healthcare, education, humanitarian assistance and sustainable development in Bangladesh.",
+  "start_url": "/en/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#ffffff",
+  "theme_color": "#155C43",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

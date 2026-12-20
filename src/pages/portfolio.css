@@ -1,0 +1,23 @@
+.portfolio-page { min-height: 100%; background: #f7faf6; color: #123e30; }
+.portfolio-container { width: min(1080px, calc(100% - 32px)); margin-inline: auto; }
+.portfolio-hero { padding: 78px 0 64px; background: linear-gradient(135deg, #0e4937, #1b7657 60%, #d6e8cf); color: #fff; }
+.portfolio-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #f2d792; font-size: .78rem; font-weight: 700; letter-spacing: .12em; }
+.portfolio-hero h1 { margin: 16px 0 8px; color: inherit; font-family: Georgia, serif; font-size: clamp(2.4rem, 6vw, 5rem); }
+.portfolio-hero p { font-family: UbuntuSans, Bornomala, sans-serif; font-size: 1.3rem; }
+.portfolio-language-toggle { display: inline-flex; gap: 5px; margin-top: 28px; padding: 5px; border: 1px solid #ffffff44; border-radius: 999px; background: #ffffff15; }
+.portfolio-language-toggle button { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 7px 14px; border: 0; border-radius: 999px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+.portfolio-language-toggle button.active { background: #fff; color: #15563f; }
+.portfolio-sections { display: grid; gap: 14px; padding-block: 38px 52px; }
+.portfolio-section { overflow: hidden; border: 1px solid #dbe8dc; border-radius: 16px; background: #fff; box-shadow: 0 8px 28px #1d60420b; }
+.portfolio-section__toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 22px; border: 0; background: transparent; color: #123e30; text-align: left; cursor: pointer; }
+.portfolio-section__toggle span { display: grid; gap: 5px; }
+.portfolio-section__toggle small { color: #af7923; font-size: .68rem; font-weight: 800; letter-spacing: .1em; }
+.portfolio-section__toggle strong { font-size: 1.12rem; }
+.portfolio-section__toggle svg { transition: transform .25s ease; }
+.portfolio-section__toggle svg.rotate { transform: rotate(180deg); }
+.portfolio-section__body { padding: 0 22px 24px; color: #465d53; line-height: 1.8; }
+.portfolio-section__body p { margin-top: 10px; }
+.portfolio-bangla { font-family: UbuntuSans, Bornomala, sans-serif; font-size: 1rem; }
+.portfolio-english-copy { max-width: 760px; font-size: 1.08rem; }
+.portfolio-source { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 18px; color: #657a70; font-size: .78rem; }
+@media (max-width: 640px) { .portfolio-hero { padding: 52px 0 42px; } .portfolio-section__toggle { padding: 17px; } .portfolio-section__body { padding: 0 17px 20px; } }

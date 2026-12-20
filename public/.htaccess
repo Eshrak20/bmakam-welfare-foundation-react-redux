@@ -1,0 +1,24 @@
+RewriteEngine On
+RewriteBase /
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^(?:assets|amp|data|images)/ - [R=404,L]
+RewriteRule ^(?:robots\.txt|sitemap\.xml|feed\.xml|manifest\.webmanifest|service-worker\.js)$ - [R=404,L]
+RewriteRule ^ index.html [L]
+
+<IfModule mod_headers.c>
+  <Files "service-worker.js">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Service-Worker-Allowed "/"
+  </Files>
+  <FilesMatch "^(index\.html|manifest\.webmanifest|robots\.txt|sitemap\.xml|feed\.xml)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>

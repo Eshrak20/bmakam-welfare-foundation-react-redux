@@ -1,0 +1,88 @@
+
+:root {
+  /* ========================================
+     BRAND COLORS
+  ======================================== */
+  --primary: #155c43;
+  --primary-foreground: #ffffff;
+
+  --primary-dark: #103f30;
+  --primary-light: #e8f0eb;
+
+  --secondary: #e8f0eb;
+  --secondary-foreground: #155c43;
+
+  /* ========================================
+     ACCENT COLORS
+  ======================================== */
+  --accent: #d5a83d;
+  --accent-foreground: #24332b;
+
+  --accent-light: #f8f0dc;
+
+  /* ========================================
+     BACKGROUND & TEXT
+  ======================================== */
+  --background: #f7f8f5;
+  --foreground: #24332b;
+
+  --card: #ffffff;
+  --card-foreground: #24332b;
+
+  --popover: #ffffff;
+  --popover-foreground: #24332b;
+
+  --muted: #edf1ed;
+  --muted-foreground: #66736a;
+
+  /* ========================================
+     BORDERS & INPUTS
+  ======================================== */
+  --border: #dde5de;
+  --input: #dde5de;
+  --ring: #155c43;
+
+  /* ========================================
+     STATUS COLORS
+  ======================================== */
+  --success: #16834a;
+  --success-foreground: #ffffff;
+
+  --warning: #d5a83d;
+  --warning-foreground: #24332b;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --info: #2563eb;
+  --info-foreground: #ffffff;
+
+  /* ========================================
+     WEBSITE SECTIONS
+  ======================================== */
+  --hero-background: #103f30;
+  --hero-foreground: #ffffff;
+
+  --footer-background: #103f30;
+  --footer-foreground: #ffffff;
+
+  --section-background: #ffffff;
+  --section-muted: #f0f4f0;
+
+  /* ========================================
+     EFFECTS
+  ======================================== */
+  --shadow-sm: 0 2px 8px rgba(16, 63, 48, 0.05);
+  --shadow-md: 0 8px 24px rgba(16, 63, 48, 0.08);
+  --shadow-lg: 0 16px 40px rgba(16, 63, 48, 0.12);
+
+  --radius: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  /* ========================================
+     TYPOGRAPHY
+  ======================================== */
+  --font-sans: "Inter", "Noto Sans Bengali", sans-serif;
+  --font-bangla: "Noto Sans Bengali", sans-serif;
+}

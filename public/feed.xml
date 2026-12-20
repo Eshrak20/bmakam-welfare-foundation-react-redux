@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>B-MAKAM Welfare Foundation</title>
+    <link>https://www.bmakam.org/</link>
+    <description>Information about B-MAKAM Welfare Foundation's community programs, proposed initiatives and verified impact updates.</description>
+    <language>en</language>
+    <atom:link href="https://www.bmakam.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Community Programs</title>
+      <link>https://www.bmakam.org/en/programs</link>
+      <guid isPermaLink="true">https://www.bmakam.org/en/programs</guid>
+      <description>Explore community programs in education, healthcare, humanitarian support, skills development and environmental sustainability.</description>
+    </item>
+    <item>
+      <title>Proposed Initiatives</title>
+      <link>https://www.bmakam.org/en/initiatives</link>
+      <guid isPermaLink="true">https://www.bmakam.org/en/initiatives</guid>
+      <description>Review proposed healthcare, research and community development initiatives. These projects are not operational facilities.</description>
+    </item>
+    <item>
+      <title>Verified Impact Updates</title>
+      <link>https://www.bmakam.org/en/impact</link>
+      <guid isPermaLink="true">https://www.bmakam.org/en/impact</guid>
+      <description>Verified activity details and reports will be shared as information becomes available.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,119 @@
+{
+  "site": {
+    "name": "B-MAKAM Welfare Foundation",
+    "url": "https://www.bmakam.org",
+    "description": "B-MAKAM Welfare Foundation is a charitable organization in Bangladesh focused on healthcare, education, humanitarian assistance and sustainable community development.",
+    "logo": "/images/Logo.jfif",
+    "email": "bmakamwelfare@gmail.com",
+    "telephone": "+8801700809622",
+    "address": {
+      "streetAddress": "74, Sher Shah Suri Road",
+      "addressLocality": "Dhaka",
+      "addressRegion": "Dhaka",
+      "postalCode": "",
+      "addressCountry": "BD"
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "B-MAKAM Welfare Foundation | Community Development",
+      "description": "B-MAKAM Welfare Foundation supports community-led healthcare, education, humanitarian assistance and sustainable development in Dhaka, Bangladesh.",
+      "keywords": [
+        "B-MAKAM Welfare Foundation",
+        "welfare foundation Bangladesh",
+        "community development Dhaka",
+        "healthcare and education support",
+        "humanitarian assistance Bangladesh"
+      ]
+    },
+    "about": {
+      "title": "About B-MAKAM | Welfare Foundation in Bangladesh",
+      "description": "Learn about B-MAKAM Welfare Foundation, a charitable organization in Bangladesh focused on ethical, inclusive and community-led development.",
+      "keywords": [
+        "about B-MAKAM Welfare Foundation",
+        "charitable organization Bangladesh",
+        "community-led development",
+        "nonprofit foundation Dhaka"
+      ]
+    },
+    "programs": {
+      "title": "Community Programs | B-MAKAM Welfare Foundation",
+      "description": "Explore B-MAKAM's community programs in education, healthcare, humanitarian support, skills development and environmental sustainability.",
+      "keywords": [
+        "community programs Bangladesh",
+        "education support Bangladesh",
+        "healthcare and wellness programs",
+        "humanitarian support",
+        "environmental sustainability"
+      ]
+    },
+    "initiatives": {
+      "title": "Proposed Initiatives | B-MAKAM Welfare Foundation",
+      "description": "Review B-MAKAM Welfare Foundation's proposed healthcare, research and community development initiatives. These projects are not operational facilities.",
+      "keywords": [
+        "proposed community initiatives Bangladesh",
+        "healthcare development initiatives",
+        "community development projects",
+        "B-MAKAM initiatives"
+      ]
+    },
+    "get-involved": {
+      "title": "Volunteer and Get Involved | B-MAKAM Welfare Foundation",
+      "description": "Find ways to volunteer, partner with B-MAKAM Welfare Foundation or make an inquiry to support inclusive, community-led development in Bangladesh.",
+      "keywords": [
+        "volunteer Bangladesh",
+        "charity volunteering Dhaka",
+        "community development partnership",
+        "support B-MAKAM Welfare Foundation"
+      ]
+    },
+    "impact": {
+      "title": "Our Impact | B-MAKAM Welfare Foundation",
+      "description": "Read verified impact updates from B-MAKAM Welfare Foundation. Activity details and reports will be shared as information becomes available.",
+      "keywords": [
+        "B-MAKAM impact updates",
+        "verified charity impact Bangladesh",
+        "community development reports",
+        "foundation activities"
+      ]
+    },
+    "contact": {
+      "title": "Contact B-MAKAM Welfare Foundation | Dhaka",
+      "description": "Contact B-MAKAM Welfare Foundation in Mohammadpur, Dhaka, Bangladesh, with questions about community programs, volunteering, partnerships or general inquiries.",
+      "keywords": [
+        "contact B-MAKAM Welfare Foundation",
+        "welfare foundation Dhaka contact",
+        "charity Mohammadpur Dhaka",
+        "volunteer and partnership inquiry"
+      ]
+    },
+    "donation": {
+      "title": "Support Community Programs | B-MAKAM Welfare Foundation",
+      "description": "Explore how to support B-MAKAM Welfare Foundation's education, humanitarian assistance and community welfare priorities across Bangladesh.",
+      "keywords": [
+        "support community programs Bangladesh",
+        "charitable giving Bangladesh",
+        "education and humanitarian support",
+        "B-MAKAM donation information"
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy | B-MAKAM Welfare Foundation",
+      "description": "Read the B-MAKAM Welfare Foundation privacy policy to understand how this website handles browser-stored inquiries and language preferences.",
+      "keywords": [
+        "B-MAKAM privacy policy",
+        "website privacy Bangladesh",
+        "browser-stored inquiry information"
+      ]
+    },
+    "terms": {
+      "title": "Terms and Conditions | B-MAKAM Welfare Foundation",
+      "description": "Review the terms for using the B-MAKAM Welfare Foundation website, including information about proposed initiatives and inquiry submissions.",
+      "keywords": [
+        "B-MAKAM terms and conditions",
+        "website terms Bangladesh",
+        "foundation website information"
+      ]
+    }
+  }
+}

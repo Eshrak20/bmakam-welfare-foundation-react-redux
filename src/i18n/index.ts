@@ -1,0 +1,23 @@
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import HttpBackend from "i18next-http-backend";
+import enCommon from "./locales/en/common.json";
+import enHome from "./locales/en/home.json";
+import bnCommon from "./locales/bn/common.json";
+import bnHome from "./locales/bn/home.json";
+import { languages } from "./languages";
+
+i18n.use(HttpBackend).use(initReactI18next).init({
+  resources: {
+    en: { common: enCommon, home: enHome },
+    bn: { common: bnCommon, home: bnHome },
+  },
+  fallbackLng: "en",
+  supportedLngs: languages.filter((language) => language.available).map((language) => language.code),
+  ns: ["common", "home"],
+  defaultNS: "common",
+  interpolation: { escapeValue: false },
+  react: { useSuspense: false },
+});
+
+export default i18n;
