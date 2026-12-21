@@ -4,6 +4,7 @@ import { Outlet, useParams } from "react-router-dom";
 import Footer from "../components/layout/Footer";
 import Header from "../components/layout/Header";
 import "../components/layout/page-intro.css";
+import "../components/layout/MainLayout.css";
 import { getLanguage } from "../i18n/languages";
 
 export default function MainLayout() {

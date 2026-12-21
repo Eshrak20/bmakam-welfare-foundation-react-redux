@@ -14,7 +14,10 @@
 .site-header__brand { flex: none; }
 .site-header__brand img { display: block; width: 116px; height: 60px; object-fit: contain; }
 .site-header__actions { gap: 8px; }
-.site-header__donate { display: flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 13px; border-radius: 7px; background: #12503a; color: #fff; font-size: .85rem; font-weight: 700; white-space: nowrap; }
+.site-header__contact, .site-header__donate { display: flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 13px; border-radius: 7px; color: #12503a; font-size: .85rem; font-weight: 700; white-space: nowrap; }
+.site-header__contact { border: 1px solid #dce5dc; }
+.site-header__contact:hover { background: #f1f6f2; }
+.site-header__donate { background: #12503a; color: #fff; }
 .site-header__donate:hover { background: #1b674b; }
 
 @media (max-width: 480px) {

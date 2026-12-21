@@ -2,6 +2,7 @@ import { Heart } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import LanguageSelector from "../language/LanguageSelector";
+import ContactPageLink from "./ContactPageLink";
 import "./Header.css";
 
 export default function Header() {
@@ -17,6 +18,7 @@ export default function Header() {
         </Link>
         <div className="site-header__actions">
           <LanguageSelector compact />
+          <ContactPageLink className="site-header__contact" />
           <Link to={`${prefix}/donation`} className="site-header__donate">
             <Heart size={16} aria-hidden="true" />{t("nav.donate")}
           </Link>

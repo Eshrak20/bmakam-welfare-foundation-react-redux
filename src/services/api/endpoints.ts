@@ -1,14 +1,32 @@
 import { apiRequest } from "./apiClient";
-import type { InquiryData, InquiryType } from "../../types";
 
-export const submitInquiry = (formType: InquiryType, formData: InquiryData) =>
-  apiRequest(`/api/inquiries/${formType}`, {
-    method: "POST",
-    body: JSON.stringify(formData),
-  });
+export interface DonationPayload {
+  donor_name?: string;
+  email?: string;
+  phone: string;
+  amount: number;
+  category: string;
+  payment_method: string;
+  transaction_id?: string;
+  message?: string;
+}
 
-export const createDonation = (donation: Record<string, unknown>) =>
-  apiRequest("/api/donations", {
-    method: "POST",
-    body: JSON.stringify(donation),
-  });
+export interface ContactMessagePayload {
+  name: string;
+  email: string;
+  phone: string;
+  subject: string;
+  message: string;
+}
+
+export interface SubmissionResponse {
+  success: boolean;
+  message: string;
+  data: { id: number };
+}
+
+export const submitDonationRequest = (payload: DonationPayload) =>
+  apiRequest<SubmissionResponse>("/donations", { method: "POST", body: JSON.stringify(payload) });
+
+export const submitContactMessageRequest = (payload: ContactMessagePayload) =>
+  apiRequest<SubmissionResponse>("/contact-messages", { method: "POST", body: JSON.stringify(payload) });

@@ -3,11 +3,19 @@ import { useTranslation } from "react-i18next";
 import { useAppSelector } from "../app/hooks";
 import CardGrid from "../components/cards/CardGrid";
 import InquiryForm from "../components/forms/InquiryForm";
+import ContactForm from "../components/forms/ContactForm";
 
 export function ProgramsPage() {
   const items = useAppSelector((state) => state.programs.data) || [];
+  const donationItems = (useAppSelector((state) => state.donations.data) || []).slice(0, 3);
   const { t } = useTranslation("home");
-  return <Page title={t("pages.programs")}><CardGrid items={items} /></Page>;
+  return <Page title={t("pages.programs")}>
+    <CardGrid items={items} />
+    <section className="mt-14" aria-labelledby="donation-opportunities-heading">
+      <h2 id="donation-opportunities-heading" className="mb-5 text-2xl font-bold">{t("sections.donations")}</h2>
+      <CardGrid items={donationItems} kind="donation" />
+    </section>
+  </Page>;
 }
 export function InitiativesPage() {
   const items = useAppSelector((state) => state.initiatives.data) || [];
@@ -29,6 +37,7 @@ export function AboutPage() {
 export function GetInvolvedPage() {
   const { lang = "en" } = useParams();
   const { t } = useTranslation("home");
+  const funds = useAppSelector((state) => state.donations.data) || [];
   const options = [["volunteer","volunteer"],["partner","partnership"]];
   return (
     <Page title={t("pages.involved.title")}>
@@ -41,7 +50,7 @@ export function GetInvolvedPage() {
             </div>
           ))}
         </div>
-        <div className="rounded-xl border border-border bg-card p-5 sm:p-8"><InquiryForm formType="volunteer" /></div>
+        <div className="rounded-xl border border-border bg-card p-5 sm:p-8"><InquiryForm formType="partnership" categories={funds} /></div>
       </div>
     </Page>
   );
@@ -52,7 +61,7 @@ export function ImpactPage() {
 }
 export function ContactPage() {
   const { t } = useTranslation(["home","common"]);
-  return <Page title={t("home:pages.contact.title")}><div className="grid gap-8 lg:grid-cols-[.7fr_1.3fr]"><ContactInfo /><div className="rounded-xl border border-border bg-card p-5 sm:p-8"><InquiryForm formType="contact" /></div></div></Page>;
+  return <Page title={t("home:pages.contact.title")}><div className="grid gap-8 lg:grid-cols-[.7fr_1.3fr]"><ContactInfo /><div className="rounded-xl border border-border bg-card p-5 sm:p-8"><ContactForm /></div></div></Page>;
 }
 
 function Page({ title, children }: { title: string; children: ReactNode }) {

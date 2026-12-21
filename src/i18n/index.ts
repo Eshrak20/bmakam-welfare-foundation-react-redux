@@ -12,7 +12,7 @@ i18n.use(HttpBackend).use(initReactI18next).init({
     en: { common: enCommon, home: enHome },
     bn: { common: bnCommon, home: bnHome },
   },
-  fallbackLng: "en",
+  fallbackLng: "bn",
   supportedLngs: languages.filter((language) => language.available).map((language) => language.code),
   ns: ["common", "home"],
   defaultNS: "common",

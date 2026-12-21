@@ -11,7 +11,7 @@ import { languages } from "./i18n/languages";
 import MainLayout from "./layouts/MainLayout";
 import HomePage from "./pages/HomePage";
 import PortfolioPage from "./pages/PortfolioPage";
-import { InitiativeDetailPage, ProgramDetailPage } from "./pages/DetailPages";
+import { DonationDetailPage, InitiativeDetailPage, ProgramDetailPage } from "./pages/DetailPages";
 import { updateSeoMetadata } from "./seo";
 
 const DonationPage = lazy(() => import("./pages/DonationPage"));
@@ -39,6 +39,7 @@ export default function App() {
           <Route path="portfolio" element={<LanguageRoute><PortfolioPage /></LanguageRoute>} />
           <Route path="programs/:programId" element={<LanguageRoute><ProgramDetailPage /></LanguageRoute>} />
           <Route path="initiatives/:initiativeId" element={<LanguageRoute><InitiativeDetailPage /></LanguageRoute>} />
+          <Route path="donation/:fundId" element={<LanguageRoute><DonationDetailPage /></LanguageRoute>} />
           <Route path="about" element={<LanguageRoute><AboutPage /></LanguageRoute>} />
           <Route path="programs" element={<LanguageRoute><ProgramsPage /></LanguageRoute>} />
           <Route path="initiatives" element={<LanguageRoute><InitiativesPage /></LanguageRoute>} />
@@ -50,7 +51,7 @@ export default function App() {
           <Route path="terms" element={<LanguageRoute><TermsPage /></LanguageRoute>} />
         </Route>
 
-        <Route path="*" element={<Navigate to="/en" replace />} />
+        <Route path="*" element={<Navigate to="/bn" replace />} />
       </Routes>
     </BrowserRouter>
   );
@@ -71,11 +72,10 @@ function DataInitializer() {
 
 function LanguageRedirect() {
   const saved = localStorage.getItem("bmakam_language");
-  const browser = navigator.language.split("-")[0];
   const isAvailable = (code: string) => languages.some((item) => item.code === code && item.available);
   const fallback = saved && isAvailable(saved)
     ? saved
-    : isAvailable(browser) ? browser : "en";
+    : "bn";
   return <Navigate to={`/${fallback}`} replace />;
 }
 

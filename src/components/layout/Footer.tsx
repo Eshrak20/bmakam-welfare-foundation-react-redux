@@ -1,120 +1,463 @@
-import { Globe, HandHeart, Mail, MapPin, Phone } from "lucide-react";
+import {
+  ArrowUpRight,
+  HandHeart,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Music2,
+  Phone,
+  Send,
+} from "lucide-react";
+import type { MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router-dom";
+import {
+  Link,
+  useLocation,
+  useParams,
+} from "react-router-dom";
 import { useAppSelector } from "../../app/hooks";
+import ContactPageLink from "./ContactPageLink";
 import "./Footer.css";
 import "./FooterResponsive.css";
 
 const copyrightYear = new Date().getFullYear();
 
-function SocialIcon({ platform }: { platform: "facebook" | "youtube" }) {
-  if (platform === "facebook") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.019 4.388 11.021 10.125 11.878v-8.398H7.078v-3.48h3.047V9.419c0-3.025 1.792-4.698 4.533-4.698 1.312 0 2.686.235 2.686.235v2.973h-1.513c-1.491 0-1.956.93-1.956 1.93v2.322h3.328l-.532 3.48h-2.796v8.398C19.612 23.094 24 18.092 24 12.073Z" />
-      </svg>
-    );
-  }
+function SocialIcon({ platform }: { platform: string }) {
+  if (platform === "whatsapp")
+    return <MessageCircle size={18} aria-hidden="true" />;
+
+  if (platform === "telegram")
+    return <Send size={18} aria-hidden="true" />;
+
+  if (platform === "tiktok")
+    return <Music2 size={18} aria-hidden="true" />;
+
+  const marks: Record<string, string> = {
+    facebook: "f",
+    instagram: "◎",
+    linkedin: "in",
+    youtube: "▶",
+    twitter: "𝕏",
+    x: "𝕏",
+    threads: "@",
+  };
 
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
-    </svg>
+    <span
+      className={`site-footer__social-mark site-footer__social-mark--${platform}`}
+      aria-hidden="true"
+    >
+      {marks[platform] ?? "•"}
+    </span>
   );
 }
 
 export default function Footer() {
   const { lang = "en" } = useParams();
   const { t } = useTranslation("common");
+  const { pathname } = useLocation();
+
   const site = useAppSelector((state) => state.site.data);
   const isBangla = lang === "bn";
 
+  const donationPath = `/${lang}/donation`;
+
+  // Scroll smoothly if already on the donation page
+  const handleDonationClick = (
+    event: MouseEvent<HTMLAnchorElement>
+  ) => {
+    // Preserve opening links in a new tab
+    if (
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    ) {
+      return;
+    }
+
+    if (pathname.replace(/\/+$/, "") === donationPath) {
+      event.preventDefault();
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+  };
+
   return (
     <footer className="site-footer">
-      <div className="site-footer__main">
-        <div className="site-footer__brand-column">
+      {/* Main Footer */}
+      <div
+        className="
+          site-footer__main
+          grid grid-cols-1
+          sm:grid-cols-2
+          lg:grid-cols-[1.4fr_0.8fr_1.1fr]
+        "
+        style={{
+          alignItems: "start",
+          gap: "28px",
+        }}
+      >
+        {/* Brand Column */}
+        <div
+          className="
+            site-footer__brand-column
+            min-w-0 sm:col-span-2 lg:col-span-1
+          "
+        >
           {site && (
             <>
-              <Link to={`/${lang}/`} className="site-footer__brand">
+              {/* Brand Logo */}
+              <Link
+                to={`/${lang}/`}
+                className="site-footer__brand"
+              >
                 <img
                   src={site.footer.logo}
                   alt=""
                   className="site-footer__logo"
                 />
+
                 <span className="site-footer__brand-text">
-                  <span className="site-footer__name">{isBangla ? site.nameBn : site.name}</span>
-                  <span className="site-footer__tagline">{isBangla ? site.taglineBn : site.tagline}</span>
+                  <span className="site-footer__name">
+                    {isBangla ? site.nameBn : site.name}
+                  </span>
+
+                  <span className="site-footer__tagline">
+                    {isBangla
+                      ? site.taglineBn
+                      : site.tagline}
+                  </span>
                 </span>
               </Link>
+
+              {/* About Foundation */}
               <p className="site-footer__about">
-                {isBangla ? site.footer.aboutBn : site.footer.about}
+                {isBangla
+                  ? site.footer.aboutBn
+                  : site.footer.about}
               </p>
+
+              {/* Mission */}
               <div className="site-footer__mission">
                 <h3 className="site-footer__mission-title">
-                  <HandHeart size={17} aria-hidden="true" />
+                  <HandHeart
+                    size={17}
+                    aria-hidden="true"
+                  />
+
                   {t("footer.mission")}
                 </h3>
-                <p className="site-footer__mission-copy">
-                  {isBangla ? site.footer.missionBn : site.footer.mission}
+
+                <p className="site-footer__mission-copy site-footer__vision-quote">
+                  {isBangla
+                    ? site.footer.missionBn
+                    : site.footer.mission}
                 </p>
-              </div>
-              <div className="site-footer__social">
-                <span className="site-footer__social-heading">{t("footer.follow")}</span>
-                {site.footer.socialLinks.map(({ platform, url }) => (
-                  <a
-                    key={platform}
-                    href={url}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={platform === "facebook" ? "Facebook" : "YouTube"}
-                    className="site-footer__social-link"
-                  >
-                    <SocialIcon platform={platform} />
-                  </a>
-                ))}
               </div>
             </>
           )}
+        </div>
+
+        {/* Quick Links */}
+        <div
+          className="site-footer__column min-w-0"
+          style={{
+            alignSelf: "start",
+            height: "auto",
+            minHeight: 0,
+            background: "transparent",
+            border: "none",
+            padding: 0,
+          }}
+        >
+          <h3 className="font-bold">
+            {t("footer.links")}
+          </h3>
+
+          <nav
+            className="site-footer__links"
+            aria-label={t("footer.links")}
+          >
+            {(site?.footer.quickLinks ?? []).map(
+              ({ path, label, labelBn }) => (
+                <Link
+                  key={path}
+                  to={`/${lang}${path}`}
+                >
+                  {isBangla ? labelBn ?? label : label}
+                </Link>
+              )
+            )}
+          </nav>
+        </div>
+
+        {/* Contact Column */}
+        <div
+          className="site-footer__column min-w-0"
+          style={{
+            alignSelf: "start",
+            height: "auto",
+            minHeight: 0,
+            background: "transparent",
+            border: "none",
+            padding: 0,
+          }}
+        >
+          <h3 className="font-bold">
+            {t("footer.contact")}
+          </h3>
+
           {site && (
-            <Link
-              to={`/${lang}/donation`}
-              className="site-footer__donate"
+            <>
+              {/* Contact Information */}
+              <div className="site-footer__contact">
+                <a href={`tel:${site.phone}`}>
+                  <Phone
+                    size={17}
+                    aria-hidden="true"
+                  />
+
+                  <span>{site.phone}</span>
+                </a>
+
+                <a href={`mailto:${site.email}`}>
+                  <Mail
+                    size={17}
+                    aria-hidden="true"
+                  />
+
+                  <span>{site.email}</span>
+                </a>
+
+                <p>
+                  <MapPin
+                    size={17}
+                    aria-hidden="true"
+                  />
+
+                  <span>{site.address}</span>
+                </p>
+              </div>
+
+              <ContactPageLink className="site-footer__contact-form-link" />
+
+              {/* Fully Clickable Donation Card */}
+              <Link
+                to={donationPath}
+                onClick={handleDonationClick}
+                className="
+                  group transition-all duration-300
+                  hover:-translate-y-1
+                  hover:brightness-110
+                  hover:shadow-xl
+                  active:scale-[0.98]
+                "
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "16px",
+                  width: "100%",
+                  boxSizing: "border-box",
+                  marginTop: "24px",
+                  padding: "18px",
+                  borderRadius: "16px",
+                  border: "1px solid rgba(245, 213, 140, 0.4)",
+                  background:
+                    "linear-gradient(135deg, #1e5946, #174b3b)",
+                  boxShadow:
+                    "0 6px 20px rgba(0, 0, 0, 0.12)",
+                  textDecoration: "none",
+                  cursor: "pointer",
+                }}
+              >
+                {/* Donation Heading */}
+                <span
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "12px",
+                  }}
+                >
+                  {/* Icon */}
+                  <span
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      width: "48px",
+                      height: "48px",
+                      flexShrink: 0,
+                      borderRadius: "12px",
+                      backgroundColor:
+                        "rgba(245, 213, 140, 0.15)",
+                      color: "#F5D58C",
+                    }}
+                  >
+                    <HandHeart
+                      size={25}
+                      aria-hidden="true"
+                    />
+                  </span>
+
+                  {/* Donation Content */}
+                  <span
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "4px",
+                      minWidth: 0,
+                    }}
+                  >
+                    <strong
+                      style={{
+                        color: "#FFFFFF",
+                        fontSize: "15px",
+                        fontWeight: 700,
+                        lineHeight: 1.4,
+                      }}
+                    >
+                      {isBangla
+                        ? "পরিবর্তনের অংশ হোন"
+                        : "Make a Difference"}
+                    </strong>
+
+                    <span
+                      style={{
+                        color: "#D2E5DB",
+                        fontSize: "13px",
+                        lineHeight: 1.6,
+                      }}
+                    >
+                      {isBangla
+                        ? "আপনার সহযোগিতা বদলে দিতে পারে জীবন।"
+                        : "Your kindness can transform lives."}
+                    </span>
+                  </span>
+                </span>
+
+                {/* Visual Donation Button */}
+                <span
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "10px",
+                    width: "100%",
+                    boxSizing: "border-box",
+                    minHeight: "44px",
+                    padding: "12px 16px",
+                    borderRadius: "10px",
+                    background:
+                      "linear-gradient(135deg, #F9E4AB, #E8BE63)",
+                    color: "#123C2D",
+                    fontSize: "14px",
+                    fontWeight: 700,
+                    boxShadow:
+                      "0 4px 12px rgba(232, 190, 99, 0.15)",
+                  }}
+                >
+                  <HandHeart
+                    size={19}
+                    aria-hidden="true"
+                  />
+
+                  {isBangla
+                    ? "এখনই দান করুন"
+                    : "Donate Now"}
+
+                  <ArrowUpRight
+                    size={18}
+                    aria-hidden="true"
+                    className="
+                      transition-transform duration-300
+                      group-hover:-translate-y-0.5
+                      group-hover:translate-x-0.5
+                    "
+                  />
+                </span>
+              </Link>
+            </>
+          )}
+        </div>
+
+        {/* Social Media */}
+        {site && (
+          <div
+            style={{
+              gridColumn: "1 / -1",
+              borderTop: "1px solid rgba(255,255,255,0.1)",
+              paddingTop: "22px",
+            }}
+          >
+            <div
+              className="site-footer__social"
+              style={{ marginTop: 0 }}
             >
-              <HandHeart size={17} aria-hidden="true" />
-              {t("footer.donate")}
-            </Link>
-          )}
-        </div>
-        <div className="site-footer__column">
-          <h3 className="font-bold">{t("footer.contact")}</h3>
-          {site && (
-            <div className="site-footer__contact">
-              <a href={`tel:${site.phone}`}>
-                <Phone size={17} aria-hidden="true" />
-                <span>{site.phone}</span>
-              </a>
-              <a href={`mailto:${site.email}`}>
-                <Mail size={17} aria-hidden="true" />
-                <span>{site.email}</span>
-              </a>
-              <p>
-                <MapPin size={17} aria-hidden="true" />
-                <span>{site.address}</span>
-              </p>
-              <a href={site.website} target="_blank" rel="noreferrer">
-                <Globe size={17} aria-hidden="true" />
-                <span>{t("footer.visit")}</span>
-              </a>
+              <span className="site-footer__social-heading">
+                {isBangla
+                  ? site.footer.socialHeadingBn ??
+                    t("footer.follow")
+                  : site.footer.socialHeading ??
+                    t("footer.follow")}
+              </span>
+
+              <div className="site-footer__social-grid">
+                {site.footer.socialLinks
+                  .filter(({ url }) => url)
+                  .map(({ platform, label, url }) => (
+                    <a
+                      key={platform}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      title={label}
+                      className="site-footer__social-link"
+                    >
+                      <SocialIcon platform={platform} />
+                    </a>
+                  ))}
+              </div>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
+
+      {/* Copyright and Legal Links */}
       <div className="site-footer__bottom">
-        <div className="site-footer__bottom-inner">
-          <p>© {copyrightYear} {site?.name ?? "B-MAKAM Welfare Foundation"}. {t("footer.rights")}</p>
+        <div
+          className="
+            site-footer__bottom-inner
+            items-center justify-between text-center
+            md:flex-row md:text-left
+          "
+        >
+          <p>
+            © {copyrightYear}{" "}
+            {(isBangla
+              ? site?.nameBn
+              : site?.name) ??
+              "B-MAKAM Welfare Foundation"}
+            . {t("footer.rights")}
+          </p>
+
           <div className="site-footer__legal">
-            <Link to={`/${lang}/privacy`}>{t("nav.home") === "Home" ? "Privacy Policy" : "গোপনীয়তা নীতি"}</Link>
-            <Link to={`/${lang}/terms`}>{t("nav.home") === "Home" ? "Terms & Conditions" : "শর্তাবলি"}</Link>
+            <Link to={`/${lang}/privacy`}>
+              {isBangla
+                ? "গোপনীয়তা নীতি"
+                : "Privacy Policy"}
+            </Link>
+
+            <Link to={`/${lang}/terms`}>
+              {isBangla
+                ? "শর্তাবলি"
+                : "Terms & Conditions"}
+            </Link>
           </div>
         </div>
       </div>

@@ -1,10 +1,13 @@
-import { ArrowLeft, ArrowRight, CalendarDays, ChevronLeft, ChevronRight, FileText, HeartPulse, Image, Search, ShieldAlert, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Download, FileText, HeartPulse, Image, Maximize2, Minus, Plus, RotateCcw, Search, ShieldAlert, UserRound, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import { useAppSelector } from "../app/hooks";
-import type { Initiative, Program } from "../types";
+import StyledSelect from "../components/forms/StyledSelect";
+import type { DonationCategory, Initiative, Program } from "../types";
 import "./detail-pages.css";
+import { initiativeImages, programImages } from "../data/visuals";
 
 const programRanges: Record<string, [string, string]> = {
   healthcare: ["A. স্বাস্থ্য ও সুস্থতা উন্নয়ন", "B. সবার জন্য শিক্ষা"],
@@ -23,22 +26,6 @@ const initiativeRanges: Record<string, [string, string]> = {
   enterprise: ["১০. উদ্যোক্তা উন্নয়ন, কৃষি ও রপ্তানি উন্নয়ন", "১১. সমন্বিত প্রাকৃতিক চিকিৎসাব্যবস্থা ও প্রতিরোধমূলক স্বাস্থ্যসেবা"],
   "medical-city": ["A. বি-মাকাম মেডিকেল সিটি", "B. কর্মসংস্থান ও পেশাগত উন্নয়ন"],
   resort: ["C. বি-মাকাম রিসোর্ট অ্যান্ড এগ্রো ইন্ডাস্ট্রি", "১৩. পরিবেশগত দায়বদ্ধতা ও ভবিষ্যৎ প্রজন্ম"],
-};
-
-const detailImages: Record<string, string> = {
-  healthcare: "https://images.unsplash.com/photo-1655913197692-012897652d13?auto=format&fit=crop&w=1600&q=82",
-  education: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1600&q=82",
-  humanitarian: "https://images.unsplash.com/photo-1581579185169-3e6b5d2d8b4c?auto=format&fit=crop&w=1600&q=82",
-  hr: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=82",
-  environment: "https://images.unsplash.com/photo-1658298775754-5839ffd434cc?auto=format&fit=crop&w=1600&q=82",
-  research: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1600&q=82",
-  culture: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=1600&q=82",
-  treatment: "https://images.unsplash.com/photo-1655913197692-012897652d13?auto=format&fit=crop&w=1600&q=82",
-  hospital: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1600&q=82",
-  "hr-institute": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=82",
-  enterprise: "https://images.unsplash.com/photo-1658298775754-5839ffd434cc?auto=format&fit=crop&w=1600&q=82",
-  "medical-city": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1600&q=82",
-  resort: "https://images.unsplash.com/photo-1658298775754-5839ffd434cc?auto=format&fit=crop&w=1600&q=82",
 };
 
 const englishDetails: Record<string, { title: string; overview: string }> = {
@@ -100,6 +87,7 @@ function PatientDirectory() {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState("");
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const { lang = "en" } = useParams();
   const isBangla = lang === "bn";
   useEffect(() => {
@@ -118,7 +106,10 @@ function PatientDirectory() {
   const photoCount = selectedPatient?.reportPhotos.length ?? 0;
   const activePhotoIndex = photoCount > 0 ? selectedPhotoIndex % photoCount : 0;
   const activePhoto = selectedPatient?.reportPhotos[activePhotoIndex];
-  useEffect(() => setSelectedPhotoIndex(0), [selectedPatient?.id]);
+  useEffect(() => {
+    setSelectedPhotoIndex(0);
+    setLightboxOpen(false);
+  }, [selectedPatient?.id]);
   const text = isBangla ? {
     eyebrow: "রোগীর তথ্য ও প্রতিবেদন",
     title: "রোগীর বিবরণ",
@@ -167,7 +158,7 @@ function PatientDirectory() {
     noMatch: "No patient matches this search. Try another patient ID.",
     previous: "Previous report photo",
     next: "Next report photo",
-    open: "Open full-size report photo",
+    open: "Open report photo in lightbox",
     photoOf: "of",
   };
 
@@ -187,12 +178,15 @@ function PatientDirectory() {
         <span className="sr-only">Search patient ID</span>
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={text.search} />
       </label>
-      <label className="patient-select">
-        <span className="sr-only">Select patient ID</span>
-        <select value={selectedPatient?.id ?? ""} onChange={(event) => setSelectedId(event.target.value)} disabled={filteredPatients.length === 0}>
-          {filteredPatients.length === 0 ? <option>{text.noPatients}</option> : filteredPatients.map((patient) => <option key={patient.id} value={patient.id}>{patient.id} · {isBangla ? patient.nameBn : patient.name}</option>)}
-        </select>
-      </label>
+      <div className="patient-select">
+        <StyledSelect
+          ariaLabel={text.title}
+          value={selectedPatient?.id ?? ""}
+          onChange={setSelectedId}
+          disabled={filteredPatients.length === 0}
+          options={filteredPatients.map((patient) => ({ value: patient.id, label: `${patient.id} · ${isBangla ? patient.nameBn : patient.name}` }))}
+        />
+      </div>
     </div>
 
     {loading ? <div className="patient-empty">{text.loading}</div> : selectedPatient ? <>
@@ -207,10 +201,39 @@ function PatientDirectory() {
       </div>
       <div className="patient-report">
         <div className="patient-report__copy"><span className="detail-label"><FileText size={14} /> {text.detailedReport}</span><h3>{text.summary}</h3><p><strong>{text.carePlan}</strong> {isBangla ? selectedPatient.carePlanBn : selectedPatient.carePlan}</p><p><strong>{text.progress}</strong> {isBangla ? selectedPatient.progressBn : selectedPatient.progress}</p><p className="patient-report__note"><CalendarDays size={15} /> {text.updated} {selectedPatient.lastVisit}</p></div>
-        <div className="patient-report__gallery"><div className="patient-report__gallery-title"><span><Image size={17} /> {text.gallery}</span><small>{selectedPatient.reportPhotos.length} {text.photos}</small></div>{activePhoto ? <><div className="patient-slideshow"><a className="patient-slideshow__image" href={`/images/patient/${selectedPatient.folder}/${activePhoto}`} target="_blank" rel="noreferrer" aria-label={text.open}><img src={`/images/patient/${selectedPatient.folder}/${activePhoto}`} alt={`${selectedPatient.id} ${text.gallery} ${activePhotoIndex + 1}`} /></a><button type="button" className="patient-slideshow__control patient-slideshow__control--previous" onClick={() => setSelectedPhotoIndex((index) => (index - 1 + photoCount) % photoCount)} aria-label={text.previous}><ChevronLeft size={21} /></button><button type="button" className="patient-slideshow__control patient-slideshow__control--next" onClick={() => setSelectedPhotoIndex((index) => (index + 1) % photoCount)} aria-label={text.next}><ChevronRight size={21} /></button><span className="patient-slideshow__counter">{activePhotoIndex + 1} {text.photoOf} {photoCount}</span></div><div className="patient-photo-thumbnails">{selectedPatient.reportPhotos.map((photo, index) => { const imagePath = `/images/patient/${selectedPatient.folder}/${photo}`; return <button type="button" key={photo} className={index === activePhotoIndex ? "active" : ""} onClick={() => setSelectedPhotoIndex(index)} aria-label={`${text.gallery} ${index + 1}`}><img src={imagePath} alt="" loading="lazy" /></button>; })}</div></> : <div className="patient-gallery-empty">{text.noPhotos}</div>}</div>
+        <div className="patient-report__gallery"><div className="patient-report__gallery-title"><span><Image size={17} /> {text.gallery}</span><small>{selectedPatient.reportPhotos.length} {text.photos}</small></div>{activePhoto ? <><div className="patient-slideshow"><button type="button" className="patient-slideshow__image" onClick={() => setLightboxOpen(true)} aria-label={text.open}><img src={`/images/patient/${selectedPatient.folder}/${activePhoto.replace(/\.jpg$/i, ".webp")}`} alt={`${selectedPatient.id} ${text.gallery} ${activePhotoIndex + 1}`} fetchPriority="high" decoding="async" /></button><button type="button" className="patient-slideshow__control patient-slideshow__control--previous" onClick={() => setSelectedPhotoIndex((index) => (index - 1 + photoCount) % photoCount)} aria-label={text.previous}><ChevronLeft size={21} /></button><button type="button" className="patient-slideshow__control patient-slideshow__control--next" onClick={() => setSelectedPhotoIndex((index) => (index + 1) % photoCount)} aria-label={text.next}><ChevronRight size={21} /></button><span className="patient-slideshow__zoom-hint"><Maximize2 size={13} /> Click to enlarge</span><span className="patient-slideshow__counter">{activePhotoIndex + 1} {text.photoOf} {photoCount}</span></div><div className="patient-photo-thumbnails">{selectedPatient.reportPhotos.map((photo, index) => { const imagePath = `/images/patient/${selectedPatient.folder}/${photo.replace(/\.jpg$/i, ".webp")}`; return <button type="button" key={photo} className={index === activePhotoIndex ? "active" : ""} onClick={() => setSelectedPhotoIndex(index)} aria-label={`${text.gallery} ${index + 1}`}><img src={imagePath} alt="" loading={index < 4 ? "eager" : "lazy"} decoding="async" /></button>; })}</div></> : <div className="patient-gallery-empty">{text.noPhotos}</div>}</div>
       </div>
+      {lightboxOpen && selectedPatient && <PatientLightbox patient={selectedPatient} index={activePhotoIndex} onClose={() => setLightboxOpen(false)} onChange={setSelectedPhotoIndex} />}
     </> : <div className="patient-empty">{text.noMatch}</div>}
   </section>;
+}
+
+function PatientLightbox({ patient, index, onClose, onChange }: { patient: PatientRecord; index: number; onClose: () => void; onChange: (index: number) => void }) {
+  const [zoom, setZoom] = useState(1);
+  const photoCount = patient.reportPhotos.length;
+  const photo = patient.reportPhotos[index];
+  const imagePath = `/images/patient/${patient.folder}/${photo}`;
+
+  useEffect(() => {
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+      if (event.key === "ArrowLeft") onChange((index - 1 + photoCount) % photoCount);
+      if (event.key === "ArrowRight") onChange((index + 1) % photoCount);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKey);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", handleKey); };
+  }, [index, onChange, onClose, photoCount]);
+
+  return <div className="patient-lightbox" role="dialog" aria-modal="true" aria-label="Report photo viewer" onClick={onClose}>
+    <div className="patient-lightbox__topbar" onClick={(event) => event.stopPropagation()}>
+      <span>{index + 1} / {photoCount}</span>
+      <div><button type="button" onClick={() => setZoom((value) => Math.max(.5, value - .25))} aria-label="Zoom out"><Minus size={18} /></button><button type="button" onClick={() => setZoom(1)} aria-label="Reset zoom"><RotateCcw size={17} /></button><button type="button" onClick={() => setZoom((value) => Math.min(3, value + .25))} aria-label="Zoom in"><Plus size={18} /></button><a href={imagePath} download aria-label="Download photo"><Download size={17} /></a><button type="button" onClick={onClose} aria-label="Close viewer"><X size={20} /></button></div>
+    </div>
+    <button type="button" className="patient-lightbox__arrow patient-lightbox__arrow--left" onClick={(event) => { event.stopPropagation(); onChange((index - 1 + photoCount) % photoCount); setZoom(1); }} aria-label="Previous photo"><ChevronLeft size={30} /></button>
+    <div className="patient-lightbox__canvas" onClick={(event) => event.stopPropagation()}><img src={imagePath} alt={`${patient.id} report photo ${index + 1}`} style={{ transform: `scale(${zoom})` }} /></div>
+    <button type="button" className="patient-lightbox__arrow patient-lightbox__arrow--right" onClick={(event) => { event.stopPropagation(); onChange((index + 1) % photoCount); setZoom(1); }} aria-label="Next photo"><ChevronRight size={30} /></button>
+  </div>;
 }
 
 function usePortfolioParagraphs() {
@@ -232,22 +255,59 @@ function DetailLayout({ item, content, isHealthcare, kind }: { item: Program | I
   const { lang = "en" } = useParams();
   const prefix = `/${lang}`;
   const isBangla = lang === "bn";
+  const image = kind === "program" ? programImages[id] : initiativeImages[id] || programImages[id];
   return <div className="detail-page"><div className="detail-container">
     <Link className="detail-back" to={prefix}><ArrowLeft size={16} /> Back to home</Link>
-    <motion.header className="detail-header" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}>
-      <div className="detail-cover" style={{ backgroundImage: `url(${detailImages[id]})` }} aria-hidden="true" />
-      <div className="detail-header__icon"><HeartPulse size={34} /></div>
-      <span className="detail-eyebrow">{kind === "program" ? "B-MAKAM PROGRAM" : "B-MAKAM INITIATIVE"}</span>
-      <h1>{detail?.title ?? item.titleKey}</h1>
-      <p>{detail?.overview ?? "A detailed B-MAKAM Welfare Foundation initiative."}</p>
+    <motion.header className="detail-header detail-header--split" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}>
+      <div className="detail-header__copy"><div className="detail-header__icon"><HeartPulse size={34} /></div><span className="detail-eyebrow">{kind === "program" ? "B-MAKAM PROGRAM" : "B-MAKAM INITIATIVE"}</span><h1>{detail?.title ?? item.titleKey}</h1><p>{detail?.overview ?? "A detailed B-MAKAM Welfare Foundation initiative."}</p></div>
+      <div className="detail-cover" style={{ backgroundImage: `url(${image})` }} aria-label={detail?.title ?? item.titleKey} role="img" />
     </motion.header>
     <article className={`detail-card ${isBangla ? "detail-card--bangla" : "detail-card--english"}`}>
       <span className="detail-label">{isBangla ? "বাংলা • মূল নথির কনটেন্ট" : "English details"}</span>
       {isBangla ? content.map((paragraph, index) => <p key={`${id}-${index}`}>{paragraph}</p>) : <><h2>{detail?.title ?? "B-MAKAM Welfare Foundation"}</h2><p>{detail?.overview}</p><p>Implementation is subject to qualified professionals, applicable law, evidence-based standards and relevant regulatory approvals.</p></>}
     </article>
     {isHealthcare && <PatientDirectory />}
-    <Link className="detail-donate" to={`${prefix}/donation`}>Support this work <ArrowRight size={17} /></Link>
+    {isHealthcare && <HealthcareServices language={isBangla ? "bn" : "en"} />}
+    <div className="detail-actions">
+      <Link className="detail-donate" to={`${prefix}/donation`}>
+        {isBangla ? "এখনই অনুদান" : "Support this work"} <ArrowRight size={17} />
+      </Link>
+      <Link className="detail-programs-link" to={`${prefix}/#programs`}>
+        {isBangla ? "আমাদের প্রধান উন্নয়নমূলক কর্মসূচি" : "Our key development programs"}
+        <ArrowRight size={17} />
+      </Link>
+    </div>
   </div></div>;
+}
+
+type HealthcareServicesData = {
+  eyebrow: string;
+  title: string;
+  englishTitle: string;
+  intro: string;
+  areasTitle: string;
+  items: string[];
+};
+
+function HealthcareServices({ language }: { language: "bn" | "en" }) {
+  const [data, setData] = useState<HealthcareServicesData | null>(null);
+  useEffect(() => {
+    fetch("/data/healthcare-services.json")
+      .then((response) => response.json() as Promise<Record<string, HealthcareServicesData>>)
+      .then((content) => setData(content[language] ?? null))
+      .catch(() => setData(null));
+  }, [language]);
+  if (!data) return null;
+  return (
+    <section className="healthcare-services" aria-labelledby="healthcare-services-heading">
+      <span className="detail-label">{data.eyebrow}</span>
+      <h2 id="healthcare-services-heading">{data.title}</h2>
+      <p className="healthcare-services__english-title">{data.englishTitle}</p>
+      <p className="healthcare-services__intro">{data.intro}</p>
+      <h3>{data.areasTitle}</h3>
+      <ol>{data.items.map((service, index) => <li key={`${language}-${index}`}>{service}</li>)}</ol>
+    </section>
+  );
 }
 
 export function ProgramDetailPage() {
@@ -264,6 +324,40 @@ export function InitiativeDetailPage() {
   const paragraphs = usePortfolioParagraphs();
   if (!item) return <DetailFallback />;
   return <DetailLayout item={item} content={sliceContent(paragraphs, initiativeRanges[item.id])} isHealthcare={false} kind="initiative" />;
+}
+
+export function DonationDetailPage() {
+  const { fundId, lang = "en" } = useParams();
+  const { t } = useTranslation(["home", "common"]);
+  const item = (useAppSelector((state) => state.donations.data) || []).find((fund) => fund.id === fundId) as DonationCategory | undefined;
+
+  if (!item) return <DetailFallback />;
+
+  const title = t(`home:${item.titleKey}`);
+  const description = t(`home:${item.descriptionKey}`);
+  const image = programImages[item.id] || "/images/forest.webp";
+
+  return (
+    <div className="detail-page">
+      <div className="detail-container">
+        <Link className="detail-back" to={`/${lang}/programs`}><ArrowLeft size={16} /> Back to Our Programs</Link>
+        <motion.header className="detail-header" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}>
+          <div className="detail-cover" style={{ backgroundImage: `url(${image})` }} aria-hidden="true" />
+          <div className="detail-header__icon"><HeartPulse size={34} /></div>
+          <span className="detail-eyebrow">B-MAKAM DONATION FUND</span>
+          <h1>{title}</h1>
+          <p>{description}</p>
+        </motion.header>
+        <article className="detail-card detail-card--english">
+          <span className="detail-label">Support a focused cause</span>
+          <h2>{title}</h2>
+          <p>{description}</p>
+          <p>Your contribution helps B-MAKAM Welfare Foundation direct resources toward this area of community support with care, transparency and accountability.</p>
+        </article>
+        <Link className="detail-donate" to={`/${lang}/donation?fund=${item.id}`}>Donate to this fund <ArrowRight size={17} /></Link>
+      </div>
+    </div>
+  );
 }
 
 function DetailFallback() { return <div className="detail-container detail-fallback"><h1>Details not found</h1><Link to="/en">Return home</Link></div>; }

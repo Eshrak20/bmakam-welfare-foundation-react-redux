@@ -1,12 +1,16 @@
 import { ArrowRight, Heart } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppSelector } from "../../app/hooks";
+import StyledSelect from "../forms/StyledSelect";
 
 export default function QuickDonation({ prefix }: { prefix: string }) {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation(["home", "common"]);
   const funds = useAppSelector((state) => state.donations.data);
+  const [fund, setFund] = useState("general");
+  const selectedFund = funds?.some((item) => item.id === fund) ? fund : funds?.[0]?.id ?? "general";
 
   return (
     <form action={`${prefix}/donation`} className="quick-donation" onSubmit={(event) => {
@@ -25,13 +29,10 @@ export default function QuickDonation({ prefix }: { prefix: string }) {
           <p>{t("home:redesign.quickIntro")}</p>
         </div>
       </div>
-      <label>
+      <label className="quick-donation__field">
         {t("common:forms.category")}
-        <select name="fund" defaultValue="general" required>
-          {funds ? funds.map((fund) => (
-            <option key={fund.id} value={fund.id}>{t(`home:${fund.titleKey}`)}</option>
-          )) : <option value="general">{t("home:donations.general.title")}</option>}
-        </select>
+        <input type="hidden" name="fund" value={selectedFund} />
+        <StyledSelect ariaLabel={t("common:forms.category")} value={selectedFund} onChange={setFund} options={funds?.map((item) => ({ value: item.id, label: t(`home:${item.titleKey}`) })) ?? [{ value: "general", label: t("home:donations.general.title") }]} />
       </label>
       <label>
         {t("common:forms.amount")}

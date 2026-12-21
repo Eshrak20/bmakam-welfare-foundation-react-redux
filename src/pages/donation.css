@@ -1,4 +1,25 @@
 .donation-intro__selection { margin-top: 12px; font-weight: 700; }
+.donation-support { display: grid; gap: 28px; }
+.donation-support__left { display: grid; align-content: start; gap: 18px; }
+.donation-support__form { width: min(100%, 768px); }
+.donation-support--compact { padding-block: 40px; }
+.donation-guide { padding: 20px; border: 1px solid #dce5dc; border-radius: 12px; background: linear-gradient(135deg, #eff6f0, #f8fbf8); color: #103e30; }
+.donation-guide__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.donation-guide__heading svg { color: #16834a; flex: none; }
+.donation-guide__eyebrow { display: block; margin-bottom: 4px; color: #638072; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.donation-guide h3 { margin: 0; color: #103e30; font-size: 1.15rem; }
+.donation-guide__steps { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
+.donation-guide__steps li { display: flex; align-items: flex-start; gap: 10px; }
+.donation-guide__icon { display: grid; flex: none; width: 30px; height: 30px; place-items: center; border-radius: 9px; background: #dcefe1; color: #155c43; }
+.donation-guide__steps strong, .donation-guide__steps small { display: block; }
+.donation-guide__steps strong { font-size: .83rem; }
+.donation-guide__steps small { margin-top: 1px; color: #66736a; font-size: .75rem; line-height: 1.35; }
+.submission-feedback { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid; border-radius: 12px; }
+.submission-feedback strong { display: block; font-size: .95rem; }
+.submission-feedback p { margin-top: 3px; font-size: .875rem; line-height: 1.5; }
+.submission-feedback--success { border-color: #9bd7b0; background: #effaf2; color: #166534; }
+.submission-feedback--error { border-color: #f4b5b5; background: #fff4f4; color: #991b1b; }
+@media (min-width: 900px) { .donation-support { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; } .donation-support__form { width: 100%; } }
 .donation-methods { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .donation-method {
@@ -16,6 +37,10 @@
 .donation-method p { font-variant-numeric: tabular-nums; }
 .donation-qr { width: min(255px, 100%); margin-block: 6px; }
 .donation-qr img { width: 100%; height: auto; }
+
+@media (min-width: 761px) {
+  .donation-method h2 { white-space: nowrap; font-size: clamp(1.25rem, 2.5vw, 1.75rem); }
+}
 
 @media (max-width: 460px) {
   .donation-methods { grid-template-columns: 1fr; }

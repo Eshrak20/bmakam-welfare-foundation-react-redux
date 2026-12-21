@@ -10,7 +10,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "build:css": "bunx @tailwindcss/cli -i ./src/assets/css/input.css -o ./src/assets/css/output.css --minify",
-    "watch:css": "bunx @tailwindcss/cli -i ./src/assets/css/input.css -o ./src/assets/css/output.css --watch"
+    "watch:css": "bunx @tailwindcss/cli -i ./src/assets/css/input.css -o ./src/assets/css/output.css --watch",
+    "test": "bun test"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.22",
@@ -28,6 +29,7 @@
     "react-redux": "^9.3.1",
     "react-router-dom": "^7.18.8",
     "sonner": "^2.0.8",
+    "sweetalert2": "^11.15.10",
     "zod": "^4.6.7"
   },
   "devDependencies": {

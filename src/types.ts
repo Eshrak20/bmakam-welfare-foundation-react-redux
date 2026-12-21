@@ -3,6 +3,10 @@ export interface SiteData {
   nameBn: string;
   tagline: string;
   taglineBn: string;
+  kindnessMessage?: string;
+  kindnessMessageBn?: string;
+  initiativeMessage?: string;
+  initiativeMessageBn?: string;
   description: string;
   phone: string;
   email: string;
@@ -14,8 +18,16 @@ export interface SiteData {
     aboutBn: string;
     mission: string;
     missionBn: string;
+    socialHeading?: string;
+    socialHeadingBn?: string;
+    quickLinks?: Array<{
+      label: string;
+      labelBn?: string;
+      path: string;
+    }>;
     socialLinks: Array<{
-      platform: "facebook" | "youtube";
+      platform: string;
+      label: string;
       url: string;
     }>;
   };

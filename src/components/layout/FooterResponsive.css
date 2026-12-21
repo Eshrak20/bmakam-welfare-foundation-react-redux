@@ -7,11 +7,17 @@
 }
 
 @media (max-width: 767px) {
+  .site-footer__website-banner { align-items: flex-start; flex-direction: column; }
   .site-footer__main {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem 1.5rem;
   }
 
+}
+
+@media (min-width: 768px) and (max-width: 980px) {
+  .site-footer__main { grid-template-columns: minmax(0, 1fr) minmax(220px, .75fr); }
+  .site-footer__brand-column { grid-column: 1 / -1; }
 }
 
 @media (max-width: 479px) {
