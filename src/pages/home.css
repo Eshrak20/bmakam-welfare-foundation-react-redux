@@ -188,6 +188,7 @@
 .home-about__belief-lead { margin-bottom: 4px !important; font-weight: 700; }
 .home-about__belief-quote { color: #b47720; font-family: Georgia, "Noto Sans Bengali", serif; font-size: 40px; font-weight: 700; line-height: 1.25; }
 .home-about__visual { position: relative; display: grid; width: 100%; min-height: 500px; place-items: center; isolation: isolate; }
+.home-about__image { display: block; width: min(100%, 470px); max-height: 560px; border: 12px solid #fff; border-radius: 18px; object-fit: contain; box-shadow: 0 20px 45px #315f3d20; }
 .home-about__symbols { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: min(100%, 520px); }
 .home-about__symbol { display: grid; min-height: 300px; align-content: center; justify-items: center; gap: 16px; padding: 28px 22px; border: 1px solid #ffffff; border-radius: 26px; text-align: center; box-shadow: 0 20px 45px #315f3d18; }
 .home-about__symbol svg { padding: 17px; box-sizing: content-box; border-radius: 22px; background: #ffffffaa; color: #176148; }
@@ -262,10 +263,10 @@
   .styled-select__menu { max-height: min(460px, calc(100dvh - 150px)); }
   .home-about { padding-block: 44px; }
   .home-about__inner { grid-template-columns: 1fr; gap: 24px; }
-  .home-about__visual { display: none; }
+  .home-about__visual { min-height: 420px; }
   .home-about h2 { font-size: 32px; }
   .home-about__belief-quote { font-size: 32px; }
-  .home-about__visual { min-height: 420px; }
+  .home-about__image { width: min(100%, 390px); max-height: 500px; }
   .home-about__symbols { width: 100%; }
   .home-about__symbol { min-height: 260px; padding: 22px 16px; }
   .home-purpose { grid-template-columns: 1fr; padding-block: 44px; }

@@ -7,15 +7,15 @@
   "kindnessMessageBn": "আপনার সহমর্মিতা বদলে দিতে পারে মানুষের জীবন",
   "initiativeMessage": "A Global Initiative for Health, Education, Human Dignity & Humanitarian Development",
   "initiativeMessageBn": "স্বাস্থ্য, শিক্ষা, মানবিক মর্যাদা ও মানবিক উন্নয়নের জন্য একটি বৈশ্বিক উদ্যোগ",
-  "description": "B-MAKAM Welfare Foundation is a nonprofit, nonpolitical, private, voluntary and charitable organization dedicated to improving lives through healthcare, education, humanitarian assistance, human resource development, environmental sustainability, research and community development.",
+  "description": "B-MAKAM Welfare Foundation is a non-profit, non-political, non-governmental, voluntary and charitable social welfare organization.",
   "phone": "+8801700809622",
   "email": "bmakamwelfare@gmail.com",
   "website": "https://www.bmakam.org",
   "address": "74, Sher Shah Suri Road, Mohammadpur, Dhaka, Bangladesh",
   "footer": {
     "logo": "/images/Logobmakamwelfare.jpeg",
-    "about": "B-MAKAM Welfare Foundation is a nonprofit organization working to improve lives through healthcare, education, humanitarian support, and sustainable community development.",
-    "aboutBn": "বি-মাকাম ওয়েলফেয়ার ফাউন্ডেশন একটি অলাভজনক প্রতিষ্ঠান, যা স্বাস্থ্যসেবা, শিক্ষা, মানবিক সহায়তা এবং টেকসই কমিউনিটি উন্নয়নের মাধ্যমে মানুষের জীবনমান উন্নয়নে কাজ করে।",
+    "about": "B-MAKAM Welfare Foundation is a non-profit, non-political, non-governmental, voluntary and charitable social welfare organization.",
+    "aboutBn": "বি-মাকাম ওয়েলফেয়ার ফাউন্ডেশন একটি অলাভজনক, অরাজনৈতিক, বেসরকারি, স্বেচ্ছাসেবী ও দাতব্য সমাজকল্যাণমূলক প্রতিষ্ঠান।",
     "mission": "Together We Can Build a Healthier, Educated & Dignified Society",
     "missionBn": "একসাথে আমরা আরও সুস্থ, শিক্ষিত ও মর্যাদাপূর্ণ সমাজ গড়ে তুলতে পারি।",
     "socialHeading": "Follow our work",
@@ -28,47 +28,47 @@
       {
         "platform": "facebook",
         "label": "Facebook",
-        "url": "https://www.facebook.com/search/top?q=B-MAKAM%20Welfare%20Foundation"
+        "url": "https://www.facebook.com/profile.php?id=61593844911299"
       },
       {
         "platform": "youtube",
         "label": "YouTube",
-        "url": "https://www.youtube.com/results?search_query=B-MAKAM+Welfare+Foundation"
+        "url": "https://www.facebook.com/profile.php?id=61593844911299"
       },
       {
         "platform": "instagram",
         "label": "Instagram",
-        "url": "https://www.instagram.com/bmakamwelfare/"
+        "url": "https://www.facebook.com/profile.php?id=61593844911299"
       },
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "url": "https://www.linkedin.com/company/bmakam-welfare-foundation/"
+        "url": "https://www.facebook.com/profile.php?id=61593844911299"
       },
       {
         "platform": "twitter",
         "label": "X / Twitter",
-        "url": "https://x.com/bmakamwelfare"
+        "url": "https://www.facebook.com/profile.php?id=61593844911299"
       },
       {
         "platform": "threads",
         "label": "Threads",
-        "url": "https://www.threads.net/@bmakamwelfare"
+        "url": "https://www.facebook.com/profile.php?id=61593844911299"
       },
       {
         "platform": "tiktok",
         "label": "TikTok",
-        "url": "https://www.tiktok.com/@bmakamwelfare"
+        "url": "https://www.facebook.com/profile.php?id=61593844911299"
       },
       {
         "platform": "whatsapp",
         "label": "WhatsApp",
-        "url": "https://wa.me/8801700809622"
+        "url": "https://www.facebook.com/profile.php?id=61593844911299"
       },
       {
         "platform": "telegram",
         "label": "Telegram",
-        "url": "https://t.me/bmakamwelfare"
+        "url": "https://www.facebook.com/profile.php?id=61593844911299"
       }
     ]
   }

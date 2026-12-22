@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, BookOpen, BrainCircuit, Building2, ChartNoAxesCombined, GraduationCap, HandHeart, Heart, HeartPulse, Lightbulb, Mail, MapPin, Microscope, PackageOpen, Phone, Recycle, Sprout, Users } from "lucide-react";
+import { ArrowRight, BookOpen, BrainCircuit, Building2, ChartNoAxesCombined, GraduationCap, HandHeart, HeartPulse, Lightbulb, Mail, MapPin, Microscope, PackageOpen, Phone, Recycle, Sprout, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import { useAppSelector } from "../app/hooks";
@@ -96,18 +96,11 @@ export default function HomePage() {
             </a>
           </div>
           <div className="home-about__visual">
-            <div className="home-about__symbols" aria-label={t("home:sections.support")}>
-              <div className="home-about__symbol home-about__symbol--humanity">
-                <Heart size={72} strokeWidth={1.35} aria-hidden="true" />
-                <strong>{t("home:supportItems.inclusive")}</strong>
-                <span>{t("home:hero.commitment")}</span>
-              </div>
-              <div className="home-about__symbol home-about__symbol--community">
-                <Users size={72} strokeWidth={1.35} aria-hidden="true" />
-                <strong>{t("home:supportItems.community")}</strong>
-                <span>{t("home:aboutInclusion")}</span>
-              </div>
-            </div>
+            <img
+              className="home-about__image"
+              src="/images/aboutus.jpeg"
+              alt={t("home:aboutRegistration")}
+            />
           </div>
         </div>
       </section>
