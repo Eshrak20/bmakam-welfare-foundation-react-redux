@@ -13,7 +13,6 @@ import "./home.css";
 
 const programIcons = { healthcare: HeartPulse, education: GraduationCap, humanitarian: HandHeart, hr: Users, environment: Recycle, research: Microscope, culture: BookOpen } as const;
 const initiativeIcons = { treatment: HeartPulse, hospital: Building2, "hr-institute": Users, "medical-city": ChartNoAxesCombined, resort: Sprout, enterprise: Lightbulb } as const;
-const aboutIcons = [Heart, Users, HeartPulse, GraduationCap, HandHeart, Recycle, BookOpen, Sprout, Lightbulb, Microscope];
 const missionItems = ["mission1", "mission2", "mission3", "mission4", "mission5", "mission6", "mission7"] as const;
 export default function HomePage() {
   const { lang = "en" } = useParams();
@@ -76,7 +75,7 @@ export default function HomePage() {
           <div className="home-directory__grid">
             {initiatives.map((initiative, index) => {
               const Icon = initiativeIcons[initiative.id as keyof typeof initiativeIcons] || PackageOpen;
-              return <DirectoryCard key={initiative.id} to={`${prefix}/initiatives/${initiative.id}`} image={initiativeImages[initiative.id] || "/images/forest.webp"} Icon={Icon} title={t(`home:${initiative.titleKey}`)} description={t(`home:${initiative.descriptionKey}`)} status={t("home:redesign.proposed")} delay={index * 0.06} />;
+              return <DirectoryCard key={initiative.id} to={`${prefix}/initiatives/${initiative.id}`} image={initiativeImages[initiative.id] || "/images/forest.webp"} Icon={Icon} title={t(`home:${initiative.titleKey}`)} description={t(`home:${initiative.descriptionKey}`)} delay={index * 0.06} />;
             })}
           </div>
         </div>
@@ -97,9 +96,6 @@ export default function HomePage() {
             </a>
           </div>
           <div className="home-about__visual">
-            <div className="home-about__icon-cloud" aria-hidden="true">
-              {aboutIcons.map((Icon, index) => <span className={`home-about__floating-icon home-about__floating-icon--${index + 1}`} key={index}><Icon /></span>)}
-            </div>
             <div className="home-about__symbols" aria-label={t("home:sections.support")}>
               <div className="home-about__symbol home-about__symbol--humanity">
                 <Heart size={72} strokeWidth={1.35} aria-hidden="true" />
@@ -171,11 +167,10 @@ interface DirectoryCardProps {
   Icon: typeof BrainCircuit;
   title: string;
   description: string;
-  status?: string;
   delay: number;
 }
 
-function DirectoryCard({ to, image, Icon, title, description, status, delay }: DirectoryCardProps) {
+function DirectoryCard({ to, image, Icon, title, description, delay }: DirectoryCardProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 28 }}
@@ -186,10 +181,11 @@ function DirectoryCard({ to, image, Icon, title, description, status, delay }: D
       whileTap={{ scale: 0.985 }}
     >
       <Link className="directory-card" to={to}>
-        <div className="directory-card__image-wrap"><img className="directory-card__image" src={image} alt="" loading="lazy" /></div>
-        <span className="directory-card__icon"><Icon size={25} aria-hidden="true" /></span>
-        <div>
-          {status && <span className="directory-card__status">{status}</span>}
+        <div className="directory-card__image-wrap">
+          <img className="directory-card__image" src={image} alt="" loading="lazy" />
+          <span className="directory-card__icon"><Icon size={25} aria-hidden="true" /></span>
+        </div>
+        <div className="directory-card__content">
           <span className="directory-card__title"><h3>{title}</h3><ArrowRight size={16} aria-hidden="true" /></span>
           <p>{description}</p>
         </div>
