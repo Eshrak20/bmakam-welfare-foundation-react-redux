@@ -22,11 +22,7 @@
     "socialHeadingBn": "আমাদের কাজ অনুসরণ করুন",
     "quickLinks": [
       { "label": "Home", "labelBn": "হোম", "path": "/" },
-      { "label": "About Us", "labelBn": "আমাদের সম্পর্কে", "path": "/about" },
-      { "label": "Our Programs", "labelBn": "আমাদের প্রোগ্রাম", "path": "/programs" },
-      { "label": "Our Initiatives", "labelBn": "আমাদের উদ্যোগ", "path": "/initiatives" },
-      { "label": "Get Involved", "labelBn": "যুক্ত হোন", "path": "/get-involved" },
-      { "label": "Contact Us", "labelBn": "যোগাযোগ", "path": "/contact" }
+      { "label": "Donate Now", "labelBn": "এখনই অনুদান", "path": "/donation" }
     ],
     "socialLinks": [
       {

@@ -10,20 +10,11 @@ import { fetchSite } from "./features/site/siteSlice";
 import { languages } from "./i18n/languages";
 import MainLayout from "./layouts/MainLayout";
 import HomePage from "./pages/HomePage";
-import PortfolioPage from "./pages/PortfolioPage";
-import { DonationDetailPage, InitiativeDetailPage, ProgramDetailPage } from "./pages/DetailPages";
+import { InitiativeDetailPage, ProgramDetailPage } from "./pages/DetailPages";
+import { PrivacyPage, TermsPage } from "./pages/legal/LegalPages";
 import { updateSeoMetadata } from "./seo";
 
 const DonationPage = lazy(() => import("./pages/DonationPage"));
-const loadGenericPages = () => import("./pages/GenericPages");
-const AboutPage = lazy(() => loadGenericPages().then(({ AboutPage }) => ({ default: AboutPage })));
-const ContactPage = lazy(() => loadGenericPages().then(({ ContactPage }) => ({ default: ContactPage })));
-const GetInvolvedPage = lazy(() => loadGenericPages().then(({ GetInvolvedPage }) => ({ default: GetInvolvedPage })));
-const ImpactPage = lazy(() => loadGenericPages().then(({ ImpactPage }) => ({ default: ImpactPage })));
-const InitiativesPage = lazy(() => loadGenericPages().then(({ InitiativesPage }) => ({ default: InitiativesPage })));
-const ProgramsPage = lazy(() => loadGenericPages().then(({ ProgramsPage }) => ({ default: ProgramsPage })));
-const PrivacyPage = lazy(() => import("./pages/legal/LegalPages").then(({ PrivacyPage }) => ({ default: PrivacyPage })));
-const TermsPage = lazy(() => import("./pages/legal/LegalPages").then(({ TermsPage }) => ({ default: TermsPage })));
 
 export default function App() {
   return (
@@ -36,19 +27,12 @@ export default function App() {
 
         <Route path="/:lang" element={<MainLayout />}>
           <Route index element={<LanguageRoute><HomePage /></LanguageRoute>} />
-          <Route path="portfolio" element={<LanguageRoute><PortfolioPage /></LanguageRoute>} />
+          <Route path="donation" element={<LanguageRoute><DonationPage /></LanguageRoute>} />
           <Route path="programs/:programId" element={<LanguageRoute><ProgramDetailPage /></LanguageRoute>} />
           <Route path="initiatives/:initiativeId" element={<LanguageRoute><InitiativeDetailPage /></LanguageRoute>} />
-          <Route path="donation/:fundId" element={<LanguageRoute><DonationDetailPage /></LanguageRoute>} />
-          <Route path="about" element={<LanguageRoute><AboutPage /></LanguageRoute>} />
-          <Route path="programs" element={<LanguageRoute><ProgramsPage /></LanguageRoute>} />
-          <Route path="initiatives" element={<LanguageRoute><InitiativesPage /></LanguageRoute>} />
-          <Route path="get-involved" element={<LanguageRoute><GetInvolvedPage /></LanguageRoute>} />
-          <Route path="impact" element={<LanguageRoute><ImpactPage /></LanguageRoute>} />
-          <Route path="contact" element={<LanguageRoute><ContactPage /></LanguageRoute>} />
-          <Route path="donation" element={<LanguageRoute><DonationPage /></LanguageRoute>} />
           <Route path="privacy" element={<LanguageRoute><PrivacyPage /></LanguageRoute>} />
           <Route path="terms" element={<LanguageRoute><TermsPage /></LanguageRoute>} />
+          <Route path="*" element={<LanguageHomeRedirect />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/bn" replace />} />
@@ -77,6 +61,11 @@ function LanguageRedirect() {
     ? saved
     : "bn";
   return <Navigate to={`/${fallback}`} replace />;
+}
+
+function LanguageHomeRedirect() {
+  const { lang = "bn" } = useParams();
+  return <Navigate to={`/${lang}`} replace />;
 }
 
 function LanguageRoute({ children }: { children: ReactNode }) {

@@ -168,12 +168,36 @@
 .directory-card__title:hover svg { transform: translateX(3px); }
 .directory-card p { margin-top: 8px; color: var(--home-muted); font-size: .9rem; line-height: 1.55; }
 .directory-card__status { display: inline-block; margin-bottom: 8px; color: #a0691b; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.home-about__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; align-items: center; }
+.home-about__inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(380px, .85fr); gap: clamp(36px, 6vw, 88px); align-items: center; }
+.home-about__copy { min-width: 0; }
 .home-about h2, .home-join h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
 .home-about h2 { font-size: 40px; }
 .home-about p, .home-join p { margin-block: 13px 20px; line-height: 1.65; }
 .home-about__belief-lead { margin-bottom: 4px !important; font-weight: 700; }
 .home-about__belief-quote { color: #b47720; font-family: Georgia, "Noto Sans Bengali", serif; font-size: 40px; font-weight: 700; line-height: 1.25; }
+.home-about__visual { position: relative; display: grid; width: 100%; min-height: 500px; place-items: center; isolation: isolate; }
+.home-about__icon-cloud { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.home-about__floating-icon { position: absolute; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #ffffffb8; border-radius: 14px; background: #ffffff70; color: #176148; box-shadow: 0 10px 24px #315f3d16; animation: home-about-float 6s ease-in-out infinite; }
+.home-about__floating-icon svg { width: 20px; height: 20px; }
+.home-about__floating-icon--1 { top: 5%; left: 10%; width: 44px; height: 44px; color: #b47720; animation-delay: -1s; }
+.home-about__floating-icon--2 { top: 8%; right: 7%; width: 32px; height: 32px; animation-delay: -3.5s; }
+.home-about__floating-icon--3 { top: 27%; left: 0; width: 30px; height: 30px; animation-delay: -2.2s; }
+.home-about__floating-icon--4 { top: 25%; right: 0; width: 54px; height: 54px; color: #b47720; animation-delay: -4.8s; }
+.home-about__floating-icon--5 { bottom: 11%; left: 3%; width: 42px; height: 42px; animation-delay: -1.6s; }
+.home-about__floating-icon--6 { bottom: 3%; left: 27%; width: 30px; height: 30px; color: #b47720; animation-delay: -4.1s; }
+.home-about__floating-icon--7 { right: 16%; bottom: 9%; width: 48px; height: 48px; animation-delay: -2.7s; }
+.home-about__floating-icon--8 { right: 1%; bottom: 2%; width: 34px; height: 34px; color: #b47720; animation-delay: -5.3s; }
+.home-about__floating-icon--9 { top: 47%; left: 8%; width: 24px; height: 24px; animation-delay: -3.1s; }
+.home-about__floating-icon--10 { top: 48%; right: 8%; width: 28px; height: 28px; color: #b47720; animation-delay: -1.9s; }
+@keyframes home-about-float { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); } 50% { transform: translate3d(0, -12px, 0) rotate(5deg); } }
+.home-about__symbols { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: min(100%, 520px); }
+.home-about__symbol { display: grid; min-height: 300px; align-content: center; justify-items: center; gap: 16px; padding: 28px 22px; border: 1px solid #ffffff; border-radius: 26px; text-align: center; box-shadow: 0 20px 45px #315f3d18; }
+.home-about__symbol svg { padding: 17px; box-sizing: content-box; border-radius: 22px; background: #ffffffaa; color: #176148; }
+.home-about__symbol strong { color: var(--home-green); font-size: 1.15rem; }
+.home-about__symbol span { color: var(--home-muted); font-size: .84rem; line-height: 1.55; }
+.home-about__symbol--humanity { background: linear-gradient(155deg, #f5e7bd, #f8f3df); }
+.home-about__symbol--humanity svg { color: #b47720; }
+.home-about__symbol--community { background: linear-gradient(155deg, #dcecdf, #f2f7ef); }
 .home-purpose { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px; padding-block: 70px; }
 .home-purpose article { padding: 30px; border: 1px solid #dfe6dc; border-radius: 16px; background: #fff; box-shadow: 0 12px 28px #103e300c; }
 .home-purpose h2 { margin-bottom: 18px; font-family: Georgia, "Noto Sans Bengali", serif; font-size: 40px; line-height: 1.2; }
@@ -182,19 +206,38 @@
 .home-purpose ol { display: grid; gap: 14px; margin: 0; padding: 0; color: var(--home-muted); line-height: 1.6; list-style: none; counter-reset: mission; }
 .home-purpose li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; align-items: start; counter-increment: mission; font-weight: 600; }
 .home-purpose li::before { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: #b47720; color: #fff; content: counter(mission); font-size: 16px; font-weight: 800; line-height: 1; box-shadow: 0 4px 10px #b4772038; }
-.home-values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; list-style: none; }
-.home-values li { display: grid; gap: 10px; padding: 17px; border-radius: 8px; background: #fafbf7; font-weight: 650; }
 .home-join { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 38px; margin-block: 58px; background: var(--home-green); border-radius: 12px; color: white; }
 .home-join p { color: #deebe2; margin-bottom: 0; }
 .home-join .home-button { flex-shrink: 0; }
 .home-join__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .home-join__actions .home-button--light { border-color: #ffffff88; color: #fff; background: #ffffff10; }
 .home-join__actions .home-button--light:hover { background: #ffffff20; }
+.home-contact { padding-block: 72px; scroll-margin-top: 90px; }
+.home-contact__header { margin-bottom: 28px; }
+.home-contact__header h2 { margin: 8px 0 10px; color: var(--home-green); font-family: Georgia, "Noto Sans Bengali", serif; font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.15; }
+.home-contact__header > p:last-child { max-width: 620px; color: var(--home-muted); line-height: 1.7; }
+.home-contact__body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, .7fr); overflow: hidden; border: 1px solid #dce8df; border-radius: 22px; background: #fff; box-shadow: 0 18px 46px #103e3012; }
+.home-contact__form { padding: clamp(24px, 4vw, 44px); }
+.home-contact__form h3, .home-contact__info h3 { margin: 0; color: var(--home-green); font-family: Georgia, "Noto Sans Bengali", serif; font-size: 1.65rem; }
+.home-contact__form-intro { margin: 8px 0 26px; color: var(--home-muted); font-size: .9rem; line-height: 1.6; }
+.home-contact__form .form-input { border-color: #d6e3d9; background: #fcfefc; }
+.home-contact__form .form-input:focus { border-color: #176148; box-shadow: 0 0 0 3px #1761481f; }
+.home-contact__info { padding: clamp(26px, 4vw, 42px); background: linear-gradient(155deg, #103e30, #176148); color: #fff; }
+.home-contact__info .home-kicker { color: #f5d58c; }
+.home-contact__info h3 { color: #fff; }
+.home-contact__info-copy { margin-top: 12px; color: #d9e9df; line-height: 1.7; }
+.home-contact__details { display: grid; gap: 0; margin-top: 30px; }
+.home-contact__details a, .home-contact__details p { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 17px 0; border-top: 1px solid #ffffff2e; color: #fff; line-height: 1.55; text-decoration: none; }
+.home-contact__details svg { flex: none; margin-top: 3px; color: #f5d58c; }
+.home-contact__details span { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.home-contact__details small { color: #a9d0b8; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 
 :lang(bn) .foundation-hero h1 { line-height: 1.2; letter-spacing: -.02em; }
 :lang(bn) .home-section-heading h2, :lang(bn) .home-about h2, :lang(bn) .home-join h2 { line-height: 1.3; letter-spacing: -.015em; }
 
 @media (max-width: 900px) {
+  .home-about__inner { grid-template-columns: 1fr; gap: 30px; }
+  .home-about__visual { min-height: 440px; }
   .quick-donation { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; }
   .quick-donation__intro { grid-column: 1 / -1; }
 }
@@ -221,7 +264,13 @@
   .home-about__inner { grid-template-columns: 1fr; gap: 24px; }
   .home-about h2 { font-size: 32px; }
   .home-about__belief-quote { font-size: 32px; }
+  .home-about__visual { min-height: 420px; }
+  .home-about__symbols { width: 100%; }
+  .home-about__symbol { min-height: 260px; padding: 22px 16px; }
+  .home-about__floating-icon--3, .home-about__floating-icon--5, .home-about__floating-icon--9 { display: none; }
   .home-purpose { grid-template-columns: 1fr; padding-block: 44px; }
+  .home-contact { padding-block: 44px; }
+  .home-contact__body { grid-template-columns: 1fr; border-radius: 16px; }
   .home-purpose article { padding: 22px; }
   .home-purpose h2 { font-size: 32px; }
   .home-join { flex-direction: column; align-items: start; padding: 24px; }

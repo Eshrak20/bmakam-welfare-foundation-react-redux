@@ -253,18 +253,21 @@ function DetailLayout({ item, content, isHealthcare, kind }: { item: Program | I
   const id = item.id;
   const detail = englishDetails[id];
   const { lang = "en" } = useParams();
+  const { t } = useTranslation("home");
   const prefix = `/${lang}`;
   const isBangla = lang === "bn";
   const image = kind === "program" ? programImages[id] : initiativeImages[id] || programImages[id];
+  const displayTitle = isBangla ? t(item.titleKey) : detail?.title ?? t(item.titleKey);
+  const displayOverview = isBangla ? t(item.descriptionKey) : detail?.overview ?? t(item.descriptionKey);
   return <div className="detail-page"><div className="detail-container">
-    <Link className="detail-back" to={prefix}><ArrowLeft size={16} /> Back to home</Link>
+    <Link className="detail-back" to={prefix}><ArrowLeft size={16} /> {isBangla ? "হোমে ফিরে যান" : "Back to home"}</Link>
     <motion.header className="detail-header detail-header--split" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}>
-      <div className="detail-header__copy"><div className="detail-header__icon"><HeartPulse size={34} /></div><span className="detail-eyebrow">{kind === "program" ? "B-MAKAM PROGRAM" : "B-MAKAM INITIATIVE"}</span><h1>{detail?.title ?? item.titleKey}</h1><p>{detail?.overview ?? "A detailed B-MAKAM Welfare Foundation initiative."}</p></div>
-      <div className="detail-cover" style={{ backgroundImage: `url(${image})` }} aria-label={detail?.title ?? item.titleKey} role="img" />
+      <div className="detail-header__copy"><div className="detail-header__icon"><HeartPulse size={34} /></div><span className="detail-eyebrow">{kind === "program" ? (isBangla ? "বি-মাকাম কর্মসূচি" : "B-MAKAM PROGRAM") : (isBangla ? "বি-মাকাম উদ্যোগ" : "B-MAKAM INITIATIVE")}</span><h1>{displayTitle}</h1><p>{displayOverview}</p></div>
+      <div className="detail-cover" style={{ backgroundImage: `url(${image})` }} aria-label={displayTitle} role="img" />
     </motion.header>
     <article className={`detail-card ${isBangla ? "detail-card--bangla" : "detail-card--english"}`}>
       <span className="detail-label">{isBangla ? "বাংলা • মূল নথির কনটেন্ট" : "English details"}</span>
-      {isBangla ? content.map((paragraph, index) => <p key={`${id}-${index}`}>{paragraph}</p>) : <><h2>{detail?.title ?? "B-MAKAM Welfare Foundation"}</h2><p>{detail?.overview}</p><p>Implementation is subject to qualified professionals, applicable law, evidence-based standards and relevant regulatory approvals.</p></>}
+      {isBangla ? content.map((paragraph, index) => <p key={`${id}-${index}`}>{paragraph}</p>) : <><h2>{displayTitle}</h2><p>{displayOverview}</p><p>Implementation is subject to qualified professionals, applicable law, evidence-based standards and relevant regulatory approvals.</p></>}
     </article>
     {isHealthcare && <PatientDirectory />}
     {isHealthcare && <HealthcareServices language={isBangla ? "bn" : "en"} />}

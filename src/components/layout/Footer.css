@@ -48,10 +48,10 @@
 .site-footer__main {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(180px, .7fr) minmax(240px, .9fr);
-  gap: 3rem;
+  gap: 2.5rem;
   width: min(100% - 2rem, 80rem);
   margin-inline: auto;
-  padding-block: 3.5rem;
+  padding-block: 2.75rem 2.25rem;
 }
 
 .site-footer__brand-column {
@@ -141,6 +141,8 @@
   gap: 0.7rem;
   margin-top: 1.25rem;
 }
+
+.site-footer__brand-social { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 12%); }
 
 .site-footer__social-heading {
   font-size: 0.875rem;

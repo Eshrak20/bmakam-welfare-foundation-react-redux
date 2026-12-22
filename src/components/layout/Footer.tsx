@@ -54,13 +54,21 @@ function SocialIcon({ platform }: { platform: string }) {
 
 export default function Footer() {
   const { lang = "en" } = useParams();
-  const { t } = useTranslation("common");
+  const { t } = useTranslation(["common", "home"]);
   const { pathname } = useLocation();
 
   const site = useAppSelector((state) => state.site.data);
   const isBangla = lang === "bn";
 
   const donationPath = `/${lang}/donation`;
+  const quickLinks = [
+    { label: t("common:nav.home"), path: `/${lang}/` },
+    { label: t("home:pages.programs"), path: `/${lang}/#programs` },
+    { label: t("home:pages.initiatives"), path: `/${lang}/#initiatives` },
+    { label: t("home:sections.about"), path: `/${lang}/#about` },
+    { label: t("home:pages.contact.title"), path: `/${lang}/#contact` },
+    { label: t("common:nav.donate"), path: donationPath },
+  ];
 
   // Scroll smoothly if already on the donation page
   const handleDonationClick = (
@@ -159,6 +167,25 @@ export default function Footer() {
                     : site.footer.mission}
                 </p>
               </div>
+
+              {site && (
+                <div className="site-footer__social site-footer__brand-social">
+                  <span className="site-footer__social-heading">
+                    {isBangla
+                      ? site.footer.socialHeadingBn ?? t("common:footer.follow")
+                      : site.footer.socialHeading ?? t("common:footer.follow")}
+                  </span>
+                  <div className="site-footer__social-grid">
+                    {site.footer.socialLinks
+                      .filter(({ url }) => url)
+                      .map(({ platform, label, url }) => (
+                        <a key={platform} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="site-footer__social-link">
+                          <SocialIcon platform={platform} />
+                        </a>
+                      ))}
+                  </div>
+                </div>
+              )}
             </>
           )}
         </div>
@@ -183,16 +210,7 @@ export default function Footer() {
             className="site-footer__links"
             aria-label={t("footer.links")}
           >
-            {(site?.footer.quickLinks ?? []).map(
-              ({ path, label, labelBn }) => (
-                <Link
-                  key={path}
-                  to={`/${lang}${path}`}
-                >
-                  {isBangla ? labelBn ?? label : label}
-                </Link>
-              )
-            )}
+            {quickLinks.map(({ path, label }) => <Link key={path} to={path}>{label}</Link>)}
           </nav>
         </div>
 
@@ -385,47 +403,6 @@ export default function Footer() {
           )}
         </div>
 
-        {/* Social Media */}
-        {site && (
-          <div
-            style={{
-              gridColumn: "1 / -1",
-              borderTop: "1px solid rgba(255,255,255,0.1)",
-              paddingTop: "22px",
-            }}
-          >
-            <div
-              className="site-footer__social"
-              style={{ marginTop: 0 }}
-            >
-              <span className="site-footer__social-heading">
-                {isBangla
-                  ? site.footer.socialHeadingBn ??
-                    t("footer.follow")
-                  : site.footer.socialHeading ??
-                    t("footer.follow")}
-              </span>
-
-              <div className="site-footer__social-grid">
-                {site.footer.socialLinks
-                  .filter(({ url }) => url)
-                  .map(({ platform, label, url }) => (
-                    <a
-                      key={platform}
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      title={label}
-                      className="site-footer__social-link"
-                    >
-                      <SocialIcon platform={platform} />
-                    </a>
-                  ))}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Copyright and Legal Links */}
@@ -448,15 +425,11 @@ export default function Footer() {
 
           <div className="site-footer__legal">
             <Link to={`/${lang}/privacy`}>
-              {isBangla
-                ? "গোপনীয়তা নীতি"
-                : "Privacy Policy"}
+              {t("home:pages.privacy")}
             </Link>
 
             <Link to={`/${lang}/terms`}>
-              {isBangla
-                ? "শর্তাবলি"
-                : "Terms & Conditions"}
+              {t("home:pages.terms")}
             </Link>
           </div>
         </div>

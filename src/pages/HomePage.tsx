@@ -1,31 +1,30 @@
-import { ArrowRight, BookOpen, BrainCircuit, Building2, ChartNoAxesCombined, GraduationCap, HandHeart, Heart, HeartPulse, Leaf, Lightbulb, Microscope, PackageOpen, Recycle, ShieldCheck, Sprout, Users } from "lucide-react";
 import { motion } from "framer-motion";
+import { ArrowRight, BookOpen, BrainCircuit, Building2, ChartNoAxesCombined, GraduationCap, HandHeart, Heart, HeartPulse, Lightbulb, Mail, MapPin, Microscope, PackageOpen, Phone, Recycle, Sprout, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import { useAppSelector } from "../app/hooks";
+import DonationSupport from "../components/donations/DonationSupport";
+import ContactForm from "../components/forms/ContactForm";
 import HomeCampaigns from "../components/home/HomeCampaigns";
 import QuickDonation from "../components/home/QuickDonation";
-import DonationSupport from "../components/donations/DonationSupport";
 import { initiativeImages, programImages } from "../data/visuals";
-import "./home.css";
 import "./home-campaigns.css";
-
-const values = [
-  { Icon: ShieldCheck, key: "trust" },
-  { Icon: BookOpen, key: "community" },
-  { Icon: Leaf, key: "sustainable" },
-  { Icon: Heart, key: "inclusive" },
-];
+import "./home.css";
 
 const programIcons = { healthcare: HeartPulse, education: GraduationCap, humanitarian: HandHeart, hr: Users, environment: Recycle, research: Microscope, culture: BookOpen } as const;
 const initiativeIcons = { treatment: HeartPulse, hospital: Building2, "hr-institute": Users, "medical-city": ChartNoAxesCombined, resort: Sprout, enterprise: Lightbulb } as const;
+const aboutIcons = [Heart, Users, HeartPulse, GraduationCap, HandHeart, Recycle, BookOpen, Sprout, Lightbulb, Microscope];
 const missionItems = ["mission1", "mission2", "mission3", "mission4", "mission5", "mission6", "mission7"] as const;
 export default function HomePage() {
   const { lang = "en" } = useParams();
   const { t } = useTranslation(["home", "common"]);
+  const isBangla = lang === "bn";
   const programs = useAppSelector((state) => state.programs.data) || [];
   const initiatives = useAppSelector((state) => state.initiatives.data) || [];
+  const site = useAppSelector((state) => state.site.data);
   const prefix = `/${lang}`;
+  const visionText = String(t("home:visionText"));
+  const visionPoints = visionText.match(/[^।.]+[।.]/g)?.map((point) => point.trim()) || [visionText];
 
   return (
     <div className="foundation-home">
@@ -58,8 +57,8 @@ export default function HomePage() {
         </div>
       </section>
       <div className="home-container home-giving"><QuickDonation prefix={prefix} /></div>
-      <div className="home-container home-donation-support"><DonationSupport compact heading={t("common:nav.donate")} /></div>
       <HomeCampaigns prefix={prefix} />
+      <div className="home-container home-donation-support"><DonationSupport compact heading={t("common:nav.donate")} /></div>
       <section id="programs" className="home-container home-directory" aria-labelledby="programs-heading">
         <div className="home-section-heading">
           <div><p className="home-kicker">B-MAKAM</p><h2 id="programs-heading">{t("home:pages.programs")}</h2><p>{t("home:sections.programs")}</p></div>
@@ -82,9 +81,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className="home-about">
+      <section id="about" className="home-about">
         <div className="home-container home-about__inner">
-          <div>
+          <div className="home-about__copy">
             <h2>{t("home:sections.about")}</h2>
             <p>{t("home:aboutIntro")}</p>
             <p className="home-about__belief-lead">{t("home:aboutBeliefLead")}</p>
@@ -97,18 +96,32 @@ export default function HomePage() {
               {t("common:actions.learn")} <ArrowRight size={17} aria-hidden="true" />
             </a>
           </div>
-          <ul className="home-values">
-            {values.map(({ Icon, key }) => (
-              <li key={key}><Icon size={24} aria-hidden="true" />{t(`home:supportItems.${key}`)}</li>
-            ))}
-          </ul>
+          <div className="home-about__visual">
+            <div className="home-about__icon-cloud" aria-hidden="true">
+              {aboutIcons.map((Icon, index) => <span className={`home-about__floating-icon home-about__floating-icon--${index + 1}`} key={index}><Icon /></span>)}
+            </div>
+            <div className="home-about__symbols" aria-label={t("home:sections.support")}>
+              <div className="home-about__symbol home-about__symbol--humanity">
+                <Heart size={72} strokeWidth={1.35} aria-hidden="true" />
+                <strong>{t("home:supportItems.inclusive")}</strong>
+                <span>{t("home:hero.commitment")}</span>
+              </div>
+              <div className="home-about__symbol home-about__symbol--community">
+                <Users size={72} strokeWidth={1.35} aria-hidden="true" />
+                <strong>{t("home:supportItems.community")}</strong>
+                <span>{t("home:aboutInclusion")}</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
       <section className="home-purpose home-container" aria-label={`${t("home:visionTitle")} and ${t("home:missionTitle")}`}>
         <article className="home-purpose__vision">
           <p className="home-kicker">OUR VISION</p>
           <h2>{t("home:visionTitle")}</h2>
-          <p>{t("home:visionText")}</p>
+          <ol className="home-purpose__points">
+            {visionPoints.map((point, index) => <li key={`${point}-${index}`}>{point}</li>)}
+          </ol>
         </article>
         <article className="home-purpose__mission">
           <p className="home-kicker">OUR MISSION</p>
@@ -119,12 +132,34 @@ export default function HomePage() {
           </ol>
         </article>
       </section>
-      <section className="home-container home-join">
+      <section id="contact" className="home-container home-contact" aria-labelledby="home-contact-heading">
+        <div className="home-contact__header">
+          <p className="home-kicker">B-MAKAM CONTACT</p>
+          <h2 id="home-contact-heading">{t("home:pages.contact.title")}</h2>
+          <p>{t("home:pages.contact.notice")}</p>
+        </div>
+        <div className="home-contact__body">
+          <div className="home-contact__form">
+            <ContactForm />
+          </div>
+          <aside className="home-contact__info">
+            <p className="home-kicker">B-MAKAM</p>
+            <h3>{t("home:pages.contact.title")}</h3>
+            <p className="home-contact__info-copy">{t("home:hero.commitment")}</p>
+            {site && <div className="home-contact__details">
+              <a href={`tel:${site.phone}`}><Phone size={18} aria-hidden="true" /><span><small>{t("common:forms.phone")}</small>{site.phone}</span></a>
+              <a href={`mailto:${site.email}`}><Mail size={18} aria-hidden="true" /><span><small>{t("common:forms.email")}</small>{site.email}</span></a>
+              <p><MapPin size={18} aria-hidden="true" /><span><small>{isBangla ? "ঠিকানা" : "Location"}</small>{site.address}</span></p>
+            </div>}
+          </aside>
+        </div>
+      </section>
+      <section id="get-involved" className="home-container home-join">
         <div>
           <h2>{t("home:ctaTitle")}</h2>
           <p>{t("home:ctaText")}</p>
         </div>
-        <div className="home-join__actions"><Link className="home-button home-button--gold" to={`${prefix}/donation`}>{t("common:actions.donate")} <ArrowRight size={17} aria-hidden="true" /></Link><Link className="home-button home-button--light" to={`${prefix}/portfolio`}>Full portfolio <ArrowRight size={17} aria-hidden="true" /></Link></div>
+        <div className="home-join__actions"><Link className="home-button home-button--gold" to={`${prefix}/donation`}>{t("common:actions.donate")} <ArrowRight size={17} aria-hidden="true" /></Link><Link className="home-button home-button--light" to={`${prefix}/#about`}>About us <ArrowRight size={17} aria-hidden="true" /></Link></div>
       </section>
     </div>
   );

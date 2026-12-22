@@ -1,5 +1,15 @@
 [
+  {"id":"sadaqah","titleKey":"donations.sadaqah.title","descriptionKey":"donations.sadaqah.description","icon":"Heart"},
+  {"id":"winter","titleKey":"donations.winter.title","descriptionKey":"donations.winter.description","icon":"Shirt"},
+  {"id":"masjid","titleKey":"donations.masjid.title","descriptionKey":"donations.masjid.description","icon":"Landmark"},
+  {"id":"zakat","titleKey":"donations.zakat.title","descriptionKey":"donations.zakat.description","icon":"HandCoins"},
+  {"id":"skills","titleKey":"donations.skills.title","descriptionKey":"donations.skills.description","icon":"GraduationCap"},
   {"id":"general","titleKey":"donations.general.title","descriptionKey":"donations.general.description","icon":"Heart"},
+  {"id":"emergency","titleKey":"donations.emergency.title","descriptionKey":"donations.emergency.description","icon":"Siren"},
+  {"id":"meritorious","titleKey":"donations.meritorious.title","descriptionKey":"donations.meritorious.description","icon":"Award"},
+  {"id":"selfReliance","titleKey":"donations.selfReliance.title","descriptionKey":"donations.selfReliance.description","icon":"HandHeart"},
+  {"id":"treePlanting","titleKey":"donations.treePlanting.title","descriptionKey":"donations.treePlanting.description","icon":"TreePine"},
+  {"id":"iftar","titleKey":"donations.iftar.title","descriptionKey":"donations.iftar.description","icon":"Utensils"},
   {"id":"healthcare","titleKey":"donations.healthcare.title","descriptionKey":"donations.healthcare.description","icon":"Stethoscope"},
   {"id":"education","titleKey":"donations.education.title","descriptionKey":"donations.education.description","icon":"GraduationCap"},
   {"id":"relief","titleKey":"donations.relief.title","descriptionKey":"donations.relief.description","icon":"PackageOpen"},
@@ -8,5 +18,6 @@
   {"id":"hr","titleKey":"donations.hr.title","descriptionKey":"donations.hr.description","icon":"BriefcaseBusiness"},
   {"id":"research","titleKey":"donations.research.title","descriptionKey":"donations.research.description","icon":"FlaskConical"},
   {"id":"environment","titleKey":"donations.environment.title","descriptionKey":"donations.environment.description","icon":"Leaf"},
-  {"id":"institution","titleKey":"donations.institution.title","descriptionKey":"donations.institution.description","icon":"Landmark"}
+  {"id":"institution","titleKey":"donations.institution.title","descriptionKey":"donations.institution.description","icon":"Landmark"},
+  {"id":"notSignificant","titleKey":"donations.notSignificant.title","descriptionKey":"donations.notSignificant.description","icon":"CircleHelp"}
 ]

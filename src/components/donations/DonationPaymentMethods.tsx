@@ -11,8 +11,9 @@ export default function DonationPaymentMethods() {
 
   return (
     <div className="donation-methods" aria-label={t("common:nav.donate")}>
-      {paymentMethods.map(({ id, name, asset, size, number, Icon }) => (
+      {paymentMethods.map(({ id, name, asset, size, number, Icon }, index) => (
         <article className="donation-method" key={id}>
+          <span className="donation-method__number">{String(index + 1).padStart(2, "0")}</span>
           <Icon size={23} aria-hidden="true" />
           <h2>{id === "bank" ? t(name) : name}</h2>
           <div className="donation-qr">

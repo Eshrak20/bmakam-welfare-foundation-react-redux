@@ -5,6 +5,7 @@ import { submitDonation } from "../../features/donations/donationsSlice";
 import type { DonationCategory } from "../../types";
 import { SubmissionField } from "./SubmissionField";
 import { showSubmissionAlert } from "../../services/alerts/submissionAlert";
+import StyledSelect from "./StyledSelect";
 
 interface DonationFormProps { initialAmount?: string; initialCategory?: string; }
 const initialValues = { donor_name: "", email: "", phone: "", amount: "", category: "general", payment_method: "", transaction_id: "", message: "" };
@@ -46,9 +47,16 @@ export default function DonationForm({ initialAmount = "", initialCategory = "ge
         <SubmissionField label="Phone number" error={submission.errors.phone}><input name="phone" value={values.phone} onChange={update("phone")} className="form-input" required /></SubmissionField>
         <SubmissionField label="Donation amount" error={submission.errors.amount}><input type="number" min="1" name="amount" value={values.amount} onChange={update("amount")} className="form-input" required /></SubmissionField>
         <SubmissionField label="Donation category" error={submission.errors.category}>
-          <select name="category" value={values.category} onChange={update("category")} className="form-input" required>
-            {(categories.length ? categories : [{ id: "general", titleKey: "donations.general.title" } as DonationCategory]).map(({ id, titleKey }) => <option key={id} value={id}>{t(`home:${titleKey}`)}</option>)}
-          </select>
+          <input type="hidden" name="category" value={values.category} />
+          <StyledSelect
+            ariaLabel="Donation category"
+            value={values.category}
+            onChange={(category) => setValues({ ...values, category })}
+            options={(categories.length ? categories : [{ id: "general", titleKey: "donations.general.title" } as DonationCategory]).map(({ id, titleKey }) => ({
+              value: id,
+              label: t(`home:${titleKey}`),
+            }))}
+          />
         </SubmissionField>
         <SubmissionField label="Payment method" error={submission.errors.payment_method}>
         <select name="payment_method" value={values.payment_method} onChange={update("payment_method")} required>

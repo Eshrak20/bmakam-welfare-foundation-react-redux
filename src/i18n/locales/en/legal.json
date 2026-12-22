@@ -1,0 +1,24 @@
+{
+  "privacy": {
+    "title": "Privacy Policy",
+    "subtitle": "This policy explains how we protect information shared through this website.",
+    "intro": "B-MAKAM Welfare Foundation is committed to protecting the privacy of visitors and handling information responsibly.",
+    "sections": [
+      { "title": "Information We Collect", "paragraphs": ["This website may collect the name, email address, phone number and inquiry details that you choose to submit through its forms.", "We may also collect basic browser and language-preference information needed to make the website work properly."] },
+      { "title": "How We Use Information", "paragraphs": ["Submitted information is used to respond to contact, volunteer, partnership and donation inquiries.", "In this version, form data is stored only in the visitor’s browser and is not sent to a foundation backend."] },
+      { "title": "Data Storage and Safety", "paragraphs": ["Do not submit passwords, payment credentials or other sensitive financial information through these forms.", "Future integrations should use appropriate security controls, retention limits and documented privacy practices."] },
+      { "title": "Your Choices", "paragraphs": ["You can clear locally stored form submissions and language preferences through your browser settings.", "For privacy questions, please contact B-MAKAM Welfare Foundation using the contact details in the footer."] }
+    ]
+  },
+  "terms": {
+    "title": "Terms & Conditions",
+    "subtitle": "Please read these terms before using the website.",
+    "intro": "By using this website, you acknowledge that the information is provided for general nonprofit awareness and inquiry purposes.",
+    "sections": [
+      { "title": "Website Information", "paragraphs": ["We aim to keep the information on this website clear and useful, but content may change as programs and approvals develop.", "You may use the website for lawful, personal and informational purposes."] },
+      { "title": "Proposed Programs", "paragraphs": ["Proposed initiatives are concepts or planned activities. They are not operational facilities and do not represent completed projects or guaranteed services.", "Program delivery remains subject to qualified professionals, available resources and relevant approvals."] },
+      { "title": "Healthcare Disclaimer", "paragraphs": ["Healthcare information on this website is not medical advice, diagnosis or a treatment guarantee.", "Always consult qualified healthcare professionals and relevant authorities for individual medical decisions."] },
+      { "title": "Donations and Inquiries", "paragraphs": ["This version does not process real payments or confirm donations. Any future donation process will be communicated through an appropriate, documented channel.", "You are responsible for ensuring that information submitted through the website is accurate and appropriate to share."] }
+    ]
+  }
+}

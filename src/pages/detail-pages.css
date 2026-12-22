@@ -1,17 +1,18 @@
-.detail-page { min-height: 100%; padding: 42px clamp(20px, 5vw, 84px) 90px; background: #f7faf6; color: #123e30; text-align: left; }
+.detail-page { min-height: 100%; padding: 42px clamp(20px, 5vw, 84px) 90px; background: radial-gradient(circle at 8% 7%, #e5f1e5 0 12rem, transparent 26rem), #f7faf6; color: #123e30; text-align: left; }
 .detail-container { width: min(1440px, 100%); margin-inline: auto; }
 .detail-back { display: inline-flex; align-items: center; gap: 7px; color: #267052; font-size: .88rem; font-weight: 700; }
 .detail-header { max-width: 100%; padding: 48px 0 42px; }
-.detail-header--split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(420px, 1.1fr); align-items: center; gap: clamp(38px, 7vw, 120px); min-height: 500px; }
+.detail-header--split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(420px, 1.1fr); align-items: center; gap: clamp(38px, 7vw, 120px); min-height: 500px; padding-block: 56px 62px; }
 .detail-header__copy { max-width: 650px; }
-.detail-cover { width: 100%; height: clamp(360px, 45vw, 560px); margin: 0; border-radius: 4px; background-position: center; background-size: cover; box-shadow: 0 24px 46px #1e5b3c1c; }
-.detail-header__icon { display: grid; width: 64px; height: 64px; place-items: center; border-radius: 18px; background: #dfeee4; color: #176148; }
+.detail-cover { width: 100%; height: clamp(360px, 45vw, 560px); margin: 0; border: 10px solid #fff; border-radius: 28px; background-position: center; background-size: cover; box-shadow: 0 24px 46px #1e5b3c1c; }
+.detail-header__icon { display: grid; width: 64px; height: 64px; place-items: center; border: 1px solid #cfe2d2; border-radius: 18px; background: linear-gradient(145deg, #edf7ed, #d8ebdb); color: #176148; box-shadow: 0 10px 24px #1e5b3c12; }
 .detail-eyebrow, .detail-label { display: block; margin-top: 18px; color: #a8711e; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .detail-header h1 { margin: 12px 0; font-family: Georgia, serif; color: #123e30; font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: 1.05; }
 .detail-header p { color: #53695f; font-size: 1.08rem; line-height: 1.7; }
-.detail-card { padding: 26px; border: 1px solid #dce8df; border-radius: 16px; background: #fff; box-shadow: 0 14px 30px #1e5b3c0b; }
+.detail-card { padding: clamp(26px, 4vw, 44px); border: 1px solid #dce8df; border-radius: 20px; background: #fff; box-shadow: 0 14px 30px #1e5b3c0b; }
 .detail-card p { margin-top: 13px; line-height: 1.8; }
 .detail-card--bangla { font-family: UbuntuSans, Bornomala, sans-serif; font-size: 1rem; }
+.detail-card--bangla p + p { padding-top: 16px; border-top: 1px solid #edf3ed; }
 .detail-card--english { max-width: 920px; color: #53695f; }
 .detail-card--english h2 { margin-top: 16px; color: #123e30; font-size: 1.3rem; }
 .patient-directory { margin-top: 34px; padding: clamp(20px, 3vw, 38px); border: 1px solid #d5e5d8; border-radius: 18px; background: #eef6ed; }
