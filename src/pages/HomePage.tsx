@@ -2,7 +2,6 @@
 import { useParams } from "react-router-dom";
 
 import AboutSection from "../components/home/sections/AboutSection";
-import CampaignSection from "../components/home/sections/CampaignSection";
 import ContactSection from "../components/home/sections/ContactSection";
 import DonationSupportSection from "../components/home/sections/DonationSupportSection";
 import GetInvolvedSection from "../components/home/sections/GetInvolvedSection";
@@ -21,7 +20,7 @@ export default function HomePage() {
     <main className="foundation-home">
       <HeroSection prefix={prefix} />
       <QuickDonationSection prefix={prefix} />
-      <CampaignSection prefix={prefix} />
+      {/* <CampaignSection prefix={prefix} /> */}
       <ProgramsSection prefix={prefix} />
       <InitiativesSection prefix={prefix} />
       <AboutSection />

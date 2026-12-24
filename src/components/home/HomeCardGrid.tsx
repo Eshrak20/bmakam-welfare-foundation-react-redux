@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export interface HomeCardItem {
@@ -30,8 +30,9 @@ export default function HomeCardGrid({ cards }: { cards: HomeCardItem[] }) {
           </div>
           <div className="campaign-card__body">
             <span className="campaign-card__icon"><Icon size={20} aria-hidden="true" /></span>
-            <h3>{title}</h3>
-            <p>{description}</p>
+            <h3 className="line-clamp-2">{title}</h3>
+
+            <p className="line-clamp-3">{description}</p>
             <span className="campaign-card__link">{action} <ArrowRight size={16} aria-hidden="true" /></span>
           </div>
           <Link className="campaign-card__overlay-link" to={to} aria-label={`${action}: ${title}`} />

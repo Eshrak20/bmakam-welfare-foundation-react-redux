@@ -1,13 +1,13 @@
 
 import {
-    BookOpen,
-    BrainCircuit,
-    GraduationCap,
-    HandHeart,
-    HeartPulse,
-    Microscope,
-    Recycle,
-    Users,
+  BookOpen,
+  BrainCircuit,
+  GraduationCap,
+  HandHeart,
+  HeartPulse,
+  Microscope,
+  Recycle,
+  Users,
 } from "lucide-react";
 
 import { useTranslation } from "react-i18next";
