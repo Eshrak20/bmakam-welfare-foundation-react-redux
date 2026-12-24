@@ -1,0 +1,11 @@
+@keyframes language-transition-ring {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.language-transition-ring {
+  animation-name: language-transition-ring;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}

@@ -34,6 +34,16 @@ Language definitions are in `src/i18n/languages.ts`. English and Bangla currentl
 
 Representative flags use ISO country codes from the language configuration. Change a flag by changing `country`.
 
+### Language loading screen
+The full-screen language transition is controlled at build time:
+
+```env
+VITE_LANGUAGE_LOADING_ENABLED=true
+VITE_LANGUAGE_LOADING_DURATION_MS=4000
+```
+
+Set `VITE_LANGUAGE_LOADING_ENABLED=false` to disable it. The duration must be between 3000 and 5000 milliseconds. Copy `.env.example` to `.env.local` to configure these values locally; production deployments should set them before building.
+
 ## SEO
 English page titles, descriptions, target phrases and organization details are maintained in `src/i18n/locales/en/seo.json`. The production build generates route-specific metadata for English and Bangla pages, including canonical URLs, language alternates, social sharing tags and JSON-LD structured data. Keep `public/sitemap.xml` in sync when adding or removing public routes, and submit it to Google Search Console after deployment.
 

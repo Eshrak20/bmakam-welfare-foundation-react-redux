@@ -8,6 +8,7 @@ import { fetchNavigation } from "./features/navigation/navigationSlice";
 import { fetchPrograms } from "./features/programs/programsSlice";
 import { fetchSite } from "./features/site/siteSlice";
 import { languages } from "./i18n/languages";
+import { isLanguageNavigationState } from "./i18n/languageNavigation";
 import MainLayout from "./layouts/MainLayout";
 import HomePage from "./pages/HomePage";
 import { DonationDetailPage, InitiativeDetailPage, ProgramDetailPage } from "./pages/DetailPages";
@@ -86,9 +87,30 @@ function LanguageRoute({ children }: { children: ReactNode }) {
 
 
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, state } = useLocation();
 
   useEffect(() => {
+    if (isLanguageNavigationState(state)) {
+      const languageNavigation = state;
+      let secondFrame = 0;
+      const firstFrame = requestAnimationFrame(() => {
+        secondFrame = requestAnimationFrame(() => {
+          const savedAnchor = languageNavigation.anchor;
+          const anchor = savedAnchor ? document.getElementById(savedAnchor.id) : null;
+          const top = anchor && savedAnchor
+            ? window.scrollY + anchor.getBoundingClientRect().top - savedAnchor.top
+            : languageNavigation.scrollY;
+
+          window.scrollTo({ top: Math.max(0, top), left: 0, behavior: "instant" });
+        });
+      });
+
+      return () => {
+        cancelAnimationFrame(firstFrame);
+        if (secondFrame) cancelAnimationFrame(secondFrame);
+      };
+    }
+
     if (hash) {
       // Wait for the new page content to render
       requestAnimationFrame(() => {
@@ -107,7 +129,7 @@ function ScrollManager() {
       left: 0,
       behavior: "instant",
     });
-  }, [pathname, hash]);
+  }, [pathname, hash, state]);
 
   return null;
 }

@@ -3,6 +3,6 @@
   "actions":{"explore":"Explore Programs","donate":"Donate Now","learn":"Learn More","submit":"Submit","menu":"Open menu","close":"Close"},
   "footer":{"about":"A nonprofit foundation committed to helping communities build a better tomorrow.","links":"Quick Links","contact":"Contact","follow":"Follow our work","mission":"Together for a better society","donate":"Support our work","visit":"Visit our website","rights":"All rights reserved."},
   "forms":{"name":"Full name","email":"Email address","phone":"Phone number","subject":"Subject","message":"Message","amount":"Donation amount","category":"Donation category","browserOnly":"Submissions are currently stored only in this browser and are not delivered to the foundation.","success":"Your submission was saved in this browser.","error":"Something went wrong. Please try again.","required":"This field is required.","invalidEmail":"Please enter a valid email address."},
-  "language":{"select":"Select language","search":"Search languages","comingSoon":"Coming soon"},
+  "language":{"select":"Select language","search":"Search languages","comingSoon":"Coming soon","switching":"Switching language...","pleaseWait":"Please wait a moment."},
   "status":{"loading":"Loading...","error":"We could not load this information."}
 }
