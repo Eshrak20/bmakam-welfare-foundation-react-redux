@@ -10,7 +10,7 @@ export interface Language {
 export const languages: Language[] = [
   { code:"en", englishName:"English", nativeName:"English", country:"GB", dir:"ltr", available:true },
   { code:"bn", englishName:"Bangla", nativeName:"বাংলা", country:"BD", dir:"ltr", available:true },
-  { code:"ar", englishName:"Arabic", nativeName:"العربية", country:"SA", dir:"rtl", available:false },
+  { code:"ar", englishName:"Arabic", nativeName:"العربية", country:"SA", dir:"rtl", available:true },
   { code:"hi", englishName:"Hindi", nativeName:"हिन्दी", country:"IN", dir:"ltr", available:false },
   { code:"ur", englishName:"Urdu", nativeName:"اردو", country:"PK", dir:"rtl", available:false },
   { code:"zh-CN", englishName:"Chinese Simplified", nativeName:"简体中文", country:"CN", dir:"ltr", available:false },

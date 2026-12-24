@@ -109,7 +109,7 @@
 
   /* Contact */
   .home-contact {
-    @apply scroll-mt-24 py-11 sm:py-[72px];
+    @apply scroll-mt-24 py-1 sm:py-[72px];
   }
 
   .home-contact__header {
