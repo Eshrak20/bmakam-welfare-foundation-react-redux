@@ -83,6 +83,17 @@
 .detail-donate:hover { background: #0e4633; box-shadow: 0 10px 22px #14553d38; transform: translateY(-2px); }
 .detail-programs-link { padding: 10px 16px; border: 1px solid #9dbca8; background: #fff; color: #14553d; }
 .detail-programs-link:hover { border-color: #14553d; background: #eef7f0; box-shadow: 0 8px 18px #1e5b3c12; transform: translateY(-2px); }
+.detail-information { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; margin-top: 28px; }
+.detail-information__card { min-width: 0; padding: clamp(24px, 3vw, 36px); border: 1px solid #dce8df; border-radius: 18px; background: linear-gradient(145deg, #fff, #f8fcf7); box-shadow: 0 14px 30px #1e5b3c0b; }
+.detail-information__card .detail-label { margin-top: 0; }
+.detail-information__card h2 { margin-top: 10px; color: #123e30; font-family: Georgia, serif; font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.2; }
+.detail-information__card h3 { margin-top: 24px; color: #14553d; font-size: 1rem; }
+.detail-information__card > p { margin-top: 14px; color: #53695f; line-height: 1.75; }
+.detail-information__card blockquote { margin-top: 18px; padding: 14px 18px; border-left: 3px solid #b47720; background: #f6f1e6; color: #72501d; font-weight: 700; line-height: 1.65; }
+.detail-information__card ul { display: grid; gap: 11px; margin: 18px 0 0; padding: 0; list-style: none; }
+.detail-information__card li { position: relative; padding-left: 22px; color: #53695f; line-height: 1.65; }
+.detail-information__card li::before { position: absolute; top: .62em; left: 2px; width: 8px; height: 8px; border-radius: 50%; background: #b47720; content: ""; }
+.detail-information__note { margin-top: 22px !important; padding: 15px 17px; border-radius: 10px; background: #f4f7ef; color: #5d6c5b !important; font-size: .9rem; }
 @media (min-width: 761px) {
   .detail-actions { display: grid; grid-template-columns: max-content minmax(0, 1fr); width: min(100%, 960px); max-width: none; padding: 14px 16px; border: 1px solid #d8e8da; border-radius: 14px; background: #f8fcf7; box-shadow: 0 12px 26px #1e5b3c0d; }
   .detail-actions .detail-programs-link { width: 100%; }

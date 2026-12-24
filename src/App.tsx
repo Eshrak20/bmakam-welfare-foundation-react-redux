@@ -10,7 +10,7 @@ import { fetchSite } from "./features/site/siteSlice";
 import { languages } from "./i18n/languages";
 import MainLayout from "./layouts/MainLayout";
 import HomePage from "./pages/HomePage";
-import { InitiativeDetailPage, ProgramDetailPage } from "./pages/DetailPages";
+import { DonationDetailPage, InitiativeDetailPage, ProgramDetailPage } from "./pages/DetailPages";
 import { PrivacyPage, TermsPage } from "./pages/legal/LegalPages";
 import { updateSeoMetadata } from "./seo";
 
@@ -28,6 +28,7 @@ export default function App() {
         <Route path="/:lang" element={<MainLayout />}>
           <Route index element={<LanguageRoute><HomePage /></LanguageRoute>} />
           <Route path="donation" element={<LanguageRoute><DonationPage /></LanguageRoute>} />
+          <Route path="donation/:fundId" element={<LanguageRoute><DonationDetailPage /></LanguageRoute>} />
           <Route path="programs/:programId" element={<LanguageRoute><ProgramDetailPage /></LanguageRoute>} />
           <Route path="initiatives/:initiativeId" element={<LanguageRoute><InitiativeDetailPage /></LanguageRoute>} />
           <Route path="privacy" element={<LanguageRoute><PrivacyPage /></LanguageRoute>} />

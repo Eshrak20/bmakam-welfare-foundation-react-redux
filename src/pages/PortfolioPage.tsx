@@ -1,5 +1,5 @@
-import { BookOpen, ChevronDown, Globe2, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
+import { BookOpen, ChevronDown, Globe2, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import "./portfolio.css";
 

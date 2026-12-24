@@ -1,6 +1,11 @@
 
 @import "tailwindcss";
 @import "./theme.css";
+@import "../../pages/home.css";
+@import "../../pages/home-campaigns.css";
+/* ========================================
+   FONTS
+======================================== */
 
 @font-face {
   font-family: "Noto Sans Bengali";
@@ -89,34 +94,36 @@ body {
    TYPOGRAPHY
 ======================================== */
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin-top: 0;
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-}
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-top: 0;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
 
-h1 {
-  font-size: clamp(2.25rem, 5vw, 3.75rem);
-}
+  h1 {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+  }
 
-h2 {
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-}
+  h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
 
-h3 {
-  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
-}
+  h3 {
+    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  }
 
-p {
-  margin-top: 0;
+  p {
+    margin-top: 0;
+  }
 }
 
 /* ========================================
