@@ -1,0 +1,38 @@
+.rich-text > :first-child {
+  margin-top: 0;
+}
+
+.rich-text > :last-child {
+  margin-bottom: 0;
+}
+
+.rich-text p,
+.rich-text ul,
+.rich-text ol,
+.rich-text blockquote,
+.rich-text pre {
+  margin-block: 0 0.75em;
+}
+
+.rich-text ul,
+.rich-text ol {
+  padding-inline-start: 1.5em;
+}
+
+.rich-text ul {
+  list-style: disc;
+}
+
+.rich-text ol {
+  list-style: decimal;
+}
+
+.rich-text blockquote {
+  border-inline-start: 2px solid currentColor;
+  padding-inline-start: 0.75em;
+}
+
+.rich-text a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

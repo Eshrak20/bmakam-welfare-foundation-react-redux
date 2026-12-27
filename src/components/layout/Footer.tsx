@@ -8,21 +8,59 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import type { MouseEvent } from "react";
+import { useEffect, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
+import type { IconType } from "react-icons";
+import {
+  FaFacebook,
+  FaInstagram,
+  FaLinkedin,
+  FaTelegram,
+  FaTiktok,
+  FaWhatsapp,
+  FaXTwitter,
+  FaYoutube,
+} from "react-icons/fa6";
 import {
   Link,
   useLocation,
   useParams,
 } from "react-router-dom";
-import { useAppSelector } from "../../app/hooks";
+import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { fetchFooter } from "../../features/footer/footerSlice";
+import RichText from "../rich-text/RichText";
 import ContactPageLink from "./ContactPageLink";
 import "./Footer.css";
 import "./FooterResponsive.css";
 
 const copyrightYear = new Date().getFullYear();
 
-function SocialIcon({ platform }: { platform: string }) {
+const approvedSocialIcons: Record<string, IconType> = {
+  FaFacebook,
+  FaInstagram,
+  FaLinkedin,
+  FaTiktok,
+  FaTelegram,
+  FaWhatsapp,
+  FaXTwitter,
+  FaYoutube,
+};
+
+function SocialIcon({
+  platform,
+  icon,
+  allowPlatformFallback = true,
+}: {
+  platform: string;
+  icon?: string | null;
+  allowPlatformFallback?: boolean;
+}) {
+  const ApprovedIcon = icon ? approvedSocialIcons[icon] : undefined;
+  if (ApprovedIcon) return <ApprovedIcon size={18} aria-hidden="true" />;
+  if (!allowPlatformFallback) {
+    return <span className="site-footer__social-mark" aria-hidden="true">•</span>;
+  }
+
   if (platform === "whatsapp")
     return <MessageCircle size={18} aria-hidden="true" />;
 
@@ -58,7 +96,46 @@ export default function Footer() {
   const { pathname } = useLocation();
 
   const site = useAppSelector((state) => state.site.data);
+  const footer = useAppSelector((state) => state.footer);
+  const dispatch = useAppDispatch();
   const isBangla = lang === "bn";
+  const isArabic = lang === "ar";
+
+  useEffect(() => {
+    if (footer.status === "idle") void dispatch(fetchFooter());
+  }, [dispatch, footer.status]);
+
+  const localize = (en: string | null, bn: string | null, ar: string | null) =>
+    (isBangla ? bn : isArabic ? ar : en) || en || "";
+  const apiAddresses = footer.data?.addresses ?? [];
+  const apiSocialLinks = footer.data?.social_media ?? [];
+  const about = footer.data?.content
+    ? localize(
+      footer.data.content.long_description_en,
+      footer.data.content.long_description_bn,
+      footer.data.content.long_description_ar,
+    ) || (isBangla ? site?.footer.aboutBn : site?.footer.about)
+    : isBangla ? site?.footer.aboutBn : site?.footer.about;
+  const mission = footer.data?.content
+    ? localize(
+      footer.data.content.highlighted_description_en,
+      footer.data.content.highlighted_description_bn,
+      footer.data.content.highlighted_description_ar,
+    ) || (isBangla ? site?.footer.missionBn : site?.footer.mission)
+    : isBangla ? site?.footer.missionBn : site?.footer.mission;
+  const socialLinks = apiSocialLinks.length
+    ? apiSocialLinks
+      .filter(({ url }) => url)
+      .map(({ icon, platform, url }) => ({
+        icon,
+        platform: platform.toLowerCase(),
+        label: platform,
+        url,
+        allowPlatformFallback: false,
+      }))
+    : (site?.footer.socialLinks ?? [])
+      .filter(({ url }) => url)
+      .map((link) => ({ ...link, icon: null, allowPlatformFallback: true }));
 
   const donationPath = `/${lang}/donation`;
   const quickLinks = [
@@ -142,52 +219,40 @@ export default function Footer() {
                   </span>
                 </span>
               </Link>
-
-              {/* About Foundation */}
-              <p className="site-footer__about">
-                {isBangla
-                  ? site.footer.aboutBn
-                  : site.footer.about}
-              </p>
-
-              {/* Mission */}
-              <div className="site-footer__mission">
-                <h3 className="site-footer__mission-title">
-                  <HandHeart
-                    size={17}
-                    aria-hidden="true"
-                  />
-
-                  {t("footer.mission")}
-                </h3>
-
-                <p className="site-footer__mission-copy site-footer__vision-quote">
-                  {isBangla
-                    ? site.footer.missionBn
-                    : site.footer.mission}
-                </p>
-              </div>
-
-              {site && (
-                <div className="site-footer__social site-footer__brand-social">
-                  <span className="site-footer__social-heading">
-                    {isBangla
-                      ? site.footer.socialHeadingBn ?? t("common:footer.follow")
-                      : site.footer.socialHeading ?? t("common:footer.follow")}
-                  </span>
-                  <div className="site-footer__social-grid">
-                    {site.footer.socialLinks
-                      .filter(({ url }) => url)
-                      .map(({ platform, label, url }) => (
-                        <a key={platform} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="site-footer__social-link">
-                          <SocialIcon platform={platform} />
-                        </a>
-                      ))}
-                  </div>
-                </div>
-              )}
             </>
           )}
+
+          {/* About Foundation */}
+          {about && <RichText content={about} className="site-footer__about" />}
+
+          {/* Mission */}
+          {mission && (
+            <div className="site-footer__mission">
+              <RichText content={mission} className="site-footer__mission-copy site-footer__vision-quote" />
+            </div>
+          )}
+
+          {socialLinks.length > 0 && (
+            <div className="site-footer__social site-footer__brand-social">
+              <span className="site-footer__social-heading">
+                {isBangla
+                  ? site?.footer.socialHeadingBn ?? t("common:footer.follow")
+                  : site?.footer.socialHeading ?? t("common:footer.follow")}
+              </span>
+              <div className="site-footer__social-grid">
+                {socialLinks.map(({ allowPlatformFallback, icon, platform, label, url }) => (
+                  <a key={`${platform}-${url}`} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="site-footer__social-link">
+                    <SocialIcon
+                      platform={platform}
+                      icon={icon}
+                      allowPlatformFallback={allowPlatformFallback}
+                    />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+          {footer.error && <p role="status" className="site-footer__about">{footer.error}</p>}
         </div>
 
         {/* Quick Links */}
@@ -230,36 +295,57 @@ export default function Footer() {
             {t("footer.contact")}
           </h3>
 
-          {site && (
+          {(site || apiAddresses.length > 0) && (
             <>
               {/* Contact Information */}
               <div className="site-footer__contact">
-                <a href={`tel:${site.phone}`}>
-                  <Phone
-                    size={17}
-                    aria-hidden="true"
-                  />
-
-                  <span>{site.phone}</span>
-                </a>
-
-                <a href={`mailto:${site.email}`}>
-                  <Mail
-                    size={17}
-                    aria-hidden="true"
-                  />
-
-                  <span>{site.email}</span>
-                </a>
-
-                <p>
-                  <MapPin
-                    size={17}
-                    aria-hidden="true"
-                  />
-
-                  <span>{site.address}</span>
-                </p>
+                {apiAddresses.length > 0
+                  ? apiAddresses.map((address) => {
+                    const localizedAddress = localize(
+                      address.address_en,
+                      address.address_bn,
+                      address.address_ar,
+                    );
+                    return (
+                      <div key={address.id}>
+                        {address.label && <strong>{address.label}</strong>}
+                        {address.phone && (
+                          <a href={`tel:${address.phone}`}>
+                            <Phone size={17} aria-hidden="true" />
+                            <span>{address.phone}</span>
+                          </a>
+                        )}
+                        {address.email && (
+                          <a href={`mailto:${address.email}`}>
+                            <Mail size={17} aria-hidden="true" />
+                            <span>{address.email}</span>
+                          </a>
+                        )}
+                        <div className="site-footer__contact-address">
+                          <MapPin size={17} aria-hidden="true" />
+                          <div className="site-footer__contact-address-copy">
+                            {localizedAddress && <RichText content={localizedAddress} />}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })
+                  : site ? (
+                    <>
+                      <a href={`tel:${site.phone}`}>
+                        <Phone size={17} aria-hidden="true" />
+                        <span>{site.phone}</span>
+                      </a>
+                      <a href={`mailto:${site.email}`}>
+                        <Mail size={17} aria-hidden="true" />
+                        <span>{site.email}</span>
+                      </a>
+                      <p>
+                        <MapPin size={17} aria-hidden="true" />
+                        <span>{site.address}</span>
+                      </p>
+                    </>
+                  ) : null}
               </div>
 
               <ContactPageLink className="site-footer__contact-form-link" />

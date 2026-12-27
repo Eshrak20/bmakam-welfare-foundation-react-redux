@@ -3,12 +3,22 @@ import { useTranslation } from "react-i18next";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { submitDonation } from "../../features/donations/donationsSlice";
 import { showSubmissionAlert } from "../../services/alerts/submissionAlert";
-import type { DonationCategory } from "../../types";
 import StyledSelect from "./StyledSelect";
 import { SubmissionField } from "./SubmissionField";
 
 interface DonationFormProps { initialAmount?: string; initialCategory?: string; }
-const initialValues = { donor_name: "", email: "", phone: "", amount: "", category: "general", payment_method: "", transaction_id: "", message: "" };
+type PaymentMethod = "bank" | "bkash";
+interface DonationFormValues {
+  donor_name: string;
+  email: string;
+  phone: string;
+  amount: string;
+  category: string;
+  payment_method: PaymentMethod;
+  transaction_id: string;
+  message: string;
+}
+const initialValues: DonationFormValues = { donor_name: "", email: "", phone: "", amount: "", category: "general", payment_method: "bank", transaction_id: "", message: "" };
 
 export default function DonationForm({ initialAmount = "", initialCategory = "general" }: DonationFormProps) {
   const { t } = useTranslation(["home"]);
@@ -28,14 +38,20 @@ export default function DonationForm({ initialAmount = "", initialCategory = "ge
       ...(transaction_id.trim() ? { transaction_id: transaction_id.trim() } : {}),
       ...(message.trim() ? { message: message.trim() } : {}),
     })).then((action) => {
-      const success = submitDonation.fulfilled.match(action);
-      if (success) setValues({ ...initialValues, amount: initialAmount, category: initialCategory });
-      const failureMessage = action.payload && typeof action.payload === "object" && "message" in action.payload && typeof action.payload.message === "string"
-        ? action.payload.message
-        : "Please check the form and try again.";
+      if (submitDonation.fulfilled.match(action)) {
+        setValues({ ...initialValues, amount: initialAmount, category: initialCategory });
+        void showSubmissionAlert({
+          success: true,
+          message: action.payload.message,
+          successTitle: "Donation submitted successfully",
+          errorTitle: "We could not submit your donation",
+        });
+        return;
+      }
+
       void showSubmissionAlert({
-        success,
-        message: success ? action.payload.message : failureMessage,
+        success: false,
+        message: action.payload?.message ?? "Please check the form and try again.",
         successTitle: "Donation submitted successfully",
         errorTitle: "We could not submit your donation",
       });
@@ -96,7 +112,7 @@ export default function DonationForm({ initialAmount = "", initialCategory = "ge
               onChange={(category) => setValues({ ...values, category })}
               options={(categories.length
                 ? categories
-                : [{ id: "general", titleKey: "donations.general.title" } as DonationCategory]
+                : [{ id: "general", titleKey: "donations.general.title" }]
               ).map(({ id, titleKey }) => ({
                 value: id,
                 label: t(`home:${titleKey}`),
@@ -111,7 +127,9 @@ export default function DonationForm({ initialAmount = "", initialCategory = "ge
           <StyledSelect
             ariaLabel="Payment method"
             value={values.payment_method}
-            onChange={(payment_method) => setValues({ ...values, payment_method })}
+            onChange={(payment_method) => {
+              if (payment_method === "bank" || payment_method === "bkash") setValues({ ...values, payment_method });
+            }}
             options={[
               { value: "bank", label: "Bank account" },
               { value: "bkash", label: "bKash" },
@@ -130,6 +148,14 @@ export default function DonationForm({ initialAmount = "", initialCategory = "ge
       </div>
       <SubmissionField label="Message" error={submission.errors.message}><textarea name="message" rows={5} value={values.message} onChange={update("message")} className="form-input" /></SubmissionField>
       <p className="text-xs text-muted-foreground">Do not enter card numbers, CVV, PINs, passwords, or other sensitive payment data.</p>
+      {submission.message && (
+        <p
+          role={submission.status === "failed" ? "alert" : "status"}
+          className={submission.status === "failed" ? "text-sm text-destructive" : "text-sm text-primary"}
+        >
+          {submission.message}
+        </p>
+      )}
       <button type="submit" disabled={submission.status === "loading"} className="min-h-12 rounded-lg bg-primary px-6 font-bold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit">
         {submission.status === "loading" ? "Submitting…" : "Submit"}
       </button>

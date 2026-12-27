@@ -14,23 +14,50 @@
 .site-header__brand { flex: none; }
 .site-header__brand img { display: block; width: 116px; height: 60px; object-fit: contain; }
 .site-header__actions { gap: 8px; }
-.language-selector__shortcuts { display: flex; align-items: center; gap: 4px; }
-.language-selector__shortcut { min-height: 40px; padding: 0 10px; border: 1px solid #dce5dc; border-radius: 7px; background: #fff; color: #12503a; font-size: .82rem; font-weight: 700; white-space: nowrap; }
+.language-selector { flex: none; }
+.language-selector__shortcuts { display: flex; align-items: center; gap: 5px; }
+.language-selector__shortcut { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 7px; padding: 0 9px; border: 1px solid #dce5dc; border-radius: 7px; background: #fff; color: #12503a; font-size: .82rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
 .language-selector__shortcut:hover, .language-selector__shortcut[aria-pressed="true"] { background: #f1f6f2; border-color: #12503a; }
-.language-selector__dropdown { display: none; }
-.site-header__contact, .site-header__donate { display: flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 13px; border-radius: 7px; color: #12503a; font-size: .85rem; font-weight: 700; white-space: nowrap; }
+.language-selector__shortcut:focus-visible { outline: 2px solid #b47720; outline-offset: 2px; }
+.language-selector__flag { display: block; flex: 0 0 auto; width: 20px; height: 15px; border-radius: 2px; object-fit: contain; }
+.language-selector__name { line-height: 1; }
+.site-header__contact, .site-header__media, .site-header__donate { display: flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 13px; border-radius: 7px; color: #12503a; font-size: .85rem; font-weight: 700; white-space: nowrap; }
 .site-header__contact { border: 1px solid #dce5dc; }
 .site-header__contact:hover { background: #f1f6f2; }
+.site-header__media { border: 1px solid #dce5dc; }
+.site-header__media:hover { background: #f1f6f2; }
 .site-header__donate { background: #12503a; color: #fff; }
 .site-header__donate:hover { background: #1b674b; }
 
-@media (max-width: 767px) {
-  .language-selector__shortcuts { display: none; }
-  .language-selector__dropdown { display: block; }
+@media (max-width: 900px) {
+  .site-header__contact, .site-header__media { display: none; }
+  .site-header__donate { width: 40px; min-height: 40px; justify-content: center; padding-inline: 0; }
+  .site-header__donate span { display: none; }
+  .language-selector__shortcuts { gap: 7px; }
+  .language-selector__shortcut { width: auto; min-height: 36px; gap: 5px; padding-inline: 6px; border-color: transparent; background: transparent; }
+  .language-selector__shortcut:hover, .language-selector__shortcut[aria-pressed="true"] { border-color: #dce5dc; background: #f1f6f2; }
+  .language-selector__flag { width: 19px; height: 13px; }
+  .language-selector__name { display: inline; font-size: .75rem; }
 }
 
 @media (max-width: 480px) {
-  .site-header__inner { width: calc(100% - 24px); gap: 8px; min-height: 65px; }
-  .site-header__brand img { width: 92px; height: 52px; }
-  .site-header__donate { display: none; }
+  .site-header__inner { width: calc(100% - 20px); gap: 6px; min-height: 62px; }
+  .site-header__brand img { width: 74px; height: 50px; }
+  .site-header__actions { gap: 7px; }
+  .language-selector__shortcuts { gap: 4px; }
+  .language-selector__shortcut { min-height: 36px; gap: 3px; padding-inline: 4px; }
+  .language-selector__flag { width: 17px; height: 12px; }
+  .language-selector__name { font-size: .66rem; }
+  .site-header__donate { width: 36px; min-height: 36px; }
+}
+
+@media (max-width: 350px) {
+  .site-header__inner { width: calc(100% - 16px); gap: 3px; }
+  .site-header__brand img { width: 56px; }
+  .site-header__actions { gap: 4px; }
+  .language-selector__shortcuts { gap: 2px; }
+  .language-selector__shortcut { gap: 3px; padding-inline: 3px; }
+  .language-selector__flag { width: 15px; height: 11px; }
+  .language-selector__name { font-size: .56rem; }
+  .site-header__donate { width: 34px; min-height: 34px; }
 }

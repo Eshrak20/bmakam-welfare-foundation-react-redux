@@ -10,6 +10,7 @@ import InitiativesSection from "../components/home/sections/InitiativesSection";
 import ProgramsSection from "../components/home/sections/ProgramsSection";
 import QuickDonationSection from "../components/home/sections/QuickDonationSection";
 import VisionMissionSection from "../components/home/sections/VisionMissionSection";
+import MediaShowcaseSection from "../components/media-showcase/MediaShowcaseSection";
 
 export default function HomePage() {
   const { lang = "en" } = useParams<{ lang: string }>();
@@ -20,14 +21,16 @@ export default function HomePage() {
     <main className="foundation-home">
       <HeroSection prefix={prefix} />
       <QuickDonationSection prefix={prefix} />
+      <MediaShowcaseSection language={lang === "bn" ? "bn" : "en"} prefix={prefix} navigateOnCategorySelect showHeroBanner={false} />
+      <AboutSection />
       {/* <CampaignSection prefix={prefix} /> */}
+      <VisionMissionSection />
       <ProgramsSection prefix={prefix} />
       <InitiativesSection prefix={prefix} />
-      <AboutSection />
-      <VisionMissionSection />
+      <DonationSupportSection />
+      <InitiativesSection prefix={prefix} />
       <ContactSection />
       <GetInvolvedSection prefix={prefix} />
-      <DonationSupportSection />
     </main>
   );
 }

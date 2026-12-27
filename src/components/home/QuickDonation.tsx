@@ -58,9 +58,9 @@ export default function QuickDonation({ prefix }: { prefix: string }) {
             {t("home:redesign.quickGive")}
           </h2>
 
-          <p className="mt-1 text-sm leading-6 text-[#66766d]">
+          {/* <p className="mt-1 text-sm leading-6 text-[#66766d]">
             {t("home:redesign.quickIntro")}
-          </p>
+          </p> */}
         </div>
       </div>
 

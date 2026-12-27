@@ -2,8 +2,9 @@ import { describe, it, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { configureStore } from "@reduxjs/toolkit";
 import reducer, { submitContactMessage, submitDonation } from "./donationsSlice";
+import type { DonationPayload } from "../../services/api/endpoints";
 
-const donation = {
+const donation: DonationPayload = {
   donor_name: "Amina Rahman",
   email: "amina@example.com",
   phone: "01700000000",
@@ -20,10 +21,20 @@ beforeEach(() => { globalThis.fetch = (() => Promise.reject(new Error("fetch moc
 
 describe("donation and contact submissions", () => {
   it("submits a donation successfully", async () => {
-    globalThis.fetch = (async () => new Response(JSON.stringify({ success: true, message: "Donation received", data: { id: 7 } }), { status: 201 })) as typeof fetch;
+    let requestUrl = "";
+    let requestOptions: RequestInit | undefined;
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      requestUrl = String(input);
+      requestOptions = init;
+      return new Response(JSON.stringify({ success: true, message: "Donation received", data: { id: 7 } }), { status: 201 });
+    }) as typeof fetch;
     const store = makeStore();
     await store.dispatch(submitDonation(donation));
     assert.deepEqual(store.getState().donations.donation, { status: "succeeded", message: "Donation received", createdId: 7, errors: {} });
+    assert.ok(new URL(requestUrl).pathname.endsWith("/api/donations"));
+    assert.equal(new Headers(requestOptions?.headers).get("Accept"), "application/json");
+    assert.equal(new Headers(requestOptions?.headers).get("Content-Type"), "application/json");
+    assert.deepEqual(JSON.parse(String(requestOptions?.body)), donation);
   });
 
   it("keeps Laravel field errors from a 422 response", async () => {
@@ -40,12 +51,29 @@ describe("donation and contact submissions", () => {
     assert.match(store.getState().donations.donation.message ?? "", /Unable to reach the server/);
   });
 
+  it("does not treat a non-JSON success response as a successful submission", async () => {
+    globalThis.fetch = (async () => new Response("not JSON", { status: 201 })) as typeof fetch;
+    const store = makeStore();
+    await store.dispatch(submitDonation(donation));
+    assert.equal(store.getState().donations.donation.status, "failed");
+    assert.match(store.getState().donations.donation.message ?? "", /invalid response/);
+  });
+
+  it("preserves the rate-limit message and tells users when to retry", async () => {
+    globalThis.fetch = (async () => new Response(JSON.stringify({ message: "Too many attempts." }), { status: 429 })) as typeof fetch;
+    const store = makeStore();
+    await store.dispatch(submitDonation(donation));
+    assert.match(store.getState().donations.donation.message ?? "", /Too many attempts\./);
+    assert.match(store.getState().donations.donation.message ?? "", /wait a minute before trying again/);
+  });
+
   it("tracks loading while a donation request is pending", async () => {
     let resolve: (response: Response) => void = () => undefined;
     globalThis.fetch = (() => new Promise<Response>((done) => { resolve = done; })) as typeof fetch;
     const store = makeStore();
     const request = store.dispatch(submitDonation(donation));
     assert.equal(store.getState().donations.donation.status, "loading");
+    assert.equal(store.getState().donations.contact.status, "idle");
     resolve(new Response(JSON.stringify({ success: true, message: "Received", data: { id: 8 } }), { status: 201 }));
     await request;
   });

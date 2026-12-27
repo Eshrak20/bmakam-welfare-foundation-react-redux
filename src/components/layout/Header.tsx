@@ -1,4 +1,4 @@
-import { Heart } from "lucide-react";
+import { Heart, Images } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import LanguageSelector from "../language/LanguageSelector";
@@ -17,10 +17,13 @@ export default function Header() {
           <img src="/images/Logobmakamwelfare.jpeg" alt={lang === "bn" ? "বি-মাকাম ওয়েলফেয়ার ফাউন্ডেশন" : "B-MAKAM Welfare Foundation"} />
         </Link>
         <div className="site-header__actions">
-          <LanguageSelector compact />
+          <LanguageSelector />
           <ContactPageLink className="site-header__contact" />
-          <Link to={`${prefix}/donation`} className="site-header__donate">
-            <Heart size={16} aria-hidden="true" />{t("nav.donate")}
+          <Link to={`${prefix}/media`} className="site-header__media" aria-label={t("nav.media")} title={t("nav.media")}>
+            <Images size={16} aria-hidden="true" /><span>{t("nav.media")}</span>
+          </Link>
+          <Link to={`${prefix}/donation`} className="site-header__donate" aria-label={t("nav.donate")} title={t("nav.donate")}>
+            <Heart size={16} aria-hidden="true" /><span>{t("nav.donate")}</span>
           </Link>
         </div>
       </div>

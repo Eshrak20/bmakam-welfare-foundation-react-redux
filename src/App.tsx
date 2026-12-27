@@ -16,6 +16,7 @@ import { PrivacyPage, TermsPage } from "./pages/legal/LegalPages";
 import { updateSeoMetadata } from "./seo";
 
 const DonationPage = lazy(() => import("./pages/DonationPage"));
+const MediaShowcasePage = lazy(() => import("./pages/MediaShowcasePage"));
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
 
         <Route path="/:lang" element={<MainLayout />}>
           <Route index element={<LanguageRoute><HomePage /></LanguageRoute>} />
+          <Route path="media" element={<LanguageRoute><MediaShowcasePage /></LanguageRoute>} />
           <Route path="donation" element={<LanguageRoute><DonationPage /></LanguageRoute>} />
           <Route path="donation/:fundId" element={<LanguageRoute><DonationDetailPage /></LanguageRoute>} />
           <Route path="programs/:programId" element={<LanguageRoute><ProgramDetailPage /></LanguageRoute>} />

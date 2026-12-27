@@ -20,7 +20,10 @@ interface DonationsState {
 
 const emptySubmission = (): SubmissionState => ({ status: "idle", message: null, createdId: null, errors: {} });
 const initialState: DonationsState = { data: null, status: "idle", error: null, donation: emptySubmission(), contact: emptySubmission() };
-type Rejection = { message: string; errors: Record<string, string[]> };
+interface Rejection {
+  message: string;
+  errors: Record<string, string[]>;
+}
 
 export const fetchDonations = createAsyncThunk<DonationCategory[]>("donations/fetch", async () => {
   const response = await fetch("/data/donations.json");
@@ -28,18 +31,32 @@ export const fetchDonations = createAsyncThunk<DonationCategory[]>("donations/fe
   return response.json() as Promise<DonationCategory[]>;
 });
 
-const reject = (error: unknown, fallback: string, rejectWithValue: (value: Rejection) => unknown) => {
-  if (error instanceof ApiRequestError) return rejectWithValue({ message: error.message, errors: error.errors });
-  return rejectWithValue({ message: error instanceof Error ? error.message : fallback, errors: {} });
+const rejectionFromError = (error: unknown, fallback: string): Rejection => {
+  if (error instanceof ApiRequestError) return { message: error.message, errors: error.errors };
+  return { message: error instanceof Error ? error.message : fallback, errors: {} };
 };
 
-export const submitDonation = createAsyncThunk<SubmissionResponse, DonationPayload, { rejectValue: Rejection }>("donations/submitDonation", async (payload, { rejectWithValue }) => {
-  try { return await submitDonationRequest(payload); } catch (error) { return reject(error, "Unable to submit the donation.", rejectWithValue); }
-});
+export const submitDonation = createAsyncThunk<SubmissionResponse, DonationPayload, { rejectValue: Rejection }>(
+  "donations/submitDonation",
+  async (payload, { rejectWithValue }) => {
+    try {
+      return await submitDonationRequest(payload);
+    } catch (error) {
+      return rejectWithValue(rejectionFromError(error, "Unable to submit the donation."));
+    }
+  },
+);
 
-export const submitContactMessage = createAsyncThunk<SubmissionResponse, ContactMessagePayload, { rejectValue: Rejection }>("donations/submitContactMessage", async (payload, { rejectWithValue }) => {
-  try { return await submitContactMessageRequest(payload); } catch (error) { return reject(error, "Unable to send your message.", rejectWithValue); }
-});
+export const submitContactMessage = createAsyncThunk<SubmissionResponse, ContactMessagePayload, { rejectValue: Rejection }>(
+  "donations/submitContactMessage",
+  async (payload, { rejectWithValue }) => {
+    try {
+      return await submitContactMessageRequest(payload);
+    } catch (error) {
+      return rejectWithValue(rejectionFromError(error, "Unable to send your message."));
+    }
+  },
+);
 
 const pending = (submission: SubmissionState) => { submission.status = "loading"; submission.message = null; submission.createdId = null; submission.errors = {}; };
 const fulfilled = (submission: SubmissionState, response: SubmissionResponse) => { submission.status = "succeeded"; submission.message = response.message; submission.createdId = response.data.id; submission.errors = {}; };

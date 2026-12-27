@@ -90,10 +90,10 @@ export default function HeroSection({ prefix }: HeroSectionProps) {
             </div>
 
             <div className="mt-7 border-t border-white/15 pt-6">
-              <p className="text-sm leading-7 text-emerald-50/75">
+              <p className="mt-3 text-md font-medium leading-7 text-amber-100">
                 {t("home:hero.sadaqah")}
               </p>
-              <p className="mt-3 text-sm font-medium leading-7 text-amber-100">
+              <p className="mt-3 text-md font-medium leading-7 text-amber-100">
                 {t("home:hero.socialImpact")}
               </p>
             </div>

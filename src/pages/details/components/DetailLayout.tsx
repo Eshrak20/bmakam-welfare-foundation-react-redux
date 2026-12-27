@@ -66,9 +66,6 @@ export default function DetailLayout({
           isBangla={isBangla}
           displayOverview={displayOverview}
         />
-
-        {isHealthcare && <PatientDirectory />}
-
         {isHealthcare && (
           <HealthcareServices
             language={isBangla ? "bn" : "en"}
@@ -78,6 +75,10 @@ export default function DetailLayout({
         {!isBangla && (
           <DetailInformationSections id={id} />
         )}
+
+        {isHealthcare && <PatientDirectory />}
+
+
 
         <DetailActions
           prefix={prefix}

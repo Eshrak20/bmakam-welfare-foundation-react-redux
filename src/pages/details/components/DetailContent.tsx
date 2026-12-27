@@ -12,16 +12,16 @@ export default function DetailContent({
   isBangla,
   displayOverview,
 }: DetailContentProps) {
+  console.log(content)
   return (
     <article
-      className={`detail-card ${
-        isBangla
+      className={`detail-card ${isBangla
           ? "detail-card--bangla"
           : "detail-card--english"
-      }`}
+        }`}
     >
       {isBangla ? (
-        content.map((paragraph, index) => (
+        content.slice(1).map((paragraph, index) => (
           <p key={`${id}-${index}`}>{paragraph}</p>
         ))
       ) : (
