@@ -1,0 +1,57 @@
+
+name: Deploy B-MAKAM React Frontend
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bmakam-production
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    name: Build and Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Setup Bun
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      # 3. Install dependencies
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # 4. Build React application
+      - name: Build React application
+        run: bun run build
+
+      # 5. Verify production build
+      - name: Verify build output
+        run: |
+          test -f dist/index.html
+          echo "Production build verified."
+          du -sh dist
+
+      # 6. Deploy to StackCP
+      - name: Deploy to StackCP
+        uses: easingthemes/ssh-deploy@v6.0.3
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          REMOTE_HOST: ${{ secrets.SSH_HOST }}
+          REMOTE_USER: ${{ secrets.SSH_USERNAME }}
+          REMOTE_PORT: ${{ secrets.SSH_PORT }}
+          SOURCE: "dist/"
+          TARGET: ${{ secrets.DEPLOY_PATH }}
+          ARGS: "-rlgoDzvc -i"
