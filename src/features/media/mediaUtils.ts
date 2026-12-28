@@ -35,10 +35,7 @@ export function mediaBaseUrl(): string {
   const configured = import.meta.env.VITE_MEDIA_BASE_URL?.trim();
   if (configured) return configured.replace(/\/+$/, "");
 
-  const apiUrl = (
-    import.meta.env.VITE_API_BASE_URL
-    ?? (import.meta.env.DEV ? "http://localhost:8000/api" : "")
-  ).replace(/\/+$/, "");
+  const apiUrl = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, "") ?? "";
   return apiUrl.replace(/\/api$/i, "");
 }
 

@@ -1,6 +1,5 @@
-import { Link } from "react-router-dom";
 import { Play } from "lucide-react";
-import RichText from "../rich-text/RichText";
+import { Link } from "react-router-dom";
 import type { MediaAlbum, MediaLanguage, MediaVideo } from "../../features/media/mediaTypes";
 import {
   localizedMediaText,
@@ -9,6 +8,7 @@ import {
   safeYouTubeEmbedUrl,
   untitledFallback,
 } from "../../features/media/mediaUtils";
+import RichText from "../rich-text/RichText";
 
 interface MediaGridProps {
   albums: MediaAlbum[];
@@ -44,7 +44,6 @@ function AlbumCard({ album, language, prefix, emptyImageAlt }: {
           {description && <RichText content={description} className="mt-2 text-sm leading-relaxed text-[#52635a] [&_p]:mb-2 [&_p:last-child]:mb-0" />}
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#52635a]">
             {album.event_date && <time dateTime={album.event_date}>{album.event_date}</time>}
-            {typeof album.images_count === "number" && <span>{album.images_count} {language === "ar" ? "صورة" : language === "bn" ? "টি ছবি" : "photos"}</span>}
           </div>
         </div>
       </Link>

@@ -2,13 +2,13 @@ import { useEffect, useState, type KeyboardEvent } from "react";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import {
   fetchMediaAlbumsThunk,
-  fetchMediaCategoryThunk,
   fetchMediaCategoriesThunk,
+  fetchMediaCategoryThunk,
   fetchMediaVideosThunk,
 } from "../../features/media/mediaSlice";
 import type { MediaLanguage } from "../../features/media/mediaTypes";
-import { isValidMediaDateRange, type MediaSortOption } from "../../services/api/mediaApi";
 import { localizedMediaText, localizedMediaTitle } from "../../features/media/mediaUtils";
+import { isValidMediaDateRange, type MediaSortOption } from "../../services/api/mediaApi";
 import RichText from "../rich-text/RichText";
 import CategorySidebar from "./CategorySidebar";
 import MediaFilters from "./MediaFilters";
@@ -27,7 +27,7 @@ const copy = {
     eyebrow: "B-MAKAM WELFARE FOUNDATION",
     title: "Stories of people. Stories of change.",
     description: "A closer look at our programs, initiatives and the people behind our work.",
-    allCategories: "All media",
+    allCategories: "Our Activities",
     albums: "Photo albums",
     videos: "Videos",
     search: "Search media",
@@ -71,8 +71,8 @@ const copy = {
     eyebrow: "বি-মাকাম ওয়েলফেয়ার ফাউন্ডেশন",
     title: "মানুষের গল্প, পরিবর্তনের গল্প",
     description: "আমাদের কর্মসূচি, উদ্যোগ ও কমিউনিটির কাজের মুহূর্তগুলো একসাথে দেখুন।",
-    allCategories: "সব মিডিয়া",
-    albums: "ছবির অ্যালবাম",
+    allCategories: "আমাদের কার্যক্রম",
+    albums: "ছবি",
     videos: "ভিডিও",
     search: "মিডিয়া খুঁজুন",
     searchPlaceholder: "শিরোনাম ও বিবরণ দিয়ে খুঁজুন",
@@ -363,7 +363,6 @@ export default function MediaShowcaseSection({
           />
           <div className="min-w-0">
             <div className="mb-5">
-            <span className="inline-block text-[.68rem] font-extrabold uppercase tracking-[.15em] text-[#b47720]">{text.categoryHeading}</span>
             <h2 className="mb-2 mt-1 font-serif text-2xl font-bold leading-tight text-[#103e30] sm:text-3xl">{selectedTitle || text.allCategories}</h2>
             {selectedDescription && <RichText content={selectedDescription} className="max-w-3xl text-sm leading-relaxed text-[#52635a] sm:text-base [&_p]:mb-2 [&_p:last-child]:mb-0" />}
             </div>
@@ -407,11 +406,6 @@ export default function MediaShowcaseSection({
                 <p>{listState.error}</p>
                 <button type="button" className="mt-2 rounded-lg border border-red-300 bg-white px-3 py-2 font-bold hover:bg-red-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600" onClick={retry}>{text.retry}</button>
               </div>
-            )}
-            {!filterError && listState.status === "succeeded" && listState.meta && (
-              <p className="mb-3 text-sm font-bold text-[#52635a]" aria-live="polite">
-                {new Intl.NumberFormat(language).format(listState.meta.total)} {text.resultCount}
-              </p>
             )}
             {!filterError && listState.status === "succeeded" && listState.data.length === 0 && (
               <p className="my-4 rounded-xl border border-[#dfe7dd] bg-white p-4 text-sm text-[#52635a]" role="status">{activeTab === "albums" ? text.noAlbums : text.noVideos}</p>

@@ -30,8 +30,6 @@ import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { fetchFooter } from "../../features/footer/footerSlice";
 import RichText from "../rich-text/RichText";
 import ContactPageLink from "./ContactPageLink";
-import "./Footer.css";
-import "./FooterResponsive.css";
 
 const copyrightYear = new Date().getFullYear();
 
@@ -58,7 +56,7 @@ function SocialIcon({
   const ApprovedIcon = icon ? approvedSocialIcons[icon] : undefined;
   if (ApprovedIcon) return <ApprovedIcon size={18} aria-hidden="true" />;
   if (!allowPlatformFallback) {
-    return <span className="site-footer__social-mark" aria-hidden="true">•</span>;
+    return <span className="grid size-5 place-items-center text-base font-extrabold leading-none" aria-hidden="true">•</span>;
   }
 
   if (platform === "whatsapp")
@@ -82,7 +80,7 @@ function SocialIcon({
 
   return (
     <span
-      className={`site-footer__social-mark site-footer__social-mark--${platform}`}
+      className={`grid size-5 place-items-center text-[1.05rem] font-extrabold leading-none ${platform === "linkedin" ? "text-[.85rem] tracking-[-.08em]" : platform === "youtube" ? "text-[.8rem]" : ""}`}
       aria-hidden="true"
     >
       {marks[platform] ?? "•"}
@@ -173,24 +171,14 @@ export default function Footer() {
   };
 
   return (
-    <footer className="site-footer">
+    <footer className="relative isolate overflow-hidden bg-gradient-to-br from-primary-dark via-primary to-primary-dark text-primary-foreground">
       {/* Main Footer */}
       <div
-        className="
-          site-footer__main
-          grid grid-cols-1
-          sm:grid-cols-2
-          lg:grid-cols-[1.4fr_0.8fr_1.1fr]
-        "
-        style={{
-          alignItems: "start",
-          gap: "28px",
-        }}
+        className="relative z-[1] mx-auto grid w-[min(100%-2rem,80rem)] grid-cols-1 items-start gap-7 py-11 pb-9 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.1fr]"
       >
         {/* Brand Column */}
         <div
           className="
-            site-footer__brand-column
             min-w-0 sm:col-span-2 lg:col-span-1
           "
         >
@@ -199,20 +187,20 @@ export default function Footer() {
               {/* Brand Logo */}
               <Link
                 to={`/${lang}/`}
-                className="site-footer__brand"
+                className="inline-flex items-center gap-4 text-inherit no-underline"
               >
                 <img
                   src={site.footer.logo}
                   alt=""
-                  className="site-footer__logo"
+                  className="h-16 w-[5.5rem] flex-none rounded-xl border-2 border-white/25 bg-white object-contain"
                 />
 
-                <span className="site-footer__brand-text">
-                  <span className="site-footer__name">
+                <span className="grid gap-1">
+                  <span className="text-lg font-bold leading-[1.35]">
                     {isBangla ? site.nameBn : site.name}
                   </span>
 
-                  <span className="site-footer__tagline">
+                  <span className="text-sm text-white/70">
                     {isBangla
                       ? site.taglineBn
                       : site.tagline}
@@ -223,25 +211,25 @@ export default function Footer() {
           )}
 
           {/* About Foundation */}
-          {about && <RichText content={about} className="site-footer__about" />}
+          {about && <RichText content={about} className="mt-5 max-w-[38rem] text-sm leading-[1.8] text-white/80" />}
 
           {/* Mission */}
           {mission && (
-            <div className="site-footer__mission">
-              <RichText content={mission} className="site-footer__mission-copy site-footer__vision-quote" />
+            <div className="mt-5 max-w-[38rem] rounded-xl border border-white/15 bg-white/5 p-4">
+              <RichText content={mission} className="mt-2 text-sm font-bold leading-[1.8] text-white/90" />
             </div>
           )}
 
           {socialLinks.length > 0 && (
-            <div className="site-footer__social site-footer__brand-social">
-              <span className="site-footer__social-heading">
+            <div className="mt-6 grid gap-[.7rem] border-t border-white/10 pt-5">
+              <span className="text-sm font-semibold">
                 {isBangla
                   ? site?.footer.socialHeadingBn ?? t("common:footer.follow")
                   : site?.footer.socialHeading ?? t("common:footer.follow")}
               </span>
-              <div className="site-footer__social-grid">
+              <div className="flex flex-wrap gap-[.55rem]">
                 {socialLinks.map(({ allowPlatformFallback, icon, platform, label, url }) => (
-                  <a key={`${platform}-${url}`} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="site-footer__social-link">
+                  <a key={`${platform}-${url}`} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="grid size-10 place-items-center rounded-full border border-white/25 text-inherit transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10 [&_svg]:size-[18px]">
                     <SocialIcon
                       platform={platform}
                       icon={icon}
@@ -252,27 +240,19 @@ export default function Footer() {
               </div>
             </div>
           )}
-          {footer.error && <p role="status" className="site-footer__about">{footer.error}</p>}
+          {footer.error && <p role="status" className="mt-5 max-w-[38rem] text-sm leading-[1.8] text-white/80">{footer.error}</p>}
         </div>
 
         {/* Quick Links */}
         <div
-          className="site-footer__column min-w-0"
-          style={{
-            alignSelf: "start",
-            height: "auto",
-            minHeight: 0,
-            background: "transparent",
-            border: "none",
-            padding: 0,
-          }}
+          className="min-w-0 self-start"
         >
           <h3 className="font-bold">
             {t("footer.links")}
           </h3>
 
           <nav
-            className="site-footer__links"
+            className="mt-4 grid gap-3.5 text-sm [&_a]:w-fit [&_a]:text-white/80 [&_a]:no-underline [&_a]:transition-colors [&_a:hover]:text-white"
             aria-label={t("footer.links")}
           >
             {quickLinks.map(({ path, label }) => <Link key={path} to={path}>{label}</Link>)}
@@ -281,15 +261,7 @@ export default function Footer() {
 
         {/* Contact Column */}
         <div
-          className="site-footer__column min-w-0"
-          style={{
-            alignSelf: "start",
-            height: "auto",
-            minHeight: 0,
-            background: "transparent",
-            border: "none",
-            padding: 0,
-          }}
+          className="min-w-0 self-start"
         >
           <h3 className="font-bold">
             {t("footer.contact")}
@@ -298,7 +270,7 @@ export default function Footer() {
           {(site || apiAddresses.length > 0) && (
             <>
               {/* Contact Information */}
-              <div className="site-footer__contact">
+              <div className="mt-4 grid gap-3.5 text-sm [&_a]:flex [&_a]:w-fit [&_a]:items-start [&_a]:gap-3 [&_a]:text-white/80 [&_a]:no-underline [&_a]:transition-colors [&_a:hover]:text-white [&_p]:m-0 [&_p]:flex [&_p]:items-start [&_p]:gap-3 [&_p]:text-white/80 [&_svg]:mt-0.5 [&_svg]:flex-none">
                 {apiAddresses.length > 0
                   ? apiAddresses.map((address) => {
                     const localizedAddress = localize(
@@ -308,7 +280,7 @@ export default function Footer() {
                     );
                     return (
                       <div key={address.id}>
-                        {address.label && <strong>{address.label}</strong>}
+                        {address.label && <strong className="block">{address.label}</strong>}
                         {address.phone && (
                           <a href={`tel:${address.phone}`}>
                             <Phone size={17} aria-hidden="true" />
@@ -321,9 +293,9 @@ export default function Footer() {
                             <span>{address.email}</span>
                           </a>
                         )}
-                        <div className="site-footer__contact-address">
-                          <MapPin size={17} aria-hidden="true" />
-                          <div className="site-footer__contact-address-copy">
+                        <div className="flex items-start gap-3 text-white/80">
+                          <MapPin className="mt-0.5 flex-none" size={17} aria-hidden="true" />
+                          <div className="min-w-0 [overflow-wrap:anywhere]">
                             {localizedAddress && <RichText content={localizedAddress} />}
                           </div>
                         </div>
@@ -348,59 +320,21 @@ export default function Footer() {
                   ) : null}
               </div>
 
-              <ContactPageLink className="site-footer__contact-form-link" />
+              <ContactPageLink className="mt-4 inline-flex items-center gap-2 text-[.9rem] font-bold text-accent underline underline-offset-4" />
 
               {/* Fully Clickable Donation Card */}
               <Link
                 to={donationPath}
                 onClick={handleDonationClick}
-                className="
-                  group transition-all duration-300
-                  hover:-translate-y-1
-                  hover:brightness-110
-                  hover:shadow-xl
-                  active:scale-[0.98]
-                "
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "16px",
-                  width: "100%",
-                  boxSizing: "border-box",
-                  marginTop: "24px",
-                  padding: "18px",
-                  borderRadius: "16px",
-                  border: "1px solid rgba(245, 213, 140, 0.4)",
-                  background:
-                    "linear-gradient(135deg, #1e5946, #174b3b)",
-                  boxShadow:
-                    "0 6px 20px rgba(0, 0, 0, 0.12)",
-                  textDecoration: "none",
-                  cursor: "pointer",
-                }}
+                className="group mt-6 flex w-full flex-col gap-4 rounded-2xl border border-accent/40 bg-gradient-to-br from-primary to-primary-dark p-[18px] text-inherit no-underline shadow-md transition-all duration-300 hover:-translate-y-1 hover:brightness-110 hover:shadow-xl active:scale-[.98]"
               >
                 {/* Donation Heading */}
                 <span
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "12px",
-                  }}
+                  className="flex items-center gap-3"
                 >
                   {/* Icon */}
                   <span
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      width: "48px",
-                      height: "48px",
-                      flexShrink: 0,
-                      borderRadius: "12px",
-                      backgroundColor:
-                        "rgba(245, 213, 140, 0.15)",
-                      color: "#F5D58C",
-                    }}
+                    className="grid size-12 flex-none place-items-center rounded-xl bg-accent/15 text-accent"
                   >
                     <HandHeart
                       size={25}
@@ -410,20 +344,10 @@ export default function Footer() {
 
                   {/* Donation Content */}
                   <span
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "4px",
-                      minWidth: 0,
-                    }}
+                    className="grid min-w-0 gap-1"
                   >
                     <strong
-                      style={{
-                        color: "#FFFFFF",
-                        fontSize: "15px",
-                        fontWeight: 700,
-                        lineHeight: 1.4,
-                      }}
+                      className="text-[15px] font-bold leading-[1.4] text-white"
                     >
                       {isBangla
                         ? "পরিবর্তনের অংশ হোন"
@@ -431,11 +355,7 @@ export default function Footer() {
                     </strong>
 
                     <span
-                      style={{
-                        color: "#D2E5DB",
-                        fontSize: "13px",
-                        lineHeight: 1.6,
-                      }}
+                      className="text-[13px] leading-[1.6] text-white/80"
                     >
                       {isBangla
                         ? "আপনার সহযোগিতা বদলে দিতে পারে জীবন।"
@@ -446,24 +366,7 @@ export default function Footer() {
 
                 {/* Visual Donation Button */}
                 <span
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "10px",
-                    width: "100%",
-                    boxSizing: "border-box",
-                    minHeight: "44px",
-                    padding: "12px 16px",
-                    borderRadius: "10px",
-                    background:
-                      "linear-gradient(135deg, #F9E4AB, #E8BE63)",
-                    color: "#123C2D",
-                    fontSize: "14px",
-                    fontWeight: 700,
-                    boxShadow:
-                      "0 4px 12px rgba(232, 190, 99, 0.15)",
-                  }}
+                  className="box-border flex min-h-11 w-full items-center justify-center gap-2.5 rounded-[10px] bg-gradient-to-br from-accent to-accent/75 px-4 py-3 text-sm font-bold text-accent-foreground shadow-sm"
                 >
                   <HandHeart
                     size={19}
@@ -477,11 +380,7 @@ export default function Footer() {
                   <ArrowUpRight
                     size={18}
                     aria-hidden="true"
-                    className="
-                      transition-transform duration-300
-                      group-hover:-translate-y-0.5
-                      group-hover:translate-x-0.5
-                    "
+                    className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   />
                 </span>
               </Link>
@@ -492,12 +391,11 @@ export default function Footer() {
       </div>
 
       {/* Copyright and Legal Links */}
-      <div className="site-footer__bottom">
+      <div className="border-t border-white/15">
         <div
           className="
-            site-footer__bottom-inner
-            items-center justify-between text-center
-            md:flex-row md:text-left
+            relative z-[1] mx-auto flex w-[min(100%-2rem,80rem)] flex-col gap-3 py-5 text-center text-xs text-white/75
+            sm:flex-row sm:items-center sm:justify-between sm:text-left
           "
         >
           <p>
@@ -509,7 +407,7 @@ export default function Footer() {
             . {t("footer.rights")}
           </p>
 
-          <div className="site-footer__legal">
+          <div className="flex flex-wrap gap-5 [&_a]:text-inherit [&_a]:no-underline [&_a:hover]:text-white">
             <Link to={`/${lang}/privacy`}>
               {t("home:pages.privacy")}
             </Link>

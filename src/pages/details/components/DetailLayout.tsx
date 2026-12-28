@@ -49,8 +49,8 @@ export default function DetailLayout({
     : detail?.overview ?? t(item.descriptionKey);
 
   return (
-    <div className="detail-page">
-      <div className="detail-container">
+    <div className="min-h-full bg-background px-5 pb-[90px] pt-[42px] text-left text-primary max-[760px]:px-0">
+      <div className="mx-auto w-full max-w-[1440px]">
         <DetailHeader
           prefix={prefix}
           isBangla={isBangla}

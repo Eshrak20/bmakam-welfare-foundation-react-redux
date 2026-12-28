@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { BookOpen, ChevronDown, Globe2, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import "./portfolio.css";
 
 const englishSummaries: Record<string, string> = {
   "Foundation overview": "B-MAKAM Welfare Foundation presents its identity, values, purpose and commitment to building a healthier, educated and dignified society.",
@@ -55,35 +54,35 @@ export default function PortfolioPage() {
   }, [paragraphs]);
 
   return (
-    <div className="portfolio-page">
-      <section className="portfolio-hero">
-        <div className="portfolio-container">
-          <span className="portfolio-eyebrow"><Sparkles size={15} /> B-MAKAM WELFARE FOUNDATION</span>
-          <h1>Foundation Portfolio</h1>
-          <p>বি-মাকাম ওয়েলফেয়ার ফাউন্ডেশনের পূর্ণ পোর্টফোলিও</p>
-          <div className="portfolio-language-toggle" role="group" aria-label="Portfolio language">
-            <button type="button" className={language === "bn" ? "active" : ""} onClick={() => setLanguage("bn")}>বাংলা</button>
-            <button type="button" className={language === "en" ? "active" : ""} onClick={() => setLanguage("en")}><Globe2 size={15} /> English</button>
+    <div className="min-h-full bg-background text-foreground">
+      <section className="bg-gradient-to-br from-primary-dark via-primary to-secondary px-0 py-[52px] text-primary-foreground sm:py-[78px]">
+        <div className="mx-auto w-[min(1080px,calc(100%-32px))]">
+          <span className="inline-flex items-center gap-2 text-[.78rem] font-bold tracking-[.12em] text-accent"><Sparkles size={15} /> B-MAKAM WELFARE FOUNDATION</span>
+          <h1 className="mb-2 mt-4 text-[clamp(2.4rem,6vw,5rem)] text-inherit">Foundation Portfolio</h1>
+          <p className="font-bangla text-[1.3rem]">বি-মাকাম ওয়েলফেয়ার ফাউন্ডেশনের পূর্ণ পোর্টফোলিও</p>
+          <div className="mt-7 inline-flex gap-[5px] rounded-full border border-white/25 bg-white/10 p-[5px]" role="group" aria-label="Portfolio language">
+            <button type="button" className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 py-[7px] ${language === "bn" ? "bg-card text-primary" : "bg-transparent text-primary-foreground"}`} onClick={() => setLanguage("bn")}>বাংলা</button>
+            <button type="button" className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 py-[7px] ${language === "en" ? "bg-card text-primary" : "bg-transparent text-primary-foreground"}`} onClick={() => setLanguage("en")}><Globe2 size={15} /> English</button>
           </div>
         </div>
       </section>
-      <main className="portfolio-container portfolio-sections">
+      <main className="mx-auto grid w-[min(1080px,calc(100%-32px))] gap-3.5 py-[38px] pb-[52px] max-[640px]:py-[34px] max-[640px]:pb-10">
         {sections.map((section, index) => {
           const isOpen = expanded === section.title || (expanded === null && index < 3);
           return (
-            <motion.section key={section.title} className="portfolio-section" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .025 }}>
-              <button className="portfolio-section__toggle" type="button" onClick={() => setExpanded(isOpen ? "" : section.title)} aria-expanded={isOpen}>
-                <span><small>SECTION {String(index + 1).padStart(2, "0")}</small><strong>{language === "bn" ? section.title : section.title.replace(/^.*?\(([^)]+)\).*$/, "$1")}</strong></span>
-                <ChevronDown className={isOpen ? "rotate" : ""} size={20} />
+            <motion.section key={section.title} className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .025 }}>
+              <button className="flex w-full items-center justify-between gap-[18px] bg-transparent px-[22px] py-5 text-left text-primary max-[640px]:px-[17px] max-[640px]:py-[17px]" type="button" onClick={() => setExpanded(isOpen ? "" : section.title)} aria-expanded={isOpen}>
+                <span className="grid gap-[5px]"><small className="text-[.68rem] font-extrabold tracking-[.1em] text-warning">SECTION {String(index + 1).padStart(2, "0")}</small><strong className="text-[1.12rem]">{language === "bn" ? section.title : section.title.replace(/^.*?\(([^)]+)\).*$/, "$1")}</strong></span>
+                <ChevronDown className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} size={20} />
               </button>
-              {isOpen && <div className={`portfolio-section__body ${language === "bn" ? "portfolio-bangla" : ""}`}>
-                {language === "bn" ? section.paragraphs.map((paragraph, paragraphIndex) => <p key={`${section.title}-${paragraphIndex}`}>{paragraph}</p>) : <p className="portfolio-english-copy">{englishSummaries[section.title]}</p>}
+              {isOpen && <div className={`px-[22px] pb-6 leading-[1.8] text-muted-foreground max-[640px]:px-[17px] max-[640px]:pb-5 ${language === "bn" ? "font-bangla text-base" : "max-w-[760px] text-[1.08rem]"}`}>
+                {language === "bn" ? section.paragraphs.map((paragraph, paragraphIndex) => <p className="mt-2.5" key={`${section.title}-${paragraphIndex}`}>{paragraph}</p>) : <p className="mt-2.5">{englishSummaries[section.title]}</p>}
               </div>}
             </motion.section>
           );
         })}
       </main>
-      <div className="portfolio-source"><BookOpen size={17} /> Source: BWF - 1 - 3 - 20 clause - Bangla - Port Folio.docx</div>
+      <div className="flex items-center justify-center gap-2 p-[18px] text-[.78rem] text-muted-foreground"><BookOpen size={17} /> Source: BWF - 1 - 3 - 20 clause - Bangla - Port Folio.docx</div>
     </div>
   );
 }

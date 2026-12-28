@@ -1,8 +1,6 @@
 
 @import "tailwindcss";
 @import "./theme.css";
-@import "../../pages/home.css";
-@import "../../pages/home-campaigns.css";
 /* ========================================
    FONTS
 ======================================== */
@@ -23,6 +21,8 @@
 @theme inline {
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
 
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);

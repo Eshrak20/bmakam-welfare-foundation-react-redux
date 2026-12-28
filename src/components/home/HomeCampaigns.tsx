@@ -32,13 +32,13 @@ export default function HomeCampaigns({ prefix }: { prefix: string }) {
   });
 
   return (
-    <section id="support" className="home-campaigns home-container" aria-labelledby="campaigns-heading">
+    <section id="support" className="mx-auto w-[calc(100%-32px)] py-16 pb-[70px] sm:w-[calc(100%-48px)] max-[550px]:py-[42px] max-w-[1160px]" aria-labelledby="campaigns-heading">
       <HomeSectionHeading
         id="campaigns-heading"
         title={t("redesign.campaigns")}
         subtitle={t("redesign.campaignIntro")}
         action={
-          <Link className="home-button home-button--outline" to={`${prefix}/donation`}>
+          <Link className="inline-flex min-h-[46px] w-fit items-center justify-center gap-3 whitespace-nowrap rounded-md border border-primary/40 px-4 py-2.5 text-xs font-bold text-primary transition-colors duration-200 hover:bg-secondary" to={`${prefix}/donation`}>
             {t("redesign.donateNow")} <ArrowRight size={17} aria-hidden="true" />
           </Link>
         }

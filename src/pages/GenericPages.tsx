@@ -67,8 +67,10 @@ export function ContactPage() {
 function Page({ title, children }: { title: string; children: ReactNode }) {
   return (
     <>
-      <section className="page-intro">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><h1>{title}</h1></div>
+      <section className="bg-primary py-[54px] text-primary-foreground">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h1 className="mb-3 text-[clamp(2.55rem,6vw,4.4rem)] font-medium leading-[1.1] text-inherit [font-family:Georgia,'Noto_Sans_Bengali',serif]">{title}</h1>
+        </div>
       </section>
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">{children}</section>
     </>

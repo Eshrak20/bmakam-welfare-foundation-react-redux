@@ -16,18 +16,18 @@ export default function HomeSectionHeading({
   action,
 }: HomeSectionHeadingProps) {
   return (
-    <div className="mb-6 flex items-end justify-between gap-5">
+    <div className="mb-6 flex items-end justify-between gap-5 max-[550px]:flex-col max-[550px]:items-start max-[550px]:gap-[14px]">
       <div className="min-w-0">
-        {eyebrow && <p className="home-kicker">{eyebrow}</p>}
+        {eyebrow && <p className="mb-2 text-xs font-extrabold uppercase tracking-[.14em] text-warning">{eyebrow}</p>}
 
         <h2
           id={id}
-          className="text-[clamp(2.2rem,4.4vw,3.45rem)] leading-[1.05]"
+          className="text-[clamp(2.2rem,4.4vw,3.45rem)] leading-[1.05] text-primary [font-family:Georgia,'Noto_Sans_Bengali',serif] [&:lang(bn)]:leading-[1.3] [&:lang(bn)]:tracking-[-.015em]"
         >
           {title}
         </h2>
 
-        <p className="mt-2 text-[var(--home-muted)]">{subtitle}</p>
+        <p className="mt-2 text-muted-foreground">{subtitle}</p>
       </div>
 
       {action && <div className="shrink-0">{action}</div>}

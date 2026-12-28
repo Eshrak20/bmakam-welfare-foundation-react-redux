@@ -139,37 +139,38 @@ export default function PatientDirectory() {
 
   return (
     <section
-      className="patient-directory"
+      className="mt-[34px] rounded-[18px] border border-border bg-secondary p-[clamp(20px,3vw,38px)] max-[760px]:rounded-none"
       aria-labelledby="patient-directory-title"
     >
-      <div className="patient-directory__intro">
-        <div className="patient-directory__icon">
+      <div className="flex gap-[14px]">
+        <div className="grid size-[42px] flex-none place-items-center rounded-xl bg-card text-warning">
           <ShieldAlert size={21} />
         </div>
 
         <div>
-          <span className="detail-label">{text.eyebrow}</span>
+          <span className="mt-[18px] block text-[.72rem] font-extrabold uppercase tracking-[.12em] text-warning">{text.eyebrow}</span>
 
-          <h2 id="patient-directory-title">{text.title}</h2>
+          <h2 className="mt-[5px] text-primary" id="patient-directory-title">{text.title}</h2>
 
-          <p>{text.intro}</p>
+          <p className="mt-1.5 text-muted-foreground">{text.intro}</p>
         </div>
       </div>
 
-      <div className="patient-directory__controls">
-        <label className="patient-search">
+      <div className="mt-5 grid grid-cols-[minmax(0,1.25fr)_minmax(220px,.75fr)] gap-2.5 max-[760px]:grid-cols-1">
+        <label className="box-border flex min-h-[46px] items-center gap-[9px] rounded-[10px] border border-input bg-card px-[13px] text-muted-foreground max-[760px]:rounded">
           <Search size={17} aria-hidden="true" />
 
           <span className="sr-only">Search patient ID</span>
 
           <input
+            className="w-full min-w-0 border-0 bg-transparent text-[.86rem] text-primary outline-none"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={text.search}
           />
         </label>
 
-        <div className="patient-select">
+        <div className="min-w-0 [&_button]:min-h-11 [&_button]:rounded-[10px] [&_button]:border-input [&_button]:bg-card max-[760px]:[&_button]:rounded">
           <StyledSelect
             ariaLabel={text.title}
             value={selectedPatient?.id ?? ""}
@@ -186,69 +187,69 @@ export default function PatientDirectory() {
       </div>
 
       {loading ? (
-        <div className="patient-empty">{text.loading}</div>
+        <div className="mt-4 rounded-[10px] border border-dashed border-border bg-card p-[22px] text-center text-muted-foreground max-[760px]:rounded-none">{text.loading}</div>
       ) : selectedPatient ? (
         <>
-          <div className="patient-profile">
-            <div className="patient-profile__heading">
-              <div className="patient-avatar">
+          <div className="mt-4 rounded-[13px] border border-border bg-card p-[18px] max-[760px]:rounded-none">
+            <div className="flex items-center gap-3">
+              <div className="grid size-11 flex-none place-items-center rounded-full bg-secondary text-primary max-[760px]:rounded">
                 <UserRound size={24} />
               </div>
 
               <div>
-                <span className="patient-id">
+                <span className="font-mono text-[.72rem] font-bold tracking-[.08em] text-warning">
                   {selectedPatient.id}
                 </span>
 
-                <h3>
+                <h3 className="my-[3px] text-[1.12rem] text-primary">
                   {isBangla
                     ? selectedPatient.nameBn
                     : selectedPatient.name}
                 </h3>
 
-                <p>
+                <p className="text-[.82rem] text-muted-foreground">
                   {isBangla
                     ? selectedPatient.conditionBn
                     : selectedPatient.condition}
                 </p>
               </div>
 
-              <span className="patient-status">
+              <span className="ml-auto rounded-full bg-secondary px-[9px] py-[5px] text-[.72rem] font-extrabold text-secondary-foreground max-[760px]:rounded">
                 {isBangla
                   ? selectedPatient.statusBn
                   : selectedPatient.status}
               </span>
             </div>
 
-            <div className="patient-metrics">
-              <span>
-                <strong>{text.age}</strong>
+            <div className="mt-4 grid grid-cols-4 gap-2 max-[760px]:grid-cols-2">
+              <span className="rounded-lg bg-background p-2.5 text-[.77rem] text-muted-foreground max-[760px]:rounded">
+                <strong className="mb-[3px] block text-[.68rem] uppercase text-primary">{text.age}</strong>
                 {selectedPatient.age}{" "}
                 {isBangla ? "বছর" : "years"}
               </span>
 
-              <span>
-                <strong>{text.gender}</strong>
+              <span className="rounded-lg bg-background p-2.5 text-[.77rem] text-muted-foreground max-[760px]:rounded">
+                <strong className="mb-[3px] block text-[.68rem] uppercase text-primary">{text.gender}</strong>
                 {isBangla
                   ? selectedPatient.genderBn
                   : selectedPatient.gender}
               </span>
 
-              <span>
-                <strong>{text.lastVisit}</strong>
+              <span className="rounded-lg bg-background p-2.5 text-[.77rem] text-muted-foreground max-[760px]:rounded">
+                <strong className="mb-[3px] block text-[.68rem] uppercase text-primary">{text.lastVisit}</strong>
                 {selectedPatient.lastVisit}
               </span>
 
-              <span>
-                <strong>{text.recordType}</strong>
+              <span className="rounded-lg bg-background p-2.5 text-[.77rem] text-muted-foreground max-[760px]:rounded">
+                <strong className="mb-[3px] block text-[.68rem] uppercase text-primary">{text.recordType}</strong>
                 {text.careReport}
               </span>
             </div>
           </div>
 
-          <div className="patient-report">
-            <div className="patient-report__copy">
-              <span className="detail-label">
+          <div className="mt-[22px] grid grid-cols-[minmax(280px,.72fr)_minmax(0,1.28fr)] items-stretch gap-[22px] max-[760px]:grid-cols-1">
+            <div className="flex min-w-0 flex-col rounded-[13px] border border-border bg-gradient-to-br from-card to-background p-[clamp(22px,2.4vw,32px)] max-[760px]:rounded-none [&_h3]:mb-1 [&_h3]:mt-2.5 [&_h3]:text-[clamp(1.35rem,2vw,1.65rem)] [&_h3]:tracking-tight [&_h3]:text-primary [&_p]:mt-[17px] [&_p]:text-[clamp(.98rem,1.15vw,1.08rem)] [&_p]:leading-[1.78] [&_p]:text-primary/85 [&_strong]:font-extrabold [&_strong]:text-primary">
+              <span className="flex items-center gap-1.5 text-[.8rem] font-extrabold uppercase tracking-[.1em] text-warning">
                 <FileText size={14} />
                 {text.detailedReport}
               </span>
@@ -269,30 +270,30 @@ export default function PatientDirectory() {
                   : selectedPatient.progress}
               </p>
 
-              <p className="patient-report__note">
+              <p className="mt-auto flex items-center gap-[7px] pt-6 text-[.88rem] font-bold text-warning">
                 <CalendarDays size={15} />
                 {text.updated} {selectedPatient.lastVisit}
               </p>
             </div>
 
-            <div className="patient-report__gallery">
-              <div className="patient-report__gallery-title">
-                <span>
+            <div className="min-w-0 rounded-[13px] border border-border bg-card p-[clamp(22px,2.4vw,32px)] max-[760px]:rounded-none">
+              <div className="mb-2.5 flex items-center justify-between text-[.88rem] font-extrabold text-primary">
+                <span className="flex items-center gap-1.5">
                   <Image size={17} />
                   {text.gallery}
                 </span>
 
-                <small>
+                <small className="text-[.72rem] font-medium text-muted-foreground">
                   {selectedPatient.reportPhotos.length} {text.photos}
                 </small>
               </div>
 
               {activePhoto ? (
                 <>
-                  <div className="patient-slideshow">
+                  <div className="relative min-h-[360px] overflow-hidden rounded-xl bg-primary-dark max-[760px]:min-h-[240px] max-[760px]:rounded-none">
                     <button
                       type="button"
-                      className="patient-slideshow__image"
+                      className="block h-[420px] w-full cursor-zoom-in border-0 p-0 max-[760px]:h-[280px]"
                       onClick={() => setLightboxOpen(true)}
                       aria-label={text.open}
                     >
@@ -306,12 +307,13 @@ export default function PatientDirectory() {
                         }`}
                         fetchPriority="high"
                         decoding="async"
+                        className="block size-full object-contain"
                       />
                     </button>
 
                     <button
                       type="button"
-                      className="patient-slideshow__control patient-slideshow__control--previous"
+                      className="absolute left-[14px] top-1/2 grid size-[38px] -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-primary/85 text-white hover:bg-primary max-[760px]:left-2.5 max-[760px]:rounded"
                       onClick={() =>
                         setSelectedPhotoIndex(
                           (index) =>
@@ -325,7 +327,7 @@ export default function PatientDirectory() {
 
                     <button
                       type="button"
-                      className="patient-slideshow__control patient-slideshow__control--next"
+                      className="absolute right-[14px] top-1/2 grid size-[38px] -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-primary/85 text-white hover:bg-primary max-[760px]:right-2.5 max-[760px]:rounded"
                       onClick={() =>
                         setSelectedPhotoIndex(
                           (index) => (index + 1) % photoCount,
@@ -336,18 +338,18 @@ export default function PatientDirectory() {
                       <ChevronRight size={21} />
                     </button>
 
-                    <span className="patient-slideshow__zoom-hint">
+                    <span className="pointer-events-none absolute bottom-3.5 left-3.5 inline-flex items-center gap-[5px] rounded-full bg-primary/85 px-[9px] py-1 text-[.72rem] text-white">
                       <Maximize2 size={13} />
                       Click to enlarge
                     </span>
 
-                    <span className="patient-slideshow__counter">
+                    <span className="absolute bottom-3.5 right-3.5 rounded-full bg-primary/85 px-[9px] py-1 text-[.72rem] text-white">
                       {activePhotoIndex + 1} {text.photoOf}{" "}
                       {photoCount}
                     </span>
                   </div>
 
-                  <div className="patient-photo-thumbnails">
+                  <div className="flex gap-2 overflow-x-auto px-0.5 pb-0.5 pt-2.5 [scrollbar-width:thin]">
                     {selectedPatient.reportPhotos.map(
                       (photo, index) => {
                         const imagePath = `/images/patient/${selectedPatient.folder}/${photo.replace(
@@ -359,9 +361,7 @@ export default function PatientDirectory() {
                           <button
                             type="button"
                             key={photo}
-                            className={
-                              index === activePhotoIndex ? "active" : ""
-                            }
+                            className={`h-14 w-[70px] flex-none overflow-hidden rounded-[7px] border-2 bg-secondary p-0 transition-opacity max-[760px]:rounded ${index === activePhotoIndex ? "border-warning opacity-100" : "border-transparent opacity-70 hover:opacity-100"}`}
                             onClick={() =>
                               setSelectedPhotoIndex(index)
                             }
@@ -372,6 +372,7 @@ export default function PatientDirectory() {
                               alt=""
                               loading={index < 4 ? "eager" : "lazy"}
                               decoding="async"
+                              className="block size-full object-cover"
                             />
                           </button>
                         );
@@ -380,7 +381,7 @@ export default function PatientDirectory() {
                   </div>
                 </>
               ) : (
-                <div className="patient-gallery-empty">
+                <div className="rounded-lg border border-dashed border-border p-[22px_10px] text-center text-[.78rem] text-muted-foreground">
                   {text.noPhotos}
                 </div>
               )}
@@ -397,7 +398,7 @@ export default function PatientDirectory() {
           )}
         </>
       ) : (
-        <div className="patient-empty">{text.noMatch}</div>
+        <div className="mt-4 rounded-[10px] border border-dashed border-border bg-card p-[22px] text-center text-muted-foreground max-[760px]:rounded-none">{text.noMatch}</div>
       )}
     </section>
   );

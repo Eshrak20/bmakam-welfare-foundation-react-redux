@@ -1,8 +1,7 @@
 
-import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../../app/hooks";
 import { fetchAboutUsThunk } from "../../../features/aboutSpeeches/aboutSpeechesSlice";
 import type { Locale } from "../../../services/api/aboutSpeechesApi";
@@ -39,10 +38,10 @@ export default function AboutSection() {
   }, [dispatch, language]);
 
   return (
-    <section id="about" className="home-about" lang={language} aria-busy={about.status === "loading"}>
-      <div className="home-container home-about__inner">
-        <div className="home-about__copy">
-          <p className="home-kicker">
+    <section id="about" className="bg-muted py-11 sm:py-[69px]" lang={language} aria-busy={about.status === "loading"}>
+      <div className="mx-auto grid w-[calc(100%-32px)] grid-cols-1 items-center gap-6 sm:w-[calc(100%-48px)] lg:max-w-[1160px] lg:grid-cols-[1.15fr_.85fr] lg:gap-16">
+        <div className="min-w-0 [&_h2]:text-[32px] [&_h2]:font-medium [&_h2]:leading-tight [&_h2]:tracking-tight [&_h2]:text-primary [&_h2]:sm:text-[40px] [&_p]:my-4 [&_p]:leading-7 [&_p]:text-muted-foreground">
+          <p className="mb-2 text-xs font-extrabold uppercase tracking-[.14em] text-warning">
             B-MAKAM WELFARE FOUNDATION
           </p>
           {about.status === "loading" && (
@@ -82,17 +81,17 @@ export default function AboutSection() {
             </>
           )}
 
-          <Link
-            className="home-button home-button--outline"
+          {/* <Link
+            className="mt-4 inline-flex min-h-[46px] w-fit items-center justify-center gap-3 whitespace-nowrap rounded-md border border-primary/40 px-4 py-2.5 text-xs font-bold text-primary transition-colors duration-200 hover:bg-secondary"
             to={`/${lang}#programs`}
           >
             {t("common:actions.learn")}
             <ArrowRight size={17} aria-hidden="true" />
           </Link>
-          <Link className="home-button home-button--outline" to={`/${lang}/speeches`}>
+          <Link className="mt-4 inline-flex min-h-[46px] w-fit items-center justify-center gap-3 whitespace-nowrap rounded-md border border-primary/40 px-4 py-2.5 text-xs font-bold text-primary transition-colors duration-200 hover:bg-secondary" to={`/${lang}/speeches`}>
             {language === "bn" ? "নেতৃবৃন্দের বক্তব্য" : language === "ar" ? "كلمات القيادة" : "Leadership speeches"}
             <ArrowRight size={17} aria-hidden="true" />
-          </Link>
+          </Link> */}
         </div>
 
         {content?.main_image && (

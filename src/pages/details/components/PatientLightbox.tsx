@@ -56,21 +56,21 @@ export default function PatientLightbox({
 
   return (
     <div
-      className="patient-lightbox"
+      className="fixed inset-0 z-[100] grid place-items-center bg-[#07140fef] text-white"
       role="dialog"
       aria-modal="true"
       aria-label="Report photo viewer"
       onClick={onClose}
     >
       <div
-        className="patient-lightbox__topbar"
+        className="absolute left-[22px] right-[22px] top-[18px] z-[2] flex items-center justify-between text-[.82rem] text-secondary"
         onClick={(event) => event.stopPropagation()}
       >
         <span>
           {index + 1} / {photoCount}
         </span>
 
-        <div>
+        <div className="flex items-center gap-[7px] [&_button]:grid [&_button]:size-10 [&_button]:place-items-center [&_button]:rounded-full [&_button]:border [&_button]:border-white/20 [&_button]:bg-white/5 [&_button]:text-white [&_button]:hover:bg-primary [&_a]:grid [&_a]:size-10 [&_a]:place-items-center [&_a]:rounded-full [&_a]:border [&_a]:border-white/20 [&_a]:bg-white/5 [&_a]:text-white [&_a]:hover:bg-primary">
           <button
             type="button"
             onClick={() =>
@@ -115,7 +115,7 @@ export default function PatientLightbox({
 
       <button
         type="button"
-        className="patient-lightbox__arrow patient-lightbox__arrow--left"
+        className="absolute left-6 top-1/2 z-[2] grid size-[52px] -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-primary max-[760px]:left-2.5 max-[760px]:size-[42px] max-[760px]:rounded"
         onClick={(event) => {
           event.stopPropagation();
           onChange((index - 1 + photoCount) % photoCount);
@@ -127,19 +127,20 @@ export default function PatientLightbox({
       </button>
 
       <div
-        className="patient-lightbox__canvas"
+        className="grid h-[min(82vh,760px)] w-[min(82vw,1180px)] place-items-center overflow-auto"
         onClick={(event) => event.stopPropagation()}
       >
         <img
           src={imagePath}
           alt={`${patient.id} report photo ${index + 1}`}
           style={{ transform: `scale(${zoom})` }}
+          className="max-h-full max-w-full select-none object-contain transition-transform duration-200"
         />
       </div>
 
       <button
         type="button"
-        className="patient-lightbox__arrow patient-lightbox__arrow--right"
+        className="absolute right-6 top-1/2 z-[2] grid size-[52px] -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-primary max-[760px]:right-2.5 max-[760px]:size-[42px] max-[760px]:rounded"
         onClick={(event) => {
           event.stopPropagation();
           onChange((index + 1) % photoCount);

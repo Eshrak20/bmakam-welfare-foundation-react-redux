@@ -22,10 +22,7 @@ export class ApiRequestError extends Error {
   }
 }
 
-const apiBaseUrl = (
-  import.meta.env.VITE_API_BASE_URL ??
-  (import.meta.env.DEV ? "http://localhost:8000/api" : "")
-).replace(/\/+$/, "");
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, "") ?? "";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

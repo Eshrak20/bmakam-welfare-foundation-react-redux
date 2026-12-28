@@ -3,7 +3,6 @@ import { useSearchParams } from "react-router-dom";
 import { useAppSelector } from "../app/hooks";
 import DonationSupport from "../components/donations/DonationSupport";
 import MediaHeroBanner from "../components/media-showcase/MediaHeroBanner";
-import "./donation.css";
 
 export default function DonationPage() {
   const { t, i18n } = useTranslation(["common", "home"]);
@@ -23,7 +22,7 @@ export default function DonationPage() {
         description={t("home:redesign.paymentIntro")}
       >
         {fund && (
-          <p className="donation-intro__selection">
+          <p className="mt-3 font-bold">
             {t("home:redesign.selected")} · {t(`home:${fund.titleKey}`)}
             {amount && ` · ${new Intl.NumberFormat(i18n.resolvedLanguage, { style: "currency", currency: "BDT", maximumFractionDigits: 0 }).format(Number(amount))}`}
           </p>

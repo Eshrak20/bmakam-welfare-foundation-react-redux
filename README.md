@@ -30,7 +30,7 @@ bun dev -- --host 0.0.0.0
 Static JSON datasets are in `public/data`. Redux feature slices load them once with `createAsyncThunk`. Add a dataset with `createDataSlice("name", "file.json")`, register its reducer in `src/app/store.ts`, and read it with a selector.
 
 ## Media API
-The media browser reads categories, albums, album photographs and videos from the Laravel read-only API configured by `VITE_API_BASE_URL` (for example, `http://localhost:8000/api`). Lists use server-side pagination and support search, category, event-date range, year, sort and featured filters. Set `VITE_MEDIA_BASE_URL` to the backend origin without `/api` (for example, `http://localhost:8000`) to generate public `/storage/...` URLs. If omitted, the frontend derives the media origin by removing a trailing `/api` from `VITE_API_BASE_URL`.
+The media browser reads categories, albums, album photographs and videos from the Laravel read-only API configured by the required `VITE_API_BASE_URL` environment variable (for example, `http://localhost:8000/api`). The frontend does not choose a backend URL in code. Lists use server-side pagination and support search, category, event-date range, year, sort and featured filters. Set `VITE_MEDIA_BASE_URL` to the backend origin without `/api` (for example, `http://localhost:8000`) to generate public `/storage/...` URLs. If omitted, the frontend derives the media origin by removing a trailing `/api` from `VITE_API_BASE_URL`.
 
 ## Languages
 Language definitions are in `src/i18n/languages.ts`. English and Bangla currently have complete translation resources and are selectable. Other languages appear as "Coming soon" and are intentionally disabled; adding a language requires reviewed `common.json` and `home.json` files under `src/i18n/locales/<code>/` before setting `available: true`.
@@ -54,7 +54,10 @@ English page titles, descriptions, target phrases and organization details are m
 The web app manifest is served from `/manifest.webmanifest`. Production builds bundle the TypeScript service worker to `/service-worker.js`; it caches the app shell and static assets for repeat visits and offline fallback. The RSS feed is available at `/feed.xml`. The feed currently lists foundation program information; add verified items as new updates become available. Lightweight AMP pages are generated under `/amp/<language>/<route>/`; interactive forms link back to the full site.
 
 ## Theme
-Central brand and semantic tokens are in `src/assets/css/theme.css`. Tailwind mappings are in `src/assets/css/input.css`.
+Central brand and shadcn-style semantic tokens are in `src/assets/css/theme.css`, with Tailwind mappings and base styles in `src/assets/css/input.css`. Prefer semantic Tailwind utilities such as `bg-primary`, `text-primary-foreground`, `bg-card`, and `text-muted-foreground` for component styling.
+
+## Routing
+Application routes are registered with React Router's `createBrowserRouter` in `src/app/router.ts`; `src/App.tsx` mounts the router provider and initializes shared data.
 
 ## Forms
 Contact, volunteer, partnership and donation inquiries are stored only in browser localStorage. They are not delivered to the foundation. Storage keys are implemented in `src/services/storage/localStorage.ts`. Do not store financial or payment secrets in browser storage.

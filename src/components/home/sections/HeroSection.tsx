@@ -30,7 +30,7 @@ export default function HeroSection({ prefix }: HeroSectionProps) {
         className="pointer-events-none absolute right-[12%] top-12 h-32 w-32 rounded-full bg-amber-200/10 blur-3xl"
       />
 
-      <div className="home-container relative grid min-h-[590px] items-center gap-12 py-20 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:py-28">
+      <div className="relative mx-auto grid min-h-[590px] w-[calc(100%-32px)] items-center gap-12 py-20 sm:w-[calc(100%-48px)] sm:py-24 lg:max-w-[1160px] lg:grid-cols-[1.1fr_.9fr] lg:gap-16 lg:py-28">
         {/* Main content */}
         <div className="max-w-3xl">
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-amber-200/25 bg-white/10 px-4 py-2 text-sm font-medium text-amber-100 shadow-lg shadow-black/5 backdrop-blur-md">

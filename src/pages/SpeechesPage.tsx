@@ -131,7 +131,7 @@ export function SpeechesPage() {
                 const value = event.target.value;
                 if (value === "" || value === "chairman" || value === "president") changeSpeaker(value);
               }}
-              className="min-h-11 rounded-lg border border-[#dfe7dd] bg-white px-3 font-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b47720]"
+              className="min-h-11 appearance-auto rounded-lg border border-border bg-card px-3 font-normal text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <option value="">{text.allSpeakers}</option>
               <option value="chairman">{text.chairman}</option>
@@ -146,7 +146,7 @@ export function SpeechesPage() {
                 const value = event.target.value;
                 if (value === "sort_order" || value === "latest" || value === "oldest") changeSort(value);
               }}
-              className="min-h-11 rounded-lg border border-[#dfe7dd] bg-white px-3 font-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b47720]"
+              className="min-h-11 appearance-auto rounded-lg border border-border bg-card px-3 font-normal text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <option value="sort_order">{text.manualOrder}</option>
               <option value="latest">{text.latest}</option>

@@ -74,10 +74,10 @@ export default function DonationDetailPage() {
     : [];
 
   return (
-    <div className="detail-page">
-      <div className="detail-container">
+    <div className="min-h-full bg-background px-5 pb-[90px] pt-[42px] text-left text-primary max-[760px]:px-0">
+      <div className="mx-auto w-full max-w-[1440px]">
         <Link
-          className="detail-back"
+          className="inline-flex items-center gap-[7px] text-[.88rem] font-bold text-primary hover:underline"
           to={`/${lang}/#support`}
         >
           <ArrowLeft size={16} />
@@ -88,27 +88,27 @@ export default function DonationDetailPage() {
         </Link>
 
         <motion.header
-          className="detail-header detail-header--split"
+          className="grid min-h-0 grid-cols-1 items-center gap-7 py-[34px] pb-10 lg:min-h-[500px] lg:grid-cols-[minmax(0,.9fr)_minmax(420px,1.1fr)] lg:gap-[clamp(38px,7vw,120px)] lg:py-[56px] lg:pb-[62px]"
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <div className="detail-header__copy">
-            <div className="detail-header__icon">
+          <div className="max-w-[650px]">
+            <div className="grid size-16 place-items-center rounded-[18px] border border-border bg-gradient-to-br from-secondary to-primary-light text-primary shadow-md max-[760px]:rounded">
               <HandHeart size={34} />
             </div>
 
-            <span className="detail-eyebrow">
+            <span className="mt-[18px] block text-[.72rem] font-extrabold uppercase tracking-[.12em] text-warning">
               {isBangla
                 ? "বি-মাকাম সহায়তা তহবিল"
                 : "B-MAKAM SUPPORT FUND"}
             </span>
 
-            <h1>{title}</h1>
-            <p>{description}</p>
+            <h1 className="my-3 text-[clamp(2.2rem,5vw,4.5rem)] leading-[1.05] text-primary [font-family:Georgia,'Noto_Sans_Bengali',serif]">{title}</h1>
+            <p className="text-[1.08rem] leading-[1.7] text-muted-foreground">{description}</p>
           </div>
 
           <div
-            className="detail-cover"
+            className="order-first h-[300px] w-full rounded-[28px] border-[10px] border-card bg-cover bg-center shadow-xl lg:order-none lg:h-[clamp(360px,45vw,560px)] max-[760px]:rounded-none"
             style={{ backgroundImage: `url(${image})` }}
             aria-label={title}
             role="img"
@@ -116,13 +116,12 @@ export default function DonationDetailPage() {
         </motion.header>
 
         <article
-          className={`detail-card ${
-            isBangla
-              ? "detail-card--bangla"
-              : "detail-card--english"
-          }`}
+          className={`mt-4 rounded-[20px] border border-border bg-card p-[clamp(26px,4vw,44px)] shadow-sm max-[760px]:rounded-none [&_p]:mt-[13px] [&_p]:leading-[1.8] ${isBangla
+              ? "font-bangla text-base [&_p+p]:border-t [&_p+p]:border-muted [&_p+p]:pt-4"
+              : "max-w-[920px] text-muted-foreground [&_h2]:mt-4 [&_h2]:text-[1.3rem] [&_h2]:text-primary"
+            }`}
         >
-          <span className="detail-label">
+          <span className="mt-[18px] block text-[.72rem] font-extrabold uppercase tracking-[.12em] text-warning">
             {isBangla
               ? "এই উদ্যোগে সহায়তা করুন"
               : "Support a focused cause"}
@@ -140,12 +139,12 @@ export default function DonationDetailPage() {
 
         {!isBangla && (
           <section
-            className="detail-information"
+            className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-[18px]"
             aria-label="Fund impact and accountability"
           >
             {supportReasons.length > 0 && (
-              <article className="detail-information__card">
-                <span className="detail-label">
+              <article className="min-w-0 rounded-[18px] border border-border bg-gradient-to-br from-card to-background p-[clamp(24px,3vw,36px)] shadow-sm [&_h2]:mt-2.5 [&_h2]:text-[clamp(1.45rem,2.4vw,2rem)] [&_h2]:leading-[1.2] [&_h2]:text-primary [&_h2]:[font-family:Georgia,'Noto_Sans_Bengali',serif] [&_h3]:mt-6 [&_h3]:text-base [&_h3]:text-primary [&_>p]:mt-3.5 [&_>p]:leading-[1.75] [&_>p]:text-muted-foreground [&_ul]:mt-[18px] [&_ul]:grid [&_ul]:list-disc [&_ul]:gap-[11px] [&_ul]:pl-5 [&_ul]:marker:text-warning [&_li]:leading-[1.65] [&_li]:text-muted-foreground">
+                <span className="block text-[.72rem] font-extrabold uppercase tracking-[.12em] text-warning">
                   COMMUNITY IMPACT
                 </span>
 
@@ -160,8 +159,8 @@ export default function DonationDetailPage() {
             )}
 
             {accountability && (
-              <article className="detail-information__card">
-                <span className="detail-label">
+              <article className="min-w-0 rounded-[18px] border border-border bg-gradient-to-br from-card to-background p-[clamp(24px,3vw,36px)] shadow-sm [&_h2]:mt-2.5 [&_h2]:text-[clamp(1.45rem,2.4vw,2rem)] [&_h2]:leading-[1.2] [&_h2]:text-primary [&_h2]:[font-family:Georgia,'Noto_Sans_Bengali',serif] [&_h3]:mt-6 [&_h3]:text-base [&_h3]:text-primary [&_>p]:mt-3.5 [&_>p]:leading-[1.75] [&_>p]:text-muted-foreground [&_ul]:mt-[18px] [&_ul]:grid [&_ul]:list-disc [&_ul]:gap-[11px] [&_ul]:pl-5 [&_ul]:marker:text-warning [&_li]:leading-[1.65] [&_li]:text-muted-foreground">
+                <span className="block text-[.72rem] font-extrabold uppercase tracking-[.12em] text-warning">
                   OUR COMMITMENT
                 </span>
 
@@ -183,9 +182,9 @@ export default function DonationDetailPage() {
           </section>
         )}
 
-        <div className="detail-actions">
+        <div className="mt-[30px] flex flex-wrap items-center gap-3 min-[761px]:grid min-[761px]:w-full min-[761px]:max-w-[960px] min-[761px]:grid-cols-[max-content_minmax(0,1fr)] min-[761px]:rounded-[14px] min-[761px]:border min-[761px]:border-border min-[761px]:bg-background min-[761px]:p-4 min-[761px]:shadow-sm max-[760px]:mt-6 max-[760px]:grid-cols-1 max-[760px]:items-stretch max-[760px]:gap-2.5">
           <Link
-            className="detail-donate"
+            className="inline-flex min-h-[46px] items-center justify-center gap-[9px] rounded-[9px] bg-primary px-[17px] py-[11px] text-[.86rem] font-bold leading-[1.25] text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-md max-[760px]:w-full max-[760px]:rounded-none"
             to={`/${lang}/donation?fund=${item.id}`}
           >
             {isBangla
@@ -196,7 +195,7 @@ export default function DonationDetailPage() {
           </Link>
 
           <Link
-            className="detail-programs-link"
+            className="inline-flex min-h-[46px] items-center justify-center gap-[9px] rounded-[9px] border border-primary/40 bg-card px-4 py-2.5 text-[.86rem] font-bold leading-[1.25] text-primary no-underline transition hover:-translate-y-0.5 hover:border-primary hover:bg-secondary hover:shadow-sm max-[760px]:w-full max-[760px]:rounded-none"
             to={`/${lang}/#support`}
           >
             {isBangla

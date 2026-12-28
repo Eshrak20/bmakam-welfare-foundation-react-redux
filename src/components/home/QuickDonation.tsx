@@ -45,16 +45,16 @@ export default function QuickDonation({ prefix }: { prefix: string }) {
     <form
       action={`${prefix}/donation`}
       onSubmit={handleSubmit}
-      className="grid grid-cols-1 items-end gap-5 rounded-3xl border border-[#e3e9e1] bg-white p-5 shadow-[0_20px_60px_rgba(16,62,48,0.12)] sm:p-7 lg:grid-cols-[1.15fr_1fr_1fr_auto]"
+      className="grid grid-cols-1 items-end gap-5 rounded-3xl border border-border bg-card p-5 shadow-lg sm:p-7 lg:grid-cols-[1.15fr_1fr_1fr_auto]"
     >
       {/* Intro */}
       <div className="flex items-start gap-4 lg:pb-2">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#103e30]/10 text-[#103e30]">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
           <Heart size={23} />
         </div>
 
         <div>
-          <h2 className="text-xl font-bold text-[#103e30]">
+          <h2 className="text-xl font-bold text-primary">
             {t("home:redesign.quickGive")}
           </h2>
 
@@ -65,7 +65,7 @@ export default function QuickDonation({ prefix }: { prefix: string }) {
       </div>
 
       {/* Donation category */}
-      <label className="flex min-w-0 flex-col gap-2 text-sm font-semibold text-[#244b3b]">
+      <label className="flex min-w-0 flex-col gap-2 text-sm font-semibold text-secondary-foreground">
         {t("common:forms.category")}
 
         <input type="hidden" name="fund" value={selectedFund} />
@@ -79,11 +79,11 @@ export default function QuickDonation({ prefix }: { prefix: string }) {
       </label>
 
       {/* Donation amount */}
-      <label className="flex min-w-0 flex-col gap-2 text-sm font-semibold text-[#244b3b]">
+      <label className="flex min-w-0 flex-col gap-2 text-sm font-semibold text-secondary-foreground">
         {t("common:forms.amount")}
 
-        <div className="flex h-12 items-center overflow-hidden rounded-xl border border-[#dce5dc] bg-[#fafcf9] transition focus-within:border-[#103e30] focus-within:ring-2 focus-within:ring-[#103e30]/10">
-          <span className="flex h-full items-center  px-4 text-sm font-bold text-[#52715e]">
+        <div className="flex h-12 items-center overflow-hidden rounded-xl border border-border bg-background transition focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/10">
+          <span className="flex h-full items-center px-4 text-sm font-bold text-muted-foreground">
             {i18n.resolvedLanguage === "bn" ? "৳" : "BDT"}
           </span>
 
@@ -96,7 +96,7 @@ export default function QuickDonation({ prefix }: { prefix: string }) {
             placeholder="500"
             defaultValue="500"
             required
-            className="h-full w-full min-w-0 bg-transparent px-4 text-base font-semibold text-[#103e30] outline-none placeholder:font-normal placeholder:text-[#a4afa7]"
+            className="h-full w-full min-w-0 bg-transparent px-4 text-base font-semibold text-foreground outline-none placeholder:font-normal placeholder:text-muted-foreground"
           />
         </div>
       </label>
@@ -104,7 +104,7 @@ export default function QuickDonation({ prefix }: { prefix: string }) {
       {/* Submit */}
       <button
         type="submit"
-        className="inline-flex h-12 items-center justify-center gap-3 rounded-xl bg-[#103e30] px-6 text-sm font-bold text-white shadow-lg shadow-[#103e30]/15 transition duration-300 hover:-translate-y-0.5 hover:bg-[#185640] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#103e30] lg:min-w-[155px]"
+        className="inline-flex h-12 items-center justify-center gap-3 rounded-xl bg-primary px-6 text-sm font-bold text-primary-foreground shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:min-w-[155px]"
       >
         {t("home:redesign.continue")}
         <ArrowRight size={17} />

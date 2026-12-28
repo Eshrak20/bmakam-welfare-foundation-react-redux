@@ -18,7 +18,7 @@ export default function HomePage() {
   const prefix = `/${lang}`;
 
   return (
-    <main className="foundation-home">
+    <main className="min-h-screen bg-background text-foreground">
       <HeroSection prefix={prefix} />
       <QuickDonationSection prefix={prefix} />
       <MediaShowcaseSection language={lang === "bn" || lang === "ar" ? lang : "en"} prefix={prefix} showHeroBanner={false} />

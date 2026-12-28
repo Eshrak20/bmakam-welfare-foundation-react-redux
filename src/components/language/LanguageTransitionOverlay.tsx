@@ -4,7 +4,6 @@ import { useLocation, useNavigationType } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { isLanguageNavigationState } from "../../i18n/languageNavigation";
 import { LANGUAGE_ANIMATION_DURATION_MS } from "./language-animation";
-import "./LanguageTransitionOverlay.css";
 
 export default function LanguageTransitionOverlay() {
   const { state, key } = useLocation();
@@ -41,7 +40,6 @@ export default function LanguageTransitionOverlay() {
           <svg className="absolute inset-0 size-full -rotate-90" viewBox="0 0 100 100" fill="none">
             <circle cx="50" cy="50" r="45" stroke="#e5eee7" strokeWidth="5" />
             <circle
-              className="language-transition-ring"
               cx="50"
               cy="50"
               r="45"
@@ -50,8 +48,15 @@ export default function LanguageTransitionOverlay() {
               strokeLinecap="round"
               strokeDasharray="283"
               strokeDashoffset="283"
-              style={{ animationDuration: `${LANGUAGE_ANIMATION_DURATION_MS}ms` }}
-            />
+            >
+              <animate
+                attributeName="stroke-dashoffset"
+                from="283"
+                to="0"
+                dur={`${LANGUAGE_ANIMATION_DURATION_MS}ms`}
+                fill="freeze"
+              />
+            </circle>
           </svg>
           <div className="grid size-20 place-items-center rounded-full bg-[#f0f5f0] shadow-inner">
             <Globe2 className="size-9 text-primary" />

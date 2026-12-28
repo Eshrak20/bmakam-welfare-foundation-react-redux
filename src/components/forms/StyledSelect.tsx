@@ -61,11 +61,11 @@ export default function StyledSelect({
       {/* Dropdown trigger */}
       <button
         type="button"
-        className={`flex h-12 w-full items-center justify-between gap-3 rounded-xl border bg-[#fafcf9] px-4 text-left text-sm font-semibold text-[#244b3b] outline-none transition-all duration-200
+        className={`flex h-12 w-full items-center justify-between gap-3 rounded-xl border bg-card px-4 text-left text-sm font-semibold text-card-foreground outline-none transition-all duration-200
           ${
             open
-              ? "border-[#103e30] bg-white ring-2 ring-[#103e30]/10"
-              : "border-[#dce5dc] hover:border-[#9aafa0]"
+              ? "border-ring bg-card ring-2 ring-ring/10"
+              : "border-input hover:border-primary/50"
           }
           ${
             disabled
@@ -98,7 +98,7 @@ export default function StyledSelect({
           id={listId}
           role="listbox"
           aria-label={ariaLabel}
-          className="absolute left-0 top-[calc(100%+8px)] z-50 max-h-64 w-full overflow-y-auto rounded-xl border border-[#e3e9e1] bg-white p-1.5 shadow-[0_16px_40px_rgba(16,62,48,0.16)] animate-in fade-in slide-in-from-top-1 duration-150"
+          className="absolute left-0 top-[calc(100%+8px)] z-50 max-h-[min(360px,calc(100dvh-150px))] w-full overflow-y-auto rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-lg animate-in fade-in slide-in-from-top-1 duration-150"
         >
           {options.map((option) => {
             const isSelected = option.value === selected?.value;
@@ -111,8 +111,8 @@ export default function StyledSelect({
                 className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-3 text-left text-sm transition-colors duration-150
                   ${
                     isSelected
-                      ? "bg-[#103e30]/[0.07] font-semibold text-[#103e30]"
-                      : "text-[#52635a] hover:bg-[#f3f7f2] hover:text-[#103e30]"
+                      ? "bg-primary/10 font-semibold text-primary"
+                        : "text-muted-foreground hover:bg-secondary hover:text-secondary-foreground"
                   }`}
                 key={option.value}
                 onClick={() => {
@@ -126,7 +126,7 @@ export default function StyledSelect({
                   <Check
                     size={17}
                     aria-hidden="true"
-                    className="shrink-0 text-[#103e30]"
+                    className="shrink-0 text-primary"
                   />
                 )}
               </button>

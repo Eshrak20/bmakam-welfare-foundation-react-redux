@@ -56,7 +56,7 @@ export default function ProgramsSection({
   return (
     <section
       id="programs"
-      className="home-container home-directory"
+      className="mx-auto w-[calc(100%-32px)] py-11 sm:w-[calc(100%-48px)] sm:py-16 lg:max-w-[1160px] lg:py-[74px]"
       aria-labelledby="programs-heading"
     >
       <HomeSectionHeading

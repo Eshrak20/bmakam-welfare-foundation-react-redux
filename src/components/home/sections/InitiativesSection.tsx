@@ -55,10 +55,10 @@ export default function InitiativesSection({
   return (
     <section
       id="initiatives"
-      className="home-directory home-directory--tinted"
+      className="bg-muted py-11 sm:py-16 lg:py-[74px]"
       aria-labelledby="initiatives-heading"
     >
-      <div className="home-container">
+      <div className="mx-auto w-[calc(100%-32px)] sm:w-[calc(100%-48px)] lg:max-w-[1160px]">
         <HomeSectionHeading
           id="initiatives-heading"
           title={t("home:pages.initiatives")}
