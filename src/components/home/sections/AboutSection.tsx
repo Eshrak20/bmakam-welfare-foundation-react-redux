@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../../app/hooks";
-import RichText from "../../rich-text/RichText";
 import { fetchAboutUsThunk } from "../../../features/aboutSpeeches/aboutSpeechesSlice";
 import type { Locale } from "../../../services/api/aboutSpeechesApi";
+import RichText from "../../rich-text/RichText";
 
 function AboutMainImage({ source, alt }: { source: string; alt: string }) {
   const [unavailable, setUnavailable] = useState(false);
@@ -45,9 +45,6 @@ export default function AboutSection() {
           <p className="home-kicker">
             B-MAKAM WELFARE FOUNDATION
           </p>
-
-          <h2>{t("home:sections.about")}</h2>
-
           {about.status === "loading" && (
             <p className="text-muted-foreground" role="status">{t("common:status.loading")}</p>
           )}
