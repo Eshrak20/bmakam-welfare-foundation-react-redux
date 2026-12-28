@@ -1,45 +1,73 @@
+import { Link } from "react-router-dom";
 import { Play } from "lucide-react";
-import type { MediaShowcaseCategory } from "../../data/mediaShowcase";
+import RichText from "../rich-text/RichText";
+import type { MediaAlbum, MediaLanguage, MediaVideo } from "../../features/media/mediaTypes";
+import {
+  localizedMediaText,
+  localizedMediaTitle,
+  mediaFileUrl,
+  safeYouTubeEmbedUrl,
+  untitledFallback,
+} from "../../features/media/mediaUtils";
 
 interface MediaGridProps {
-  category: MediaShowcaseCategory;
-  language: "en" | "bn";
-  imagePair: readonly [string, string];
-  videoUrls: readonly [string, string];
+  albums: MediaAlbum[];
+  videos: MediaVideo[];
+  view: "albums" | "videos";
+  language: MediaLanguage;
+  prefix: string;
+  emptyImageAlt: string;
+  videoUnavailable: string;
 }
 
-function getYouTubeEmbedUrl(value: string) {
-  try {
-    const url = new URL(value);
-    const hostname = url.hostname.toLowerCase().replace(/^www\./, "");
-    if (!["youtube.com", "m.youtube.com", "youtu.be", "youtube-nocookie.com"].includes(hostname)) return null;
-
-    const segments = url.pathname.split("/").filter(Boolean);
-    const videoId = hostname === "youtu.be"
-      ? segments[0]
-      : segments[0] === "watch"
-        ? url.searchParams.get("v")
-        : ["embed", "shorts", "live"].includes(segments[0] ?? "")
-          ? segments[1]
-          : null;
-
-    return videoId && /^[\w-]{11}$/.test(videoId)
-      ? `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`
-      : null;
-  } catch {
-    return null;
-  }
-}
-
-function VideoTile({ url, title, language }: { url: string; title: string; language: "en" | "bn" }) {
-  const embedUrl = getYouTubeEmbedUrl(url);
-  const missingMessage = language === "bn"
-    ? "ভিডিও যোগ করতে .env.local ফাইলে YouTube লিংক দিন"
-    : "Add a YouTube link in .env.local to show this video";
+function AlbumCard({ album, language, prefix, emptyImageAlt }: {
+  album: MediaAlbum;
+  language: MediaLanguage;
+  prefix: string;
+  emptyImageAlt: string;
+}) {
+  const title = localizedMediaTitle(album, language, untitledFallback(language));
+  const cover = mediaFileUrl(album.cover_image ?? album.cover_image_path ?? album.cover_path);
+  const description = localizedMediaText(album, "description", language, "");
 
   return (
-    <article className="media-card">
-      <div className="media-card__frame">
+    <article className="group min-w-0 overflow-hidden rounded-2xl border border-[#e4e9e1] bg-white shadow-[0_12px_30px_#103e300b] transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_#103e3018]">
+      <Link className="block h-full text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b47720]" to={`${prefix}/media/albums/${encodeURIComponent(album.slug)}`}>
+        <div className="relative aspect-[16/9] overflow-hidden bg-[#e8eee8]">
+          {cover
+            ? <img src={cover} alt={title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+            : <div className="grid h-full place-items-center bg-gradient-to-br from-[#eaf0e9] to-[#dce8df] p-5 text-center text-sm font-medium text-[#52635a]" role="img" aria-label={emptyImageAlt}>{emptyImageAlt}</div>}
+        </div>
+        <div className="p-4 sm:p-5">
+          <span className="text-[.66rem] font-black tracking-[.14em] text-[#b47720]">{language === "ar" ? "ألبوم صور" : language === "bn" ? "ছবির অ্যালবাম" : "PHOTO ALBUM"}</span>
+          <h3 className="mt-1 line-clamp-2 text-base font-bold leading-snug text-[#103e30] sm:text-lg">{title}</h3>
+          {description && <RichText content={description} className="mt-2 text-sm leading-relaxed text-[#52635a] [&_p]:mb-2 [&_p:last-child]:mb-0" />}
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#52635a]">
+            {album.event_date && <time dateTime={album.event_date}>{album.event_date}</time>}
+            {typeof album.images_count === "number" && <span>{album.images_count} {language === "ar" ? "صورة" : language === "bn" ? "টি ছবি" : "photos"}</span>}
+          </div>
+        </div>
+      </Link>
+    </article>
+  );
+}
+
+function VideoCard({ video, language, prefix, videoUnavailable }: {
+  video: MediaVideo;
+  language: MediaLanguage;
+  prefix: string;
+  videoUnavailable: string;
+}) {
+  const title = localizedMediaTitle(video, language, untitledFallback(language, "video"));
+  const embedUrl = safeYouTubeEmbedUrl(video.video_type, video.video_id);
+  const isUploaded = video.video_type === "upload" || video.video_type === "uploaded";
+  const uploadUrl = isUploaded ? mediaFileUrl(video.video_path) : null;
+  const thumbnail = mediaFileUrl(video.thumbnail_path);
+  const description = localizedMediaText(video, "description", language, "");
+
+  return (
+    <article className="min-w-0 overflow-hidden rounded-2xl border border-[#e4e9e1] bg-white shadow-[0_12px_30px_#103e300b]">
+      <div className="relative aspect-[16/9] overflow-hidden bg-[#e8eee8]">
         {embedUrl ? (
           <iframe
             src={embedUrl}
@@ -48,48 +76,44 @@ function VideoTile({ url, title, language }: { url: string; title: string; langu
             referrerPolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
+            className="h-full w-full border-0"
           />
+        ) : uploadUrl ? (
+          <video src={uploadUrl} controls preload="metadata" poster={thumbnail ?? undefined} className="h-full w-full object-cover">
+            {videoUnavailable}
+          </video>
         ) : (
-          <div className="media-card__empty" role="status">
-            <span className="media-card__play"><Play size={20} fill="currentColor" aria-hidden="true" /></span>
-            <p>{url ? (language === "bn" ? "YouTube লিংকটি সঠিক নয়" : "This YouTube link is not valid") : missingMessage}</p>
+          <div className="grid h-full content-center justify-items-center gap-3 bg-gradient-to-br from-[#eaf0e9] to-[#dce8df] p-5 text-center text-sm text-[#52635a]" role="status">
+            <span className="grid size-12 place-items-center rounded-full border border-[#103e3020] bg-white text-[#b47720] shadow-sm"><Play size={20} fill="currentColor" aria-hidden="true" /></span>
+            <p>{videoUnavailable}</p>
           </div>
         )}
       </div>
-      <div className="media-card__caption">
-        <span className="media-card__type">{language === "bn" ? "ভিডিও" : "VIDEO"}</span>
-        <h3>{title}</h3>
+      <div className="p-4 sm:p-5">
+        <span className="text-[.66rem] font-black tracking-[.14em] text-[#b47720]">{language === "ar" ? "فيديو" : language === "bn" ? "ভিডিও" : "VIDEO"}</span>
+        <h3 className="mt-1 line-clamp-2 text-base font-bold leading-snug text-[#103e30] sm:text-lg">
+          <Link className="rounded-sm hover:text-[#b47720] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b47720]" to={`${prefix}/media/videos/${encodeURIComponent(video.slug)}`}>{title}</Link>
+        </h3>
+        {description && <RichText content={description} className="mt-2 text-sm leading-relaxed text-[#52635a] [&_p]:mb-2 [&_p:last-child]:mb-0" />}
       </div>
     </article>
   );
 }
 
-function ImageTile({ src, alt, language }: { src: string; alt: string; language: "en" | "bn" }) {
+export default function MediaGrid({
+  albums,
+  videos,
+  view,
+  language,
+  prefix,
+  emptyImageAlt,
+  videoUnavailable,
+}: MediaGridProps) {
   return (
-    <article className="media-card">
-      <div className="media-card__frame">
-        <img src={src} alt={alt} loading="lazy" />
-      </div>
-      <div className="media-card__caption">
-        <span className="media-card__type">{language === "bn" ? "ছবি" : "PHOTO"}</span>
-        <h3>{alt}</h3>
-      </div>
-    </article>
-  );
-}
-
-export default function MediaGrid({ category, language, imagePair, videoUrls }: MediaGridProps) {
-  const isBangla = language === "bn";
-  const videoTitles = isBangla
-    ? [`${category.label.bn} — ভিডিও ১`, `${category.label.bn} — ভিডিও ২`]
-    : [`${category.label.en} — Video 1`, `${category.label.en} — Video 2`];
-
-  return (
-    <div className="media-grid" aria-live="polite">
-      <VideoTile url={videoUrls[0]} title={videoTitles[0]} language={language} />
-      <ImageTile src={imagePair[0]} alt={isBangla ? `${category.label.bn} — ছবি ১` : `${category.label.en} — Photo 1`} language={language} />
-      <VideoTile url={videoUrls[1]} title={videoTitles[1]} language={language} />
-      <ImageTile src={imagePair[1]} alt={isBangla ? `${category.label.bn} — ছবি ২` : `${category.label.en} — Photo 2`} language={language} />
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:gap-6">
+      {view === "albums"
+        ? albums.map((album) => <AlbumCard key={album.id} album={album} language={language} prefix={prefix} emptyImageAlt={emptyImageAlt} />)
+        : videos.map((video) => <VideoCard key={video.id} video={video} language={language} prefix={prefix} videoUnavailable={videoUnavailable} />)}
     </div>
   );
 }

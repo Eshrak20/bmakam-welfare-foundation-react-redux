@@ -21,7 +21,7 @@ export default function HomePage() {
     <main className="foundation-home">
       <HeroSection prefix={prefix} />
       <QuickDonationSection prefix={prefix} />
-      <MediaShowcaseSection language={lang === "bn" ? "bn" : "en"} prefix={prefix} navigateOnCategorySelect showHeroBanner={false} />
+      <MediaShowcaseSection language={lang === "bn" || lang === "ar" ? lang : "en"} prefix={prefix} showHeroBanner={false} />
       <AboutSection />
       {/* <CampaignSection prefix={prefix} /> */}
       <VisionMissionSection />

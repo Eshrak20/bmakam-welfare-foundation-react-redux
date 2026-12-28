@@ -1,68 +1,60 @@
 
-import { useTranslation } from "react-i18next";
-
-const missionItems = [
-  "mission1",
-  "mission2",
-  "mission3",
-  "mission4",
-  "mission5",
-  "mission6",
-  "mission7",
-] as const;
+import { useEffect } from "react";
+import { useParams } from "react-router-dom";
+import { useAppDispatch, useAppSelector } from "../../../app/hooks";
+import { fetchAboutUsThunk } from "../../../features/aboutSpeeches/aboutSpeechesSlice";
+import type { Locale } from "../../../services/api/aboutSpeechesApi";
+import RichText from "../../rich-text/RichText";
 
 export default function VisionMissionSection() {
-  const { t } = useTranslation("home");
+  const { lang = "en" } = useParams<{ lang: string }>();
+  const language: Locale = lang === "bn" || lang === "ar" ? lang : "en";
+  const dispatch = useAppDispatch();
+  const about = useAppSelector((state) => state.aboutSpeeches.about);
+  const content = about.language === language ? about.data : null;
 
-  const visionText = String(t("visionText"));
+  useEffect(() => {
+    dispatch(fetchAboutUsThunk(language));
+  }, [dispatch, language]);
 
-  const visionPoints =
-    visionText.match(/[^।.]+[।.]/g)?.map((point) => point.trim()) ||
-    [visionText];
+  if (
+    !content
+    || (
+      content.vision.title === null
+      && content.vision.description === null
+      && content.mission.title === null
+      && content.mission.description === null
+    )
+  ) return null;
 
   return (
-    <section className="home-container home-purpose">
-      {/* Vision */}
-      <article>
-        <p className="home-kicker">OUR VISION</p>
-
-        <h2>{t("visionTitle")}</h2>
-
-        <ol className="home-purpose__list">
-          {visionPoints.map((point, index) => (
-            <li key={`${point}-${index}`}>
-              <span className="home-purpose__number">
-                {index + 1}
-              </span>
-
-              <span>{point}</span>
-            </li>
-          ))}
-        </ol>
-      </article>
-
-      {/* Mission */}
-      <article>
-        <p className="home-kicker">OUR MISSION</p>
-
-        <h2>{t("missionTitle")}</h2>
-
-        <p className="home-purpose__lead">
-          {t("missionLead")}
-        </p>
-
-        <ol className="home-purpose__list">
-          {missionItems.map((item, index) => (
-            <li key={item}>
-              <span className="home-purpose__number">
-                {index + 1}
-              </span>
-
-              <span>{t(item)}</span>
-            </li>
-          ))}
-        </ol>
-      </article>
+    <section className="home-container home-purpose" lang={language}>
+      {(content.vision.title !== null || content.vision.description !== null) && (
+        <article>
+          {content.vision.title !== null && (
+            <RichText content={content.vision.title} className="home-kicker [&_p]:m-0" />
+          )}
+          {content.vision.description !== null && (
+            <RichText
+              content={content.vision.description}
+              className="text-lg leading-8 text-muted-foreground [&_p]:m-0"
+            />
+          )}
+        </article>
+      )}
+      {(content.mission.title !== null || content.mission.description !== null) && (
+        <article>
+          {content.mission.title !== null && (
+            <RichText content={content.mission.title} className="home-kicker [&_p]:m-0" />
+          )}
+          {content.mission.description !== null && (
+            <RichText
+              content={content.mission.description}
+              className="text-lg leading-8 text-muted-foreground [&_p]:m-0"
+            />
+          )}
+        </article>
+      )}
     </section>
   );
 }

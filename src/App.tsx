@@ -17,6 +17,10 @@ import { updateSeoMetadata } from "./seo";
 
 const DonationPage = lazy(() => import("./pages/DonationPage"));
 const MediaShowcasePage = lazy(() => import("./pages/MediaShowcasePage"));
+const MediaAlbumDetailPage = lazy(() => import("./pages/MediaDetailsPage").then((page) => ({ default: page.MediaAlbumDetailPage })));
+const MediaVideoDetailPage = lazy(() => import("./pages/MediaDetailsPage").then((page) => ({ default: page.MediaVideoDetailPage })));
+const SpeechesPage = lazy(() => import("./pages/SpeechesPage").then((page) => ({ default: page.SpeechesPage })));
+const SpeechDetailPage = lazy(() => import("./pages/SpeechesPage").then((page) => ({ default: page.SpeechDetailPage })));
 
 export default function App() {
   return (
@@ -30,6 +34,10 @@ export default function App() {
         <Route path="/:lang" element={<MainLayout />}>
           <Route index element={<LanguageRoute><HomePage /></LanguageRoute>} />
           <Route path="media" element={<LanguageRoute><MediaShowcasePage /></LanguageRoute>} />
+          <Route path="media/albums/:albumSlug" element={<LanguageRoute><MediaAlbumDetailPage /></LanguageRoute>} />
+          <Route path="media/videos/:videoSlug" element={<LanguageRoute><MediaVideoDetailPage /></LanguageRoute>} />
+          <Route path="speeches" element={<LanguageRoute><SpeechesPage /></LanguageRoute>} />
+          <Route path="speeches/:speechId" element={<LanguageRoute><SpeechDetailPage /></LanguageRoute>} />
           <Route path="donation" element={<LanguageRoute><DonationPage /></LanguageRoute>} />
           <Route path="donation/:fundId" element={<LanguageRoute><DonationDetailPage /></LanguageRoute>} />
           <Route path="programs/:programId" element={<LanguageRoute><ProgramDetailPage /></LanguageRoute>} />

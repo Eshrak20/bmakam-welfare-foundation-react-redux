@@ -29,6 +29,9 @@ bun dev -- --host 0.0.0.0
 ## Data architecture
 Static JSON datasets are in `public/data`. Redux feature slices load them once with `createAsyncThunk`. Add a dataset with `createDataSlice("name", "file.json")`, register its reducer in `src/app/store.ts`, and read it with a selector.
 
+## Media API
+The media browser reads categories, albums, album photographs and videos from the Laravel read-only API configured by `VITE_API_BASE_URL` (for example, `http://localhost:8000/api`). Lists use server-side pagination and support search, category, event-date range, year, sort and featured filters. Set `VITE_MEDIA_BASE_URL` to the backend origin without `/api` (for example, `http://localhost:8000`) to generate public `/storage/...` URLs. If omitted, the frontend derives the media origin by removing a trailing `/api` from `VITE_API_BASE_URL`.
+
 ## Languages
 Language definitions are in `src/i18n/languages.ts`. English and Bangla currently have complete translation resources and are selectable. Other languages appear as "Coming soon" and are intentionally disabled; adding a language requires reviewed `common.json` and `home.json` files under `src/i18n/locales/<code>/` before setting `available: true`.
 

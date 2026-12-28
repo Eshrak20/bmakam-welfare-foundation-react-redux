@@ -3,7 +3,7 @@ import MediaShowcaseSection from "../components/media-showcase/MediaShowcaseSect
 
 export default function MediaShowcasePage() {
   const { lang = "en" } = useParams<{ lang: string }>();
-  const language = lang === "bn" ? "bn" : "en";
+  const language = lang === "bn" || lang === "ar" ? lang : "en";
 
   return (
     <main>
