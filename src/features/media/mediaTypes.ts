@@ -22,6 +22,8 @@ export interface LocalizedMediaFields {
 export interface MediaCategory extends LocalizedMediaFields {
   id: number | string;
   slug: string;
+  image?: string | null;
+  is_active?: boolean;
   albums_count?: number | null;
 }
 

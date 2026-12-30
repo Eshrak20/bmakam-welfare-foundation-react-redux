@@ -31,6 +31,7 @@ export default function VisionMissionSection() {
 
   return (
     <section
+      id="vision-mission"
       dir={isRtl ? "rtl" : "ltr"}
       lang={language}
       aria-label="Vision and Mission"

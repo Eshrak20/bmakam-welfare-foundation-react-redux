@@ -4,29 +4,28 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useAppSelector } from "../../app/hooks";
+import { getDonationCategoryName } from "../../features/donations/donationCategoryUtils";
 import StyledSelect from "../forms/StyledSelect";
 
 export default function QuickDonation({ prefix }: { prefix: string }) {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation(["home", "common"]);
+  const language = i18n.resolvedLanguage ?? "en";
   const funds = useAppSelector((state) => state.donations.data);
+  const fundsStatus = useAppSelector((state) => state.donations.status);
+  const fundsError = useAppSelector((state) => state.donations.error);
 
-  const [fund, setFund] = useState("general");
+  const [fund, setFund] = useState("");
 
-  const selectedFund = funds?.some((item) => item.id === fund)
+  const selectedFund = funds?.some((item) => item.slug === fund)
     ? fund
-    : funds?.[0]?.id ?? "general";
+    : funds?.[0]?.slug ?? "";
 
   const fundOptions =
     funds?.map((item) => ({
-      value: item.id,
-      label: t(`home:${item.titleKey}`),
-    })) ?? [
-      {
-        value: "general",
-        label: t("home:donations.general.title"),
-      },
-    ];
+      value: item.slug,
+      label: getDonationCategoryName(item, language),
+    })) ?? [];
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -75,7 +74,11 @@ export default function QuickDonation({ prefix }: { prefix: string }) {
           value={selectedFund}
           onChange={setFund}
           options={fundOptions}
+          disabled={fundsStatus !== "succeeded"}
         />
+        {fundsStatus === "loading" && <span role="status" className="text-xs font-normal">{t("common:status.loading")}</span>}
+        {fundsStatus === "failed" && <span role="alert" className="text-xs font-normal text-destructive">{t("common:status.error")} {fundsError}</span>}
+        {fundsStatus === "succeeded" && fundOptions.length === 0 && <span role="status" className="text-xs font-normal">{t("home:redesign.noFundsAvailable")}</span>}
       </label>
 
       {/* Donation amount */}
@@ -104,6 +107,7 @@ export default function QuickDonation({ prefix }: { prefix: string }) {
       {/* Submit */}
       <button
         type="submit"
+        disabled={fundsStatus !== "succeeded" || !selectedFund}
         className="inline-flex h-12 items-center justify-center gap-3 rounded-xl bg-primary px-6 text-sm font-bold text-primary-foreground shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:min-w-[155px]"
       >
         {t("home:redesign.continue")}

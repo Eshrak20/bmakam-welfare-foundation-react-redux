@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import { createElement, Fragment, type ReactNode } from "react";
 import "./RichText.css";
 
 const blockedTags = new Set([
@@ -34,15 +34,57 @@ function safeHref(href: string | null): string | null {
   }
 }
 
-function renderNode(node: Node, key: string): ReactNode {
-  if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+function renderTextNode(text: string, key: string): ReactNode {
+  const lines = text.split(/\r?\n/);
+  const rendered: ReactNode[] = [];
+  let plainText: string[] = [];
+
+  const flushPlainText = () => {
+    if (plainText.length > 0) {
+      rendered.push(plainText.join("\n"));
+      plainText = [];
+    }
+  };
+
+  lines.forEach((line, index) => {
+    const heading = /^[ \t]{0,3}(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$/.exec(line);
+    if (!heading) {
+      plainText.push(line);
+      return;
+    }
+
+    flushPlainText();
+    const level = heading[1].length;
+    rendered.push(createElement(`h${level}`, { key: `${key}.${index}` }, heading[2].trim()));
+  });
+
+  flushPlainText();
+  if (rendered.length === 0) return text;
+  return <Fragment key={key}>{rendered}</Fragment>;
+}
+
+function renderNode(node: Node, key: string, parseMarkdownHeadings = true): ReactNode {
+  if (node.nodeType === Node.TEXT_NODE) {
+    const text = node.textContent ?? "";
+    return parseMarkdownHeadings ? renderTextNode(text, key) : text;
+  }
   if (!(node instanceof Element)) return null;
 
   const tag = node.tagName.toLowerCase();
   if (blockedTags.has(tag)) return null;
 
+  const paragraphHeading = tag === "p"
+    ? /^#{1,6}[ \t]+(.+?)\s*$/.exec(node.textContent?.trim() ?? "")
+    : null;
+  if (paragraphHeading) {
+    const level = /^#+/.exec(node.textContent?.trim() ?? "")?.[0].length ?? 1;
+    return createElement(`h${level}`, { key }, paragraphHeading[1].trim());
+  }
+  if (tag === "p" && !node.textContent?.trim()) return null;
+
+  const parseChildrenHeadings = !["a", "b", "strong", "em", "i", "code", "pre", "li", "blockquote", "p"].includes(tag);
   const children = Array.from(node.childNodes).map((child, index) =>
-    renderNode(child, `${key}.${index}`),
+    renderNode(child, `${key}.${index}`, parseChildrenHeadings),
   );
 
   switch (tag) {

@@ -39,28 +39,15 @@ export interface NavigationItem {
   icon: string;
 }
 
-export interface Program {
-  id: string;
-  titleKey: string;
-  descriptionKey: string;
-  icon: string;
-  status: "active" | "proposed";
-  image?: string;
-}
-
-export interface Initiative {
-  id: string;
-  titleKey: string;
-  descriptionKey: string;
-  status: "proposed" | "active";
-  icon?: string;
-}
-
 export interface DonationCategory {
-  id: string;
-  titleKey: string;
-  descriptionKey: string;
-  icon: string;
+  slug: string;
+  name_en: string;
+  name_bn: string | null;
+  name_ar: string | null;
+  description_en: string | null;
+  description_bn: string | null;
+  description_ar: string | null;
+  image: string | null;
 }
 
 export interface ImpactData {

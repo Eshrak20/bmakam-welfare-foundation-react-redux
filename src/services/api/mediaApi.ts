@@ -154,7 +154,11 @@ async function fetchRecord<T>(
 }
 
 export async function fetchMediaCategories(signal?: AbortSignal): Promise<MediaCategory[]> {
-  const response = await apiRequest("/v1/media/categories", { signal });
+  const endpoint = "/v1/media/categories";
+  const response = await apiRequest(endpoint, { signal });
+  if (import.meta.env.DEV) {
+    console.log(`[API] GET ${endpoint} response:`, response);
+  }
   throwApiFailure(response);
   if (!isRecord(response) || response.success !== true || !Array.isArray(response.data) || !response.data.every(isCategory)) {
     throw new Error("The media service returned invalid categories.");

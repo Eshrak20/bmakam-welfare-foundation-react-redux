@@ -1,27 +1,9 @@
 import { useParams, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAppSelector } from "../app/hooks";
-import CardGrid from "../components/cards/CardGrid";
 import InquiryForm from "../components/forms/InquiryForm";
 import ContactForm from "../components/forms/ContactForm";
 
-export function ProgramsPage() {
-  const items = useAppSelector((state) => state.programs.data) || [];
-  const donationItems = (useAppSelector((state) => state.donations.data) || []).slice(0, 3);
-  const { t } = useTranslation("home");
-  return <Page title={t("pages.programs")}>
-    <CardGrid items={items} />
-    <section className="mt-14" aria-labelledby="donation-opportunities-heading">
-      <h2 id="donation-opportunities-heading" className="mb-5 text-2xl font-bold">{t("sections.donations")}</h2>
-      <CardGrid items={donationItems} kind="donation" />
-    </section>
-  </Page>;
-}
-export function InitiativesPage() {
-  const items = useAppSelector((state) => state.initiatives.data) || [];
-  const { t } = useTranslation("home");
-  return <Page title={t("pages.initiatives")}><CardGrid items={items} proposed /><Notice /></Page>;
-}
 export function AboutPage() {
   const { t } = useTranslation("home");
   return (
@@ -83,14 +65,6 @@ function ContentCard({ title, text }: { title: string; text: string }) {
       <h2 className="text-2xl font-bold text-primary">{title}</h2>
       <p className="mt-4 leading-8 text-muted-foreground">{text}</p>
     </article>
-  );
-}
-
-function Notice() {
-  return (
-    <p className="mt-6 rounded-lg border border-accent/30 bg-accent/10 p-4 text-sm leading-7 text-muted-foreground">
-      All initiatives are proposed and not presented as operational facilities. Healthcare work is subject to qualified professionals, evidence-based standards and relevant licensing and regulatory approvals.
-    </p>
   );
 }
 

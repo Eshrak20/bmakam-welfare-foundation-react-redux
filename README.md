@@ -32,6 +32,15 @@ Static JSON datasets are in `public/data`. Redux feature slices load them once w
 ## Media API
 The media browser reads categories, albums, album photographs and videos from the Laravel read-only API configured by the required `VITE_API_BASE_URL` environment variable (for example, `http://localhost:8000/api`). The frontend does not choose a backend URL in code. Lists use server-side pagination and support search, category, event-date range, year, sort and featured filters. Set `VITE_MEDIA_BASE_URL` to the backend origin without `/api` (for example, `http://localhost:8000`) to generate public `/storage/...` URLs. If omitted, the frontend derives the media origin by removing a trailing `/api` from `VITE_API_BASE_URL`.
 
+Donation fund selectors and homepage campaign cards currently reuse the public category records from `/v1/media/categories`. The selected fund is identified by its category slug, and names and descriptions use the API's localized fields where available.
+
+## Public treatment cases
+The public treatment-case directory and detail page are available at `/:lang/treatment-cases` and `/:lang/treatment-cases/:slug`. They use `VITE_API_BASE_URL` with the Laravel `/v1/treatment-cases` list and detail endpoints. Case doctors are rendered from the public nested doctor fields; patient data is limited in the frontend to the case's anonymous display name, age and gender. There is no public patient directory or doctor-ID filter.
+
+The backend must enforce case publication approval, active status, current patient consent and publication date on the list, detail, PDF, image and document endpoints. The frontend does not grant or infer consent. The old `public/data/patients.json` and `public/images/patient/` files are retained but are no longer used by the application; because they are inside `public/`, their static URLs remain accessible until those files are removed from the deployment.
+
+The homepage shows up to three recent published treatment cases. Filament rich-text fields are rendered through the sanitized `RichText` component, which supports HTML plus Markdown heading lines. Detail back buttons return to the prior in-app page and restore the previous section/scroll position where available.
+
 ## Languages
 Language definitions are in `src/i18n/languages.ts`. English and Bangla currently have complete translation resources and are selectable. Other languages appear as "Coming soon" and are intentionally disabled; adding a language requires reviewed `common.json` and `home.json` files under `src/i18n/locales/<code>/` before setting `available: true`.
 

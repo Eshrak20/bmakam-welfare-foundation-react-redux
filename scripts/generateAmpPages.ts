@@ -6,16 +6,11 @@ import {
   seoLanguages,
   seoPageSlugs,
 } from "../src/seo";
-import type {
-  DonationCategory,
-  Initiative,
-  Program,
-  SiteData,
-} from "../src/types";
+import type { SiteData } from "../src/types";
 
 type Language = (typeof seoLanguages)[number];
 type TranslationObject = Record<string, unknown>;
-type ContentCard = Pick<Program, "titleKey" | "descriptionKey"> & { status?: string };
+type ContentCard = { titleKey: string; descriptionKey: string; status?: string };
 
 const root = process.cwd();
 const outputDirectory = resolve(root, "dist");
@@ -27,11 +22,9 @@ for (const language of seoLanguages) {
   );
 }
 
-const [site, programs, initiatives, donations] = await Promise.all([
+const [site, donations] = await Promise.all([
   readJson<SiteData>(resolve(root, "public/data/site.json")),
-  readJson<Program[]>(resolve(root, "public/data/programs.json")),
-  readJson<Initiative[]>(resolve(root, "public/data/initiatives.json")),
-  readJson<DonationCategory[]>(resolve(root, "public/data/donations.json")),
+  readJson<ContentCard[]>(resolve(root, "public/data/donations.json")),
 ]);
 
 const commonByLanguage: Record<Language, TranslationObject> = {
@@ -87,8 +80,6 @@ function renderAmpDocument({
       <a class="brand" href="${homeUrl}"><amp-img src="/favicon.svg" width="48" height="48" layout="fixed" alt="${escapeHtml(logoName)}"></amp-img><span>${escapeHtml(logoName)}</span></a>
       <nav aria-label="${escapeHtml(translate(language, "common.nav.home"))}">
         <a href="${homeUrl}">${escapeHtml(translate(language, "common.nav.home"))}</a>
-        <a href="/${language}/programs">${escapeHtml(translate(language, "home.sections.programs"))}</a>
-        <a href="/${language}/initiatives">${escapeHtml(translate(language, "home.sections.initiatives"))}</a>
         <a href="/${language}/contact">${escapeHtml(translate(language, "common.nav.contact"))}</a>
       </nav>
     </header>
@@ -115,21 +106,12 @@ function renderPageContent(language: Language, route: string): string {
     case "":
       return `<p class="lead">${translateText("hero.mission")}</p>
         <section><h2>${translateText("sections.about")}</h2><p>${translateText("aboutText")}</p></section>
-        ${renderCards(language, programs)}
-        ${renderCards(language, initiatives)}
         ${renderCards(language, donations)}
         <p><a href="/${language}/get-involved">${translateText("ctaTitle")}</a></p>`;
     case "about":
       return `<p class="lead">${translateText("aboutText")}</p>
         <section><h2>${translateText("pages.about.vision")}</h2><p>${translateText("pages.about.visionText")}</p></section>
         <section><h2>${translateText("pages.about.mission")}</h2><p>${translateText("pages.about.missionText")}</p></section>`;
-    case "programs":
-      return renderCards(language, programs);
-    case "initiatives":
-      return `<p class="notice">${language === "bn"
-        ? "সব উদ্যোগ প্রস্তাবিত; এগুলো বর্তমানে চালু সুবিধা নয়। স্বাস্থ্যসেবা কার্যক্রম যোগ্য পেশাদার, প্রমাণভিত্তিক মানদণ্ড এবং প্রয়োজনীয় অনুমোদনের অধীন।"
-        : "All initiatives are proposed, not operational facilities. Healthcare work is subject to qualified professionals, evidence-based standards and relevant approvals."}</p>
-        ${renderCards(language, initiatives)}`;
     case "get-involved":
       return `<p class="lead">${translateText("ctaText")}</p>
         <section><h2>${translateText("pages.involved.volunteer")}</h2><p>${translateText("pages.involved.inquiry")}</p></section>
@@ -158,6 +140,11 @@ function renderPageContent(language: Language, route: string): string {
         <p class="notice">${language === "bn"
           ? "এই ওয়েবসাইটের সংস্করণ বাস্তব পেমেন্ট গ্রহণ বা অনুদান নিশ্চিত করে না।"
           : "This website version does not collect real payments or confirm donations."}</p>`;
+    case "treatment-cases":
+      return `<p class="lead">${language === "bn"
+        ? "শুধুমাত্র অনুমোদিত ও প্রকাশিত চিকিৎসা কেসের বেনামী তথ্য এখানে দেখানো হয়। রোগীর পরিচয় ও ব্যক্তিগত চিকিৎসা তথ্য গোপন রাখা হয়।"
+        : "Only approved, published treatment-case information is shown here. Patient identity and private medical information remain confidential."}</p>
+        <p><a href="/${language}/treatment-cases">${language === "bn" ? "চিকিৎসা কেস দেখুন" : "Browse treatment cases"}</a></p>`;
     case "privacy":
       return `<p>We do not operate a backend or send submitted form data to B-MAKAM Welfare Foundation in this version.</p>
         <p>Contact, volunteer, partnership and donation inquiry data is stored only in localStorage in the visitor's browser. Do not submit sensitive financial or payment information.</p>
@@ -187,12 +174,11 @@ function getPageHeading(language: Language, route: string): string {
   const headings: Record<string, string> = {
     "": "home.hero.title",
     about: "home.pages.about.title",
-    programs: "home.pages.programs",
-    initiatives: "home.pages.initiatives",
     "get-involved": "home.pages.involved.title",
     impact: "home.pages.impact.heading",
     contact: "home.pages.contact.title",
     donation: "common.nav.donate",
+    "treatment-cases": "common.nav.treatmentCases",
     privacy: "home.pages.privacy",
     terms: "home.pages.terms",
   };

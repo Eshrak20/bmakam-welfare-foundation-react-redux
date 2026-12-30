@@ -27,7 +27,7 @@ export default function HomeSectionHeading({
           {title}
         </h2>
 
-        <p className="mt-2 text-muted-foreground">{subtitle}</p>
+        {/* <RichText content={subtitle} className="mt-2 text-muted-foreground [&_p]:m-0" /> */}
       </div>
 
       {action && <div className="shrink-0">{action}</div>}

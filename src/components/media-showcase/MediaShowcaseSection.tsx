@@ -326,7 +326,7 @@ export default function MediaShowcaseSection({
   };
 
   return (
-    <section className="bg-[#faf9f5] text-[#183427]" lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
+    <section id="media" className="bg-[#faf9f5] text-[#183427]" lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
       {showHeroBanner && (
         <MediaHeroBanner
           language={language}

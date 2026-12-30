@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-import type { HealthcareServicesData } from "../types/patient";
+import type { HealthcareServicesData } from "../types/healthcare";
 
 interface HealthcareServicesProps {
   language: "bn" | "en";

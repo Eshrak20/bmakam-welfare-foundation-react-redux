@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import RichText from "../rich-text/RichText";
 
 export interface HomeCardItem {
   id: string;
@@ -32,7 +33,10 @@ export default function HomeCardGrid({ cards }: { cards: HomeCardItem[] }) {
             <span className="relative mt-[-25px] grid size-[50px] place-items-center rounded-[14px] border-[3px] border-card bg-secondary text-secondary-foreground"><Icon size={20} aria-hidden="true" /></span>
             <h3 className="mt-3 line-clamp-2 text-[1.2rem] font-bold leading-[1.3] text-primary">{title}</h3>
 
-            <p className="my-2 mb-[18px] line-clamp-3 min-h-[52px] text-[.95rem] leading-[1.65] text-muted-foreground">{description}</p>
+            <RichText
+              content={description}
+              className="my-2 mb-[18px] line-clamp-3 min-h-[52px] text-[.95rem] leading-[1.65] text-muted-foreground [&_p]:m-0"
+            />
             <span className="mt-auto inline-flex min-h-11 items-center gap-2 text-[.86rem] font-extrabold text-primary group-hover:[&_svg]:translate-x-1 [&_svg]:transition-transform">{action} <ArrowRight size={16} aria-hidden="true" /></span>
           </div>
           <Link className="absolute inset-0 z-[2] rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" to={to} aria-label={`${action}: ${title}`} />

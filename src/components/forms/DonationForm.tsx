@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { submitDonation } from "../../features/donations/donationsSlice";
+import { getDonationCategoryName } from "../../features/donations/donationCategoryUtils";
 import { showSubmissionAlert } from "../../services/alerts/submissionAlert";
 import StyledSelect from "./StyledSelect";
 import { SubmissionField } from "./SubmissionField";
@@ -21,17 +22,22 @@ interface DonationFormValues {
 const initialValues: DonationFormValues = { donor_name: "", email: "", phone: "", amount: "", category: "general", payment_method: "bank", transaction_id: "", message: "" };
 
 export default function DonationForm({ initialAmount = "", initialCategory = "general" }: DonationFormProps) {
-  const { t } = useTranslation(["home"]);
+  const { t, i18n } = useTranslation(["home", "common"]);
   const dispatch = useAppDispatch();
   const submission = useAppSelector((state) => state.donations.donation);
-  const categories = useAppSelector((state) => state.donations.data) || [];
+  const { data: categories, status: categoriesStatus, error: categoriesError } = useAppSelector((state) => state.donations);
   const [values, setValues] = useState({ ...initialValues, amount: initialAmount, category: initialCategory });
+  const selectedCategory = categories?.some((category) => category.slug === values.category)
+    ? values.category
+    : categories?.[0]?.slug ?? "";
   const update = (field: keyof typeof values) => (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setValues({ ...values, [field]: event.target.value });
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!selectedCategory) return;
     const { amount, donor_name, email, transaction_id, message, ...requiredFields } = values;
     void dispatch(submitDonation({
       ...requiredFields,
+      category: selectedCategory,
       amount: Number(amount),
       ...(donor_name.trim() ? { donor_name: donor_name.trim() } : {}),
       ...(email.trim() ? { email: email.trim() } : {}),
@@ -105,19 +111,20 @@ export default function DonationForm({ initialAmount = "", initialCategory = "ge
         {/* Full-width Donation category */}
         <div className="sm:col-span-2">
           <SubmissionField label="Donation category" error={submission.errors.category}>
-            <input type="hidden" name="category" value={values.category} />
+            <input type="hidden" name="category" value={selectedCategory} />
             <StyledSelect
               ariaLabel="Donation category"
-              value={values.category}
+              value={selectedCategory}
               onChange={(category) => setValues({ ...values, category })}
-              options={(categories.length
-                ? categories
-                : [{ id: "general", titleKey: "donations.general.title" }]
-              ).map(({ id, titleKey }) => ({
-                value: id,
-                label: t(`home:${titleKey}`),
+              disabled={categoriesStatus !== "succeeded"}
+              options={(categories ?? []).map((category) => ({
+                value: category.slug,
+                label: getDonationCategoryName(category, i18n.resolvedLanguage ?? "en"),
               }))}
             />
+            {categoriesStatus === "loading" && <p role="status" className="mt-1 text-xs text-muted-foreground">{t("common:status.loading")}</p>}
+            {categoriesStatus === "failed" && <p role="alert" className="mt-1 text-xs text-destructive">{t("common:status.error")} {categoriesError}</p>}
+            {categoriesStatus === "succeeded" && categories?.length === 0 && <p role="status" className="mt-1 text-xs text-muted-foreground">{t("home:redesign.noFundsAvailable")}</p>}
           </SubmissionField>
         </div>
 
@@ -156,7 +163,7 @@ export default function DonationForm({ initialAmount = "", initialCategory = "ge
           {submission.message}
         </p>
       )}
-      <button type="submit" disabled={submission.status === "loading"} className="min-h-12 rounded-lg bg-primary px-6 font-bold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit">
+      <button type="submit" disabled={submission.status === "loading" || categoriesStatus !== "succeeded" || !selectedCategory} className="min-h-12 rounded-lg bg-primary px-6 font-bold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit">
         {submission.status === "loading" ? "Submitting…" : "Submit"}
       </button>
     </form>

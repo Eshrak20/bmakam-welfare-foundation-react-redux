@@ -21,7 +21,8 @@ export const seoLanguages = supportedLanguages;
 export const seoPageSlugs = Object.keys(seoContent.pages);
 
 export function createSeoMetadata(language: string, slug: string): SeoMetadata {
-  const pageKey = Object.hasOwn(seoContent.pages, slug) ? (slug as SeoPageKey) : "home";
+  const pageSlug = slug.startsWith("treatment-cases/") ? "treatment-cases" : slug;
+  const pageKey = Object.hasOwn(seoContent.pages, pageSlug) ? (pageSlug as SeoPageKey) : "home";
   const page: SeoPage = seoContent.pages[pageKey];
   const path = slug ? `/${slug}` : "/";
   const ampPath = path.endsWith("/") ? path : `${path}/`;

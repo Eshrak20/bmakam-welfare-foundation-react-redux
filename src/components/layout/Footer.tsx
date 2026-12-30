@@ -28,6 +28,9 @@ import {
 } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { fetchFooter } from "../../features/footer/footerSlice";
+import { fetchSectionsThunk } from "../../features/sections/sectionsSlice";
+import { localizedSectionTitle } from "../../features/sections/sectionLocalization";
+import type { SectionLanguage } from "../../features/sections/sectionsTypes";
 import RichText from "../rich-text/RichText";
 import ContactPageLink from "./ContactPageLink";
 
@@ -95,13 +98,19 @@ export default function Footer() {
 
   const site = useAppSelector((state) => state.site.data);
   const footer = useAppSelector((state) => state.footer);
+  const sections = useAppSelector((state) => state.sections.list);
   const dispatch = useAppDispatch();
   const isBangla = lang === "bn";
   const isArabic = lang === "ar";
+  const sectionLanguage: SectionLanguage = isBangla || isArabic ? lang : "en";
 
   useEffect(() => {
     if (footer.status === "idle") void dispatch(fetchFooter());
   }, [dispatch, footer.status]);
+
+  useEffect(() => {
+    if (sections.status === "idle") void dispatch(fetchSectionsThunk());
+  }, [dispatch, sections.status]);
 
   const localize = (en: string | null, bn: string | null, ar: string | null) =>
     (isBangla ? bn : isArabic ? ar : en) || en || "";
@@ -136,10 +145,15 @@ export default function Footer() {
       .map((link) => ({ ...link, icon: null, allowPlatformFallback: true }));
 
   const donationPath = `/${lang}/donation`;
+  const sectionLinks = (sections.data ?? [])
+    .filter((section) => section.show_on_home !== false)
+    .map((section) => ({
+      label: localizedSectionTitle(section, sectionLanguage),
+      path: `/${lang}/#section-${section.slug}`,
+    }));
   const quickLinks = [
     { label: t("common:nav.home"), path: `/${lang}/` },
-    { label: t("home:pages.programs"), path: `/${lang}/#programs` },
-    { label: t("home:pages.initiatives"), path: `/${lang}/#initiatives` },
+    ...sectionLinks,
     { label: t("home:sections.about"), path: `/${lang}/#about` },
     { label: t("home:pages.contact.title"), path: `/${lang}/#contact` },
     { label: t("common:nav.donate"), path: donationPath },

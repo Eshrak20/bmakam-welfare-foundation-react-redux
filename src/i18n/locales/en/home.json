@@ -85,6 +85,7 @@
     "paymentIntro": "Choose a bank transfer or bKash to give.",
     "inquiry": "Donation inquiry",
     "selectCategory": "Select a category",
+    "noFundsAvailable": "No donation funds are currently available.",
     "selected": "Your selected donation",
     "paymentGuideEyebrow": "Simple & secure",
     "paymentGuide": "How to donate",

@@ -1,6 +1,8 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { DonationCategory } from "../../types";
 import { ApiRequestError } from "../../services/api/apiClient";
+import { fetchMediaCategories } from "../../services/api/mediaApi";
+import type { MediaCategory } from "../media/mediaTypes";
 import { submitContactMessageRequest, submitDonationRequest, type ContactMessagePayload, type DonationPayload, type SubmissionResponse } from "../../services/api/endpoints";
 
 interface SubmissionState {
@@ -26,10 +28,23 @@ interface Rejection {
 }
 
 export const fetchDonations = createAsyncThunk<DonationCategory[]>("donations/fetch", async () => {
-  const response = await fetch("/data/donations.json");
-  if (!response.ok) throw new Error("Failed to load donations.json");
-  return response.json() as Promise<DonationCategory[]>;
+  return mapDonationCategories(await fetchMediaCategories());
 });
+
+export function mapDonationCategories(categories: MediaCategory[]): DonationCategory[] {
+  return categories
+    .filter((category) => category.is_active !== false)
+    .map((category) => ({
+      slug: category.slug,
+      name_en: category.name_en?.trim() || category.slug,
+      name_bn: category.name_bn?.trim() || null,
+      name_ar: category.name_ar?.trim() || null,
+      description_en: category.description_en?.trim() || null,
+      description_bn: category.description_bn?.trim() || null,
+      description_ar: category.description_ar?.trim() || null,
+      image: category.image?.trim() || null,
+    }));
+}
 
 const rejectionFromError = (error: unknown, fallback: string): Rejection => {
   if (error instanceof ApiRequestError) return { message: error.message, errors: error.errors };

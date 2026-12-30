@@ -1,4 +1,4 @@
-import type { DetailInformationBlock } from "../types/patient";
+import type { DetailInformationBlock } from "../types/healthcare";
 
 export const detailInformation: Record<
   string,

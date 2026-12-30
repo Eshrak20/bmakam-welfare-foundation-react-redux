@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { saveSubmission } from "../../services/storage/localStorage";
 import type { DonationCategory, InquiryData, InquiryType } from "../../types";
+import { getDonationCategoryName } from "../../features/donations/donationCategoryUtils";
 
 interface InquiryFormProps {
   formType?: InquiryType;
@@ -18,7 +19,7 @@ interface InquiryFormProps {
 export default function InquiryForm({
   formType = "contact", showAmount = false, initialAmount = "", initialCategory = "", categories,
 }: InquiryFormProps) {
-  const { t } = useTranslation(["common", "home"]);
+  const { t, i18n } = useTranslation(["common", "home"]);
   const schema = z.object({
     name: z.string().trim().min(1, t("common:forms.required")),
     email: z.string().email(t("common:forms.invalidEmail")),
@@ -58,7 +59,7 @@ export default function InquiryForm({
           <Field label={t("common:forms.category")}>
             <select {...register("category")} className="form-input">
               <option value="">{t("home:redesign.selectCategory")}</option>
-              {categories.map(({ id, titleKey }) => <option key={id} value={id}>{t(`home:${titleKey}`)}</option>)}
+              {categories.map((category) => <option key={category.slug} value={category.slug}>{getDonationCategoryName(category, i18n.resolvedLanguage ?? "en")}</option>)}
             </select>
           </Field>
         )}

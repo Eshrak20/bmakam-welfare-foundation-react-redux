@@ -1,17 +1,20 @@
-
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  ArrowLeft,
   ArrowRight,
   CircleDollarSign,
   HandHeart,
+  ZoomIn,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 
 import { useAppSelector } from "../../../app/hooks";
+import MediaLightbox from "../../../components/media-showcase/MediaLightbox";
+import { getMediaLightboxLabels } from "../../../components/media-showcase/mediaLightboxLabels";
+import DetailBackButton from "../../../components/navigation/DetailBackButton";
 
-import type { DonationCategory } from "../../../types";
+import { getDonationCategoryDescription, getDonationCategoryName } from "../../../features/donations/donationCategoryUtils";
 
 import { campaignImages } from "../../../data/visuals";
 
@@ -21,22 +24,21 @@ export default function DonationDetailPage() {
   const { fundId, lang = "en" } = useParams();
 
   const { t } = useTranslation(["home", "common"]);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const item = (
-    useAppSelector((state) => state.donations.data) || []
-  ).find(
-    (fund) => fund.id === fundId,
-  ) as DonationCategory | undefined;
+  const item = (useAppSelector((state) => state.donations.data) || []).find(
+    (fund) => fund.slug === fundId,
+  );
 
   if (!item) return <DetailFallback />;
 
   const isBangla = lang === "bn";
 
-  const title = t(`home:${item.titleKey}`);
-  const description = t(`home:${item.descriptionKey}`);
+  const title = getDonationCategoryName(item, lang);
+  const description = getDonationCategoryDescription(item, lang) || t("home:redesign.campaignIntro");
 
   const image =
-    campaignImages[item.id] || "/images/forest.webp";
+    item.image || campaignImages[item.slug] || "/images/forest.webp";
 
   const supportReasonsValue = isBangla
     ? []
@@ -76,16 +78,12 @@ export default function DonationDetailPage() {
   return (
     <div className="min-h-full bg-background px-5 pb-[90px] pt-[42px] text-left text-primary max-[760px]:px-0">
       <div className="mx-auto w-full max-w-[1440px]">
-        <Link
-          className="inline-flex items-center gap-[7px] text-[.88rem] font-bold text-primary hover:underline"
-          to={`/${lang}/#support`}
+        <DetailBackButton
+          className="text-[.88rem] text-primary"
+          fallbackPath={`/${lang}/#support`}
         >
-          <ArrowLeft size={16} />
-
-          {isBangla
-            ? "সহায়তা বিভাগে ফিরে যান"
-            : "Back to Why Support Us"}
-        </Link>
+          {t("common:actions.back")}
+        </DetailBackButton>
 
         <motion.header
           className="grid min-h-0 grid-cols-1 items-center gap-7 py-[34px] pb-10 lg:min-h-[500px] lg:grid-cols-[minmax(0,.9fr)_minmax(420px,1.1fr)] lg:gap-[clamp(38px,7vw,120px)] lg:py-[56px] lg:pb-[62px]"
@@ -107,13 +105,29 @@ export default function DonationDetailPage() {
             <p className="text-[1.08rem] leading-[1.7] text-muted-foreground">{description}</p>
           </div>
 
-          <div
-            className="order-first h-[300px] w-full rounded-[28px] border-[10px] border-card bg-cover bg-center shadow-xl lg:order-none lg:h-[clamp(360px,45vw,560px)] max-[760px]:rounded-none"
-            style={{ backgroundImage: `url(${image})` }}
+          <button
+            type="button"
+            onClick={() => setLightboxIndex(0)}
             aria-label={title}
-            role="img"
-          />
+            className="group relative order-first h-[300px] w-full overflow-hidden rounded-[28px] border-[10px] border-card bg-muted text-start shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:order-none lg:h-[clamp(360px,45vw,560px)] max-[760px]:rounded-none"
+          >
+            <img
+              src={image}
+              alt={title}
+              className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+            />
+            <span className="absolute bottom-5 end-5 grid size-12 place-items-center rounded-full bg-black/60 text-white shadow-lg">
+              <ZoomIn size={21} aria-hidden="true" />
+            </span>
+          </button>
         </motion.header>
+        <MediaLightbox
+          images={[{ id: item.slug, src: image, alt: title, caption: description }]}
+          activeIndex={lightboxIndex}
+          onIndexChange={setLightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+          labels={getMediaLightboxLabels(lang === "bn" || lang === "ar" ? lang : "en")}
+        />
 
         <article
           className={`mt-4 rounded-[20px] border border-border bg-card p-[clamp(26px,4vw,44px)] shadow-sm max-[760px]:rounded-none [&_p]:mt-[13px] [&_p]:leading-[1.8] ${isBangla
@@ -185,7 +199,7 @@ export default function DonationDetailPage() {
         <div className="mt-[30px] flex flex-wrap items-center gap-3 min-[761px]:grid min-[761px]:w-full min-[761px]:max-w-[960px] min-[761px]:grid-cols-[max-content_minmax(0,1fr)] min-[761px]:rounded-[14px] min-[761px]:border min-[761px]:border-border min-[761px]:bg-background min-[761px]:p-4 min-[761px]:shadow-sm max-[760px]:mt-6 max-[760px]:grid-cols-1 max-[760px]:items-stretch max-[760px]:gap-2.5">
           <Link
             className="inline-flex min-h-[46px] items-center justify-center gap-[9px] rounded-[9px] bg-primary px-[17px] py-[11px] text-[.86rem] font-bold leading-[1.25] text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-md max-[760px]:w-full max-[760px]:rounded-none"
-            to={`/${lang}/donation?fund=${item.id}`}
+            to={`/${lang}/donation?fund=${item.slug}`}
           >
             {isBangla
               ? "এই তহবিলে অনুদান দিন"

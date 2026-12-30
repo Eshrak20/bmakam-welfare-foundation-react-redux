@@ -1,8 +1,9 @@
 import { createElement, lazy, type ComponentType } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
-import { DonationDetailPage, InitiativeDetailPage, ProgramDetailPage } from "../pages/DetailPages";
+import { DonationDetailPage } from "../pages/DetailPages";
 import HomePage from "../pages/HomePage";
+import SectionEntryDetailPage from "../pages/SectionEntryDetailPage";
 import { PrivacyPage, TermsPage } from "../pages/legal/LegalPages";
 import {
   LanguageHomeRedirect,
@@ -20,6 +21,8 @@ const MediaAlbumDetailPage = lazy(
 const MediaVideoDetailPage = lazy(
   () => import("../pages/media/MediaVideoDetailPage")
 );
+const TreatmentCasesPage = lazy(() => import("../pages/TreatmentCasesPage"));
+const TreatmentCaseDetailPage = lazy(() => import("../pages/TreatmentCaseDetailPage"));
 const SpeechesPage = lazy(() => import("../pages/SpeechesPage").then((page) => ({ default: page.SpeechesPage })));
 const SpeechDetailPage = lazy(() => import("../pages/SpeechesPage").then((page) => ({ default: page.SpeechDetailPage })));
 
@@ -39,10 +42,11 @@ export const router = createBrowserRouter([
           { path: "media/videos/:videoSlug", element: localizedRoute(MediaVideoDetailPage) },
           { path: "speeches", element: localizedRoute(SpeechesPage) },
           { path: "speeches/:speechId", element: localizedRoute(SpeechDetailPage) },
+          { path: "treatment-cases", element: localizedRoute(TreatmentCasesPage) },
+          { path: "treatment-cases/:slug", element: localizedRoute(TreatmentCaseDetailPage) },
           { path: "donation", element: localizedRoute(DonationPage) },
           { path: "donation/:fundId", element: localizedRoute(DonationDetailPage) },
-          { path: "programs/:programId", element: localizedRoute(ProgramDetailPage) },
-          { path: "initiatives/:initiativeId", element: localizedRoute(InitiativeDetailPage) },
+          { path: "sections/:sectionSlug/:entrySlug", element: localizedRoute(SectionEntryDetailPage) },
           { path: "privacy", element: localizedRoute(PrivacyPage) },
           { path: "terms", element: localizedRoute(TermsPage) },
           { path: "*", element: createElement(LanguageHomeRedirect) },

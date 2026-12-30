@@ -1,8 +1,9 @@
 import { describe, it, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { configureStore } from "@reduxjs/toolkit";
-import reducer, { submitContactMessage, submitDonation } from "./donationsSlice";
+import reducer, { mapDonationCategories, submitContactMessage, submitDonation } from "./donationsSlice";
 import type { DonationPayload } from "../../services/api/endpoints";
+import type { MediaCategory } from "../media/mediaTypes";
 
 const donation: DonationPayload = {
   donor_name: "Amina Rahman",
@@ -18,6 +19,34 @@ const contact = { name: "Amina Rahman", email: "amina@example.com", phone: "0170
 const makeStore = () => configureStore({ reducer: { donations: reducer } });
 
 beforeEach(() => { globalThis.fetch = (() => Promise.reject(new Error("fetch mock missing"))) as typeof fetch; });
+
+describe("donation categories", () => {
+  it("uses active API categories and keeps localized display data with the public slug", () => {
+    const categories: MediaCategory[] = [
+      {
+        id: 12,
+        slug: "tree-planting",
+        name_en: "Tree Planting",
+        name_bn: "বৃক্ষরোপণ",
+        description_en: null,
+        image: null,
+        is_active: true,
+      },
+      { id: 13, slug: "hidden-category", name_en: "Hidden", is_active: false },
+    ];
+
+    assert.deepEqual(mapDonationCategories(categories), [{
+      slug: "tree-planting",
+      name_en: "Tree Planting",
+      name_bn: "বৃক্ষরোপণ",
+      name_ar: null,
+      description_en: null,
+      description_bn: null,
+      description_ar: null,
+      image: null,
+    }]);
+  });
+});
 
 describe("donation and contact submissions", () => {
   it("submits a donation successfully", async () => {

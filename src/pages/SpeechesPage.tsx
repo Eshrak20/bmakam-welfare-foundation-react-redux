@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight, ZoomIn } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
+import MediaLightbox from "../components/media-showcase/MediaLightbox";
+import { getMediaLightboxLabels } from "../components/media-showcase/mediaLightboxLabels";
+import DetailBackButton from "../components/navigation/DetailBackButton";
 import MediaPagination from "../components/media-showcase/MediaPagination";
 import RichText from "../components/rich-text/RichText";
 import {
@@ -31,7 +34,7 @@ const labels = {
     empty: "There are no published speeches to display.",
     retry: "Try again",
     read: "Read speech",
-    back: "All leadership speeches",
+    back: "Back",
     speechError: "This speech could not be loaded.",
     noImage: "No speaker photograph",
   },
@@ -51,7 +54,7 @@ const labels = {
     empty: "প্রকাশিত কোনো বক্তব্য নেই।",
     retry: "আবার চেষ্টা করুন",
     read: "বক্তব্য পড়ুন",
-    back: "সব বক্তব্য",
+    back: "ফিরে যান",
     speechError: "এই বক্তব্যটি লোড করা যায়নি।",
     noImage: "বক্তার কোনো ছবি নেই",
   },
@@ -71,7 +74,7 @@ const labels = {
     empty: "لا توجد كلمات منشورة للعرض.",
     retry: "إعادة المحاولة",
     read: "اقرأ الكلمة",
-    back: "جميع كلمات القيادة",
+    back: "العودة",
     speechError: "تعذر تحميل هذه الكلمة.",
     noImage: "لا توجد صورة للمتحدث",
   },
@@ -211,6 +214,7 @@ export function SpeechDetailPage() {
   const { speechId = "" } = useParams<{ speechId: string }>();
   const { language, prefix } = useContentLanguage();
   const text = labels[language];
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const dispatch = useAppDispatch();
   const speechState = useAppSelector((state) => state.aboutSpeeches.speech);
   const requestKey = `${language}:${speechId}`;
@@ -227,9 +231,12 @@ export function SpeechDetailPage() {
   return (
     <main className="min-h-[60vh] bg-[#faf9f5] py-7 text-[#183427] sm:py-12 lg:py-14" lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
       <article className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
-        <Link className="mb-6 inline-flex items-center gap-2 rounded-md font-bold text-[#14513c] no-underline hover:text-[#b47720] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b47720]" to={`${prefix}/speeches`}>
-          <ArrowLeft size={17} aria-hidden="true" />{text.back}
-        </Link>
+        <DetailBackButton
+          className="mb-6 rounded-md text-[#14513c] hover:text-[#b47720] focus-visible:outline-[#b47720]"
+          fallbackPath={`${prefix}/speeches`}
+        >
+          {text.back}
+        </DetailBackButton>
         {isCurrentSpeech && speechState.status === "loading" && (
           <p className="my-4 rounded-xl border border-[#dfe7dd] bg-white p-4 text-sm text-[#52635a]" role="status">{text.loading}</p>
         )}
@@ -242,7 +249,21 @@ export function SpeechDetailPage() {
         {isCurrentSpeech && speechState.data && (
           <>
             {speechState.data.speaker_image && (
-              <img src={speechState.data.speaker_image} alt={speechState.data.speaker_name} className="mb-7 max-h-[34rem] w-full rounded-2xl object-cover shadow-[0_20px_50px_#103e3018]" />
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(0)}
+                aria-label={speechState.data.speaker_name}
+                className="group relative mb-7 block max-h-[34rem] w-full overflow-hidden rounded-2xl bg-[#e8eee8] text-start shadow-[0_20px_50px_#103e3018] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b47720]"
+              >
+                <img
+                  src={speechState.data.speaker_image}
+                  alt={speechState.data.speaker_name}
+                  className="max-h-[34rem] w-full object-cover transition duration-700 group-hover:scale-[1.02]"
+                />
+                <span className="absolute bottom-4 end-4 grid size-11 place-items-center rounded-full bg-black/60 text-white shadow-lg">
+                  <ZoomIn size={20} aria-hidden="true" />
+                </span>
+              </button>
             )}
             <header className="mb-8">
               <p className="mb-1 font-bold text-[#8a6b3b]">{speechState.data.designation}</p>
@@ -253,6 +274,20 @@ export function SpeechDetailPage() {
               )}
             </header>
             <RichText content={speechState.data.speech_content} className="text-base leading-8 text-[#263b30] [&_p]:mb-5 [&_p:last-child]:mb-0" />
+            {speechState.data.speaker_image && (
+              <MediaLightbox
+                images={[{
+                  id: speechState.data.id,
+                  src: speechState.data.speaker_image,
+                  alt: speechState.data.speaker_name,
+                  caption: speechState.data.speaker_name,
+                }]}
+                activeIndex={lightboxIndex}
+                onIndexChange={setLightboxIndex}
+                onClose={() => setLightboxIndex(null)}
+                labels={getMediaLightboxLabels(language)}
+              />
+            )}
           </>
         )}
       </article>

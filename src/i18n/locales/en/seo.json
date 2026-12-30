@@ -36,27 +36,6 @@
         "nonprofit foundation Dhaka"
       ]
     },
-    "programs": {
-      "title": "Community Programs | B-MAKAM Welfare Foundation",
-      "description": "Explore B-MAKAM's community programs in education, healthcare, humanitarian support, skills development and environmental sustainability.",
-      "keywords": [
-        "community programs Bangladesh",
-        "education support Bangladesh",
-        "healthcare and wellness programs",
-        "humanitarian support",
-        "environmental sustainability"
-      ]
-    },
-    "initiatives": {
-      "title": "Proposed Initiatives | B-MAKAM Welfare Foundation",
-      "description": "Review B-MAKAM Welfare Foundation's proposed healthcare, research and community development initiatives. These projects are not operational facilities.",
-      "keywords": [
-        "proposed community initiatives Bangladesh",
-        "healthcare development initiatives",
-        "community development projects",
-        "B-MAKAM initiatives"
-      ]
-    },
     "get-involved": {
       "title": "Volunteer and Get Involved | B-MAKAM Welfare Foundation",
       "description": "Find ways to volunteer, partner with B-MAKAM Welfare Foundation or make an inquiry to support inclusive, community-led development in Bangladesh.",
@@ -95,6 +74,15 @@
         "charitable giving Bangladesh",
         "education and humanitarian support",
         "B-MAKAM donation information"
+      ]
+    },
+    "treatment-cases": {
+      "title": "Successful Treatments | B-MAKAM Welfare Foundation",
+      "description": "Read publicly approved, anonymous treatment case summaries and learn about the doctors involved.",
+      "keywords": [
+        "B-MAKAM treatment cases",
+        "anonymous healthcare case studies",
+        "approved treatment case summaries"
       ]
     },
     "privacy": {

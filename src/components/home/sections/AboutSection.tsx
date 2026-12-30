@@ -81,17 +81,6 @@ export default function AboutSection() {
             </>
           )}
 
-          {/* <Link
-            className="mt-4 inline-flex min-h-[46px] w-fit items-center justify-center gap-3 whitespace-nowrap rounded-md border border-primary/40 px-4 py-2.5 text-xs font-bold text-primary transition-colors duration-200 hover:bg-secondary"
-            to={`/${lang}#programs`}
-          >
-            {t("common:actions.learn")}
-            <ArrowRight size={17} aria-hidden="true" />
-          </Link>
-          <Link className="mt-4 inline-flex min-h-[46px] w-fit items-center justify-center gap-3 whitespace-nowrap rounded-md border border-primary/40 px-4 py-2.5 text-xs font-bold text-primary transition-colors duration-200 hover:bg-secondary" to={`/${lang}/speeches`}>
-            {language === "bn" ? "নেতৃবৃন্দের বক্তব্য" : language === "ar" ? "كلمات القيادة" : "Leadership speeches"}
-            <ArrowRight size={17} aria-hidden="true" />
-          </Link> */}
         </div>
 
         {content?.main_image && (
