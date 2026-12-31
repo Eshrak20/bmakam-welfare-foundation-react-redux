@@ -11,7 +11,7 @@ interface DonationSupportProps {
 
 export default function DonationSupport({ heading, initialAmount = "", initialCategory = "general", compact = false }: DonationSupportProps) {
   return (
-    <section className={`grid gap-7 min-[900px]:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] min-[900px]:items-stretch ${compact ? "py-10" : ""}`} aria-labelledby="donation-support-heading">
+    <section id="donation-support" className={`grid gap-7 min-[900px]:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] min-[900px]:items-stretch ${compact ? "py-10" : ""}`} aria-labelledby="donation-support-heading">
       <div className="grid min-h-full content-stretch gap-[18px]">
         <DonationPaymentMethods />
       </div>

@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -7,6 +6,7 @@ import {
   Phone,
   X,
 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import type { IconType } from "react-icons";
 import {
   FaFacebook,
@@ -23,6 +23,7 @@ import { useAppSelector } from "../../app/hooks";
 import { localizedSectionTitle } from "../../features/sections/sectionLocalization";
 import type { SectionLanguage } from "../../features/sections/sectionsTypes";
 import LanguageSelector from "../language/LanguageSelector";
+import InstallAppButton from "./InstallAppButton";
 
 interface HeaderLink {
   label: string;
@@ -57,32 +58,32 @@ export default function Header() {
   const common = isBangla
     ? {
         home: "হোম",
-        about: "আমাদের সম্পর্কে",
-        media: "আমাদের গল্প",
-        treatmentCases: "চিকিৎসা কেস",
+        about: "আমাদের পরিচিতি",
+        media: "আমাদের কথা",
+        treatmentCases: "চিকিৎসা বিবরণী",
         donation: "অনুদান",
-        visionMission: "দৃষ্টিভঙ্গি ও লক্ষ্য",
+        visionMission: "আমাদের মিশন and ভিশন",
         contact: "যোগাযোগ",
-        involved: "যুক্ত হোন",
         menu: "মেনু",
         navigation: "নেভিগেশন",
         close: "মেনু বন্ধ করুন",
         contactSupport: "যোগাযোগ করুন",
+        welfare: "বি-মাকাম ওয়েলফেয়ার",
       }
-    : {
-        home: "Home",
-        about: "About Us",
-        media: "Our Stories",
-        treatmentCases: "Treatment Cases",
-        donation: "Donate",
-        visionMission: "Vision & Mission",
-        contact: "Contact",
-        involved: "Get Involved",
-        menu: "Menu",
-        navigation: "Navigation",
-        close: "Close menu",
-        contactSupport: "Contact Support",
-      };
+      : {
+          home: "Home",
+          about: "About Us",
+          media: "Our Activities",
+          treatmentCases: "Treatment Cases",
+          donation: "Donate",
+          visionMission: "Vision & Mission",
+          contact: "Contact",
+          menu: "Menu",
+          navigation: "Navigation",
+          close: "Close menu",
+          contactSupport: "Contact Support",
+          welfare: language === "ar" ? "ب-مقام للرعاية الاجتماعية" : "B-MAKAM Welfare",
+        };
 
   const sectionLinks: HeaderLink[] = (sectionState.data ?? [])
     .filter((section) => section.show_on_home !== false)
@@ -98,9 +99,8 @@ export default function Header() {
     ...sectionLinks,
     { label: common.visionMission, to: `${prefix}/#vision-mission` },
     { label: common.treatmentCases, to: `${prefix}/#treatment-cases` },
-    { label: common.donation, to: `${prefix}/#quick-donation` },
+    { label: common.donation, to: `${prefix}/#donation-support` },
     { label: common.contact, to: `${prefix}/#contact` },
-    { label: common.involved, to: `${prefix}/#get-involved` },
   ];
 
   useEffect(() => {
@@ -162,11 +162,10 @@ export default function Header() {
       </AnimatePresence>
 
       <motion.header
-        className={`sticky top-0 z-[70] w-full border-b border-border/80 text-primary transition-colors duration-300 ${
-          isScrolled || isOpen
+        className={`sticky top-0 z-[70] w-full border-b border-border/80 text-primary transition-colors duration-300 ${isScrolled || isOpen
             ? "bg-background/95 shadow-md backdrop-blur-xl"
             : "bg-background/90 backdrop-blur-md"
-        }`}
+          }`}
         animate={{ y: isVisible || isOpen ? 0 : "-110%" }}
         transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
       >
@@ -184,8 +183,11 @@ export default function Header() {
             />
           </Link>
 
-          <div className="col-span-2 row-start-2 w-full sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:w-auto">
-            <LanguageSelector />
+          <div className="col-span-2 row-start-2 flex w-full items-center gap-1 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:w-auto sm:gap-2">
+            <div className="min-w-0 flex-1 sm:flex-none">
+              <LanguageSelector />
+            </div>
+            <InstallAppButton />
           </div>
 
           <motion.button
@@ -198,7 +200,7 @@ export default function Header() {
             whileTap={{ scale: 0.96 }}
             className="col-start-2 row-start-1 inline-flex min-h-11 items-center gap-2 justify-self-end rounded-full border border-primary/15 bg-primary/5 px-3 text-primary transition-colors hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:col-start-3 sm:px-4"
           >
-            <span className="hidden text-[.68rem] font-black uppercase tracking-[.18em] sm:inline">
+            <span className="hidden text-base font-black uppercase tracking-[.18em] sm:inline">
               {common.menu}
             </span>
             <span className="relative grid size-5 place-items-center" aria-hidden="true">
@@ -229,7 +231,7 @@ export default function Header() {
             className="fixed inset-y-0 right-0 z-[80] flex h-dvh w-full max-w-[450px] flex-col overflow-y-auto border-l border-border bg-background text-primary shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-border px-6 py-5 sm:px-10">
-              <span className="text-sm font-black uppercase tracking-[.28em] text-primary">
+              <span className="text-lg font-black uppercase tracking-[.28em] text-primary">
                 {common.navigation}
               </span>
               <button
@@ -270,6 +272,14 @@ export default function Header() {
             </nav>
 
             <div className="mt-auto border-t border-border bg-secondary/40 px-6 py-6 sm:px-10">
+              <Link
+                to={`${prefix}/#bmakam-welfare`}
+                onClick={() => setIsOpen(false)}
+                className="mb-6 flex min-h-14 items-center justify-between gap-3 rounded-xl border border-primary/15 bg-background px-4 py-3 font-bold text-primary shadow-sm transition hover:border-primary/40 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {common.welfare}
+                <ArrowRight size={19} aria-hidden="true" />
+              </Link>
               {socialLinks.length > 0 && (
                 <div className="mb-6 flex flex-wrap gap-2" aria-label={isBangla ? "সামাজিক মাধ্যম" : "Social media"}>
                   {socialLinks.map((social) => (

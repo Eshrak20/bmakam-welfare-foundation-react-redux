@@ -1,4 +1,3 @@
-import { apiRequest } from "./apiClient";
 import type {
   MediaAlbum,
   MediaAlbumImage,
@@ -8,6 +7,7 @@ import type {
   MediaPaginationMeta,
   MediaVideo,
 } from "../../features/media/mediaTypes";
+import { apiRequest } from "./apiClient";
 
 export const MEDIA_PAGE_SIZE = 10;
 
@@ -156,9 +156,6 @@ async function fetchRecord<T>(
 export async function fetchMediaCategories(signal?: AbortSignal): Promise<MediaCategory[]> {
   const endpoint = "/v1/media/categories";
   const response = await apiRequest(endpoint, { signal });
-  if (import.meta.env.DEV) {
-    console.log(`[API] GET ${endpoint} response:`, response);
-  }
   throwApiFailure(response);
   if (!isRecord(response) || response.success !== true || !Array.isArray(response.data) || !response.data.every(isCategory)) {
     throw new Error("The media service returned invalid categories.");

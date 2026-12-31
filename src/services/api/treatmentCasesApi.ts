@@ -32,12 +32,20 @@ export interface TreatmentCaseDocument {
   download_url: string;
 }
 
+export interface TreatmentDiseaseType {
+  id: number | string;
+  name: string;
+  name_bn: string | null;
+  name_ar: string | null;
+}
+
 export interface TreatmentCaseRecord {
   case_id: string;
   title: string;
   slug: string;
   short_description: string | null;
   description: string | null;
+  refer_id: string | number | null;
   diagnosis: string | null;
   treatment_details: string | null;
   procedures_performed: string | null;
@@ -48,6 +56,7 @@ export interface TreatmentCaseRecord {
     display_name: string;
     age: number | null;
     gender: string | null;
+    disease_types: TreatmentDiseaseType[];
   };
   doctors: TreatmentCaseDoctor[];
   images: TreatmentCaseImage[];
@@ -77,6 +86,7 @@ export interface TreatmentCaseFilters {
   page: number;
   search?: string;
   featured?: boolean;
+  disease_type_id?: string | number;
   sort?: TreatmentCaseSort;
   direction?: "asc" | "desc";
 }
@@ -98,6 +108,22 @@ function requiredString(value: unknown, field: string): string {
     throw new Error(`The treatment case service returned an invalid ${field}.`);
   }
   return value;
+}
+
+function parseTreatmentDiseaseType(value: unknown): TreatmentDiseaseType {
+  if (
+    !isRecord(value)
+    || (typeof value.id !== "number" && typeof value.id !== "string")
+    || typeof value.name !== "string"
+  ) {
+    throw new Error("The treatment case service returned an invalid disease type.");
+  }
+  return {
+    id: value.id,
+    name: requiredString(value.name, "disease type"),
+    name_bn: nullableString(value.name_bn),
+    name_ar: nullableString(value.name_ar),
+  };
 }
 
 function parseDoctor(value: unknown): TreatmentCaseDoctor {
@@ -154,12 +180,13 @@ export function parseTreatmentCase(value: unknown): TreatmentCaseRecord {
   if (patientAge !== null && patientAge !== undefined && typeof patientAge !== "number") {
     throw new Error("The treatment case service returned invalid anonymous patient information.");
   }
+  const patientDiseaseTypes = value.patient.disease_types ?? [];
   const doctors = value.doctors ?? [];
   const images = value.images ?? [];
   const documents = value.documents ?? [];
   const pdf = value.pdf;
 
-  if (!Array.isArray(doctors) || !Array.isArray(images) || !Array.isArray(documents)) {
+  if (!Array.isArray(patientDiseaseTypes) || !Array.isArray(doctors) || !Array.isArray(images) || !Array.isArray(documents)) {
     throw new Error("The treatment case service returned invalid related case information.");
   }
   if (pdf !== undefined && (!isRecord(pdf) || typeof pdf.available !== "boolean")) {
@@ -172,6 +199,9 @@ export function parseTreatmentCase(value: unknown): TreatmentCaseRecord {
     slug: requiredString(value.slug, "slug"),
     short_description: nullableString(value.short_description),
     description: nullableString(value.description),
+    refer_id: typeof value.refer_id === "string" || typeof value.refer_id === "number"
+      ? value.refer_id
+      : null,
     diagnosis: nullableString(value.diagnosis),
     treatment_details: nullableString(value.treatment_details),
     procedures_performed: nullableString(value.procedures_performed),
@@ -182,6 +212,7 @@ export function parseTreatmentCase(value: unknown): TreatmentCaseRecord {
       display_name: "Anonymous Patient",
       age: typeof patientAge === "number" ? patientAge : null,
       gender: nullableString(value.patient.gender),
+      disease_types: patientDiseaseTypes.map(parseTreatmentDiseaseType),
     },
     doctors: doctors.map(parseDoctor),
     images: images.map(parseImage),
@@ -212,6 +243,20 @@ function unwrapData(value: unknown): { data: unknown; meta: UnknownRecord | null
     data: payload ?? value,
     meta: isRecord(value.meta) ? value.meta : null,
   };
+}
+
+export function parseTreatmentDiseaseTypes(value: unknown): TreatmentDiseaseType[] {
+  const { data } = unwrapData(value);
+  if (!Array.isArray(data)) {
+    throw new Error("The treatment case service returned an invalid disease type list.");
+  }
+  return data.map(parseTreatmentDiseaseType);
+}
+
+export function treatmentDiseaseTypeName(diseaseType: TreatmentDiseaseType, language: string): string {
+  if (language === "bn" && diseaseType.name_bn) return diseaseType.name_bn;
+  if (language === "ar" && diseaseType.name_ar) return diseaseType.name_ar;
+  return diseaseType.name;
 }
 
 export function parseTreatmentCasePage(value: unknown, requestedPage: number): TreatmentCasePage {
@@ -246,6 +291,9 @@ export function buildTreatmentCaseQuery(filters: TreatmentCaseFilters): string {
   });
   if (filters.search?.trim()) params.set("search", filters.search.trim());
   if (filters.featured !== undefined) params.set("featured", filters.featured ? "1" : "0");
+  if (filters.disease_type_id !== undefined && filters.disease_type_id !== "") {
+    params.set("disease_type_id", String(filters.disease_type_id));
+  }
   if (filters.sort) params.set("sort", filters.sort);
   if (filters.direction) params.set("direction", filters.direction);
   return params.toString();
@@ -257,6 +305,13 @@ export async function fetchTreatmentCases(
 ): Promise<TreatmentCasePage> {
   const response = await apiRequest(`/v1/treatment-cases?${buildTreatmentCaseQuery(filters)}`, { signal });
   return parseTreatmentCasePage(response, filters.page);
+}
+
+export async function fetchTreatmentDiseaseTypes(
+  signal?: AbortSignal,
+): Promise<TreatmentDiseaseType[]> {
+  const response = await apiRequest("/v1/disease-types", { signal });
+  return parseTreatmentDiseaseTypes(response);
 }
 
 export async function fetchTreatmentCase(

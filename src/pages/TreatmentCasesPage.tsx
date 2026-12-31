@@ -1,11 +1,14 @@
+import { ArrowRight, Search, Stethoscope } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowRight, Search, Stethoscope } from "lucide-react";
 import RichText from "../components/rich-text/RichText";
 import {
-  fetchTreatmentCases,
-  type TreatmentCaseRecord,
-  type TreatmentCaseSort,
+    fetchTreatmentDiseaseTypes,
+    fetchTreatmentCases,
+    treatmentDiseaseTypeName,
+    type TreatmentCaseRecord,
+    type TreatmentCaseSort,
+    type TreatmentDiseaseType,
 } from "../services/api/treatmentCasesApi";
 
 const sortOptions: TreatmentCaseSort[] = ["latest", "oldest", "sort_order"];
@@ -13,26 +16,37 @@ const sortOptions: TreatmentCaseSort[] = ["latest", "oldest", "sort_order"];
 export default function TreatmentCasesPage() {
   const { lang = "en" } = useParams();
   const isBangla = lang === "bn";
+  const isArabic = lang === "ar";
   const [search, setSearch] = useState("");
   const [featured, setFeatured] = useState(false);
   const [sort, setSort] = useState<TreatmentCaseSort>("latest");
+  const [diseaseTypeId, setDiseaseTypeId] = useState("");
   const [page, setPage] = useState(1);
   const [cases, setCases] = useState<TreatmentCaseRecord[]>([]);
+  const [diseaseTypes, setDiseaseTypes] = useState<TreatmentDiseaseType[]>([]);
   const [lastPage, setLastPage] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [diseaseTypesLoading, setDiseaseTypesLoading] = useState(true);
   const [error, setError] = useState("");
+  const [diseaseTypesError, setDiseaseTypesError] = useState("");
   const [reload, setReload] = useState(0);
+  const [diseaseTypesReload, setDiseaseTypesReload] = useState(0);
 
   const labels = isBangla
     ? {
-        title: "প্রকাশিত চিকিৎসা কেস",
+        title: "চিকিৎসা বিবরণী",
         intro: "অনুমোদিত চিকিৎসা কেস এবং সংশ্লিষ্ট চিকিৎসকদের তথ্য দেখুন। রোগীর পরিচয় গোপন রাখা হয়।",
         search: "শিরোনাম, সারাংশ বা কেস আইডি দিয়ে খুঁজুন",
         featured: "শুধু ফিচার্ড কেস",
         sort: "সাজান",
+        diseaseFilter: "রোগ",
+        allDiseases: "সব রোগ",
+        loadingDiseaseTypes: "রোগের ধরন লোড হচ্ছে…",
+        diseases: "রোগ",
+        diseaseTypesError: "রোগের ধরন লোড করা যায়নি।",
         loading: "চিকিৎসা কেস লোড হচ্ছে…",
         retry: "আবার চেষ্টা করুন",
-        noCases: "কোনো প্রকাশিত চিকিৎসা কেস পাওয়া যায়নি।",
+        noCases: "কোনো চিকিৎসা বিবরণী পাওয়া যায়নি।",
         error: "চিকিৎসা কেস লোড করা যায়নি।",
         caseId: "কেস আইডি",
         doctors: "চিকিৎসক",
@@ -47,6 +61,11 @@ export default function TreatmentCasesPage() {
         search: "Search by title, summary or case ID",
         featured: "Featured cases only",
         sort: "Sort by",
+        diseaseFilter: "Disease",
+        allDiseases: "All diseases",
+        loadingDiseaseTypes: "Loading diseases…",
+        diseases: "Diseases",
+        diseaseTypesError: "Disease filters could not be loaded.",
         loading: "Loading treatment cases…",
         retry: "Try again",
         noCases: "No published treatment cases are available.",
@@ -58,6 +77,34 @@ export default function TreatmentCasesPage() {
         next: "Next page",
         page: "Page",
       };
+  const localizedLabels = isArabic
+    ? {
+        diseaseFilter: "المرض",
+        allDiseases: "جميع الأمراض",
+        loadingDiseaseTypes: "جارٍ تحميل الأمراض…",
+        diseases: "الأمراض",
+        diseaseTypesError: "تعذر تحميل خيارات الأمراض.",
+      }
+    : labels;
+
+  useEffect(() => {
+    let active = true;
+    fetchTreatmentDiseaseTypes()
+      .then((result) => {
+        if (active) setDiseaseTypes(result);
+      })
+      .catch((requestError: unknown) => {
+        if (!active) return;
+        setDiseaseTypes([]);
+        setDiseaseTypesError(requestError instanceof Error ? requestError.message : labels.diseaseTypesError);
+      })
+      .finally(() => {
+        if (active) setDiseaseTypesLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [diseaseTypesReload, labels.diseaseTypesError]);
 
   useEffect(() => {
     let active = true;
@@ -68,6 +115,7 @@ export default function TreatmentCasesPage() {
         page,
         search,
         featured: featured ? true : undefined,
+        disease_type_id: diseaseTypeId || undefined,
         sort,
         direction: sort === "latest" ? "desc" : "asc",
       })
@@ -90,7 +138,7 @@ export default function TreatmentCasesPage() {
       active = false;
       window.clearTimeout(timer);
     };
-  }, [featured, labels.error, page, reload, search, sort]);
+  }, [diseaseTypeId, featured, labels.error, page, reload, search, sort]);
 
   return (
     <main className="min-h-[60vh] bg-background py-10 text-primary sm:py-14">
@@ -104,7 +152,7 @@ export default function TreatmentCasesPage() {
         </header>
 
         <section id="treatment-case-list" aria-label={labels.title}>
-          <div className="mb-5 grid gap-3 rounded-xl border border-border bg-card p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center">
+          <div className="mb-5 grid gap-3 rounded-xl border border-border bg-card p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:items-center">
             <label className="flex min-h-11 items-center gap-2 rounded-lg border border-input px-3 text-muted-foreground">
               <Search size={17} aria-hidden="true" />
               <span className="sr-only">{labels.search}</span>
@@ -132,6 +180,29 @@ export default function TreatmentCasesPage() {
             </label>
 
             <label className="flex items-center gap-2 text-sm">
+              <span className="sr-only">{localizedLabels.diseaseFilter}</span>
+              <select
+                aria-label={localizedLabels.diseaseFilter}
+                className="min-h-11 w-full rounded-lg border border-input bg-background px-3 text-primary sm:w-auto"
+                value={diseaseTypeId}
+                disabled={diseaseTypesLoading}
+                onChange={(event) => {
+                  setDiseaseTypeId(event.target.value);
+                  setPage(1);
+                }}
+              >
+                <option value="">
+                  {diseaseTypesLoading ? localizedLabels.loadingDiseaseTypes : localizedLabels.allDiseases}
+                </option>
+                {diseaseTypes.map((diseaseType) => (
+                  <option key={diseaseType.id} value={diseaseType.id}>
+                    {treatmentDiseaseTypeName(diseaseType, lang)}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="flex items-center gap-2 text-sm">
               <span>{labels.sort}</span>
               <select
                 className="min-h-11 rounded-lg border border-input bg-background px-3 text-primary"
@@ -151,6 +222,23 @@ export default function TreatmentCasesPage() {
               </select>
             </label>
           </div>
+
+          {diseaseTypesError && (
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-900" role="alert">
+              <p>{diseaseTypesError}</p>
+              <button
+                className="min-h-10 rounded-lg border border-red-300 bg-white px-3 font-bold"
+                type="button"
+                onClick={() => {
+                  setDiseaseTypesLoading(true);
+                  setDiseaseTypesError("");
+                  setDiseaseTypesReload((value) => value + 1);
+                }}
+              >
+                {labels.retry}
+              </button>
+            </div>
+          )}
 
           {loading && (
             <p className="rounded-xl border border-border bg-card p-5 text-muted-foreground" role="status">
@@ -191,6 +279,18 @@ export default function TreatmentCasesPage() {
                         content={item.short_description ?? item.description ?? ""}
                         className="mt-2 flex-1 leading-relaxed text-muted-foreground [&_p]:m-0"
                       />
+                    )}
+                    {item.patient.disease_types.length > 0 && (
+                      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={localizedLabels.diseases}>
+                        {item.patient.disease_types.map((diseaseType) => (
+                          <span
+                            className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground"
+                            key={diseaseType.id}
+                          >
+                            {treatmentDiseaseTypeName(diseaseType, lang)}
+                          </span>
+                        ))}
+                      </div>
                     )}
                     <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
                       <Stethoscope size={16} aria-hidden="true" />

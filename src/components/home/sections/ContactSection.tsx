@@ -28,8 +28,6 @@ export default function ContactSection() {
         <h2 className="my-2 text-4xl font-medium leading-tight text-primary sm:text-5xl [font-family:Georgia,'Noto_Sans_Bengali',serif]" id="home-contact-heading">
           {t("home:pages.contact.title")}
         </h2>
-
-        <p className="max-w-[620px] leading-7 text-muted-foreground">{t("home:pages.contact.notice")}</p>
       </div>
 
       <div className="grid overflow-hidden rounded-2xl border border-border bg-card shadow-lg lg:grid-cols-[1.5fr_.7fr]">

@@ -1,12 +1,12 @@
-import { ampStyles } from "./ampStyles";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import {
-  createSeoMetadata,
-  seoLanguages,
-  seoPageSlugs,
+    createSeoMetadata,
+    seoLanguages,
+    seoPageSlugs,
 } from "../src/seo";
 import type { SiteData } from "../src/types";
+import { ampStyles } from "./ampStyles";
 
 type Language = (typeof seoLanguages)[number];
 type TranslationObject = Record<string, unknown>;
@@ -142,7 +142,7 @@ function renderPageContent(language: Language, route: string): string {
           : "This website version does not collect real payments or confirm donations."}</p>`;
     case "treatment-cases":
       return `<p class="lead">${language === "bn"
-        ? "শুধুমাত্র অনুমোদিত ও প্রকাশিত চিকিৎসা কেসের বেনামী তথ্য এখানে দেখানো হয়। রোগীর পরিচয় ও ব্যক্তিগত চিকিৎসা তথ্য গোপন রাখা হয়।"
+        ? "শুধুমাত্র অনুমোদিত ও চিকিৎসা বিবরণীের বেনামী তথ্য এখানে দেখানো হয়। রোগীর পরিচয় ও ব্যক্তিগত চিকিৎসা তথ্য গোপন রাখা হয়।"
         : "Only approved, published treatment-case information is shown here. Patient identity and private medical information remain confidential."}</p>
         <p><a href="/${language}/treatment-cases">${language === "bn" ? "চিকিৎসা কেস দেখুন" : "Browse treatment cases"}</a></p>`;
     case "privacy":

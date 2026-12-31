@@ -7,6 +7,7 @@ import RichText from "../components/rich-text/RichText";
 import DetailBackButton from "../components/navigation/DetailBackButton";
 import {
   fetchTreatmentCase,
+  treatmentDiseaseTypeName,
   type TreatmentCaseRecord,
 } from "../services/api/treatmentCasesApi";
 
@@ -62,6 +63,8 @@ export default function TreatmentCaseDetailPage() {
         anonymous: "বেনামী রোগী",
         age: "বয়স",
         gender: "লিঙ্গ",
+        diseases: "রোগ",
+        referrerId: "রেফারকারীর আইডি",
         role: "ভূমিকা",
         documents: "সহায়ক নথি",
         images: "চিকিৎসার ছবি",
@@ -83,6 +86,8 @@ export default function TreatmentCaseDetailPage() {
         anonymous: "Anonymous Patient",
         age: "Age",
         gender: "Gender",
+        diseases: lang === "ar" ? "الأمراض" : "Diseases",
+        referrerId: "Referrer ID",
         role: "Role",
         documents: "Supporting documents",
         images: "Treatment images",
@@ -240,7 +245,25 @@ export default function TreatmentCaseDetailPage() {
                     {caseRecord.patient.gender && (
                       <span className="rounded-full bg-secondary px-3 py-1.5 text-sm text-secondary-foreground">{labels.gender}: {caseRecord.patient.gender}</span>
                     )}
+                    {caseRecord.refer_id !== null && (
+                      <span className="rounded-full bg-secondary px-3 py-1.5 text-sm text-secondary-foreground">{labels.referrerId}: {caseRecord.refer_id}</span>
+                    )}
                   </div>
+                  {caseRecord.patient.disease_types.length > 0 && (
+                    <div className="mt-4 border-t border-border pt-4">
+                      <h3 className="text-sm font-bold text-muted-foreground">{labels.diseases}</h3>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {caseRecord.patient.disease_types.map((diseaseType) => (
+                          <span
+                            className="rounded-full bg-secondary px-3 py-1.5 text-sm font-medium text-secondary-foreground"
+                            key={diseaseType.id}
+                          >
+                            {treatmentDiseaseTypeName(diseaseType, lang)}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </section>
 
                 <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">

@@ -9,6 +9,7 @@ import ApiHomeSections from "../components/home/sections/ApiHomeSections";
 import QuickDonationSection from "../components/home/sections/QuickDonationSection";
 import VisionMissionSection from "../components/home/sections/VisionMissionSection";
 import TreatmentCasesHomeSection from "../components/home/sections/TreatmentCasesHomeSection";
+import BmakamAccessSection from "../components/home/sections/BmakamAccessSection";
 import MediaShowcaseSection from "../components/media-showcase/MediaShowcaseSection";
 
 export default function HomePage() {
@@ -34,6 +35,7 @@ export default function HomePage() {
       />
       <ContactSection />
       <GetInvolvedSection prefix={prefix} />
+      <BmakamAccessSection language={lang === "bn" || lang === "ar" ? lang : "en"} />
     </main>
   );
 }
