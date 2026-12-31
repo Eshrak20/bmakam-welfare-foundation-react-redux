@@ -1,10 +1,6 @@
 import { createElement, lazy, type ComponentType } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
-import { DonationDetailPage } from "../pages/DetailPages";
-import HomePage from "../pages/HomePage";
-import SectionEntryDetailPage from "../pages/SectionEntryDetailPage";
-import { PrivacyPage, TermsPage } from "../pages/legal/LegalPages";
 import {
   LanguageHomeRedirect,
   LanguageRedirect,
@@ -12,7 +8,16 @@ import {
   RouterShell,
 } from "./router-components";
 
+const HomePage = lazy(() => import("../pages/HomePage"));
 const DonationPage = lazy(() => import("../pages/DonationPage"));
+const DonationDetailPage = lazy(() => import("../pages/details/pages/DonationDetailPage"));
+const SectionEntryDetailPage = lazy(() => import("../pages/SectionEntryDetailPage"));
+const PrivacyPage = lazy(() =>
+  import("../pages/legal/LegalPages").then((page) => ({ default: page.PrivacyPage })),
+);
+const TermsPage = lazy(() =>
+  import("../pages/legal/LegalPages").then((page) => ({ default: page.TermsPage })),
+);
 const MediaShowcasePage = lazy(() => import("../pages/MediaShowcasePage"));
 const MediaAlbumDetailPage = lazy(
   () => import("../pages/media/MediaAlbumDetailPage")

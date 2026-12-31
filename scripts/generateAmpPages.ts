@@ -15,10 +15,14 @@ type ContentCard = { titleKey: string; descriptionKey: string; status?: string }
 const root = process.cwd();
 const outputDirectory = resolve(root, "dist");
 const homeByLanguage = {} as Record<Language, TranslationObject>;
+const legalByLanguage = {} as Record<Language, TranslationObject>;
 
 for (const language of seoLanguages) {
   homeByLanguage[language] = await readJson(
     resolve(root, `src/i18n/locales/${language}/home.json`),
+  );
+  legalByLanguage[language] = await readJson(
+    resolve(root, `src/i18n/locales/${language}/legal.json`),
   );
 }
 
@@ -30,6 +34,11 @@ const [site, donations] = await Promise.all([
 const commonByLanguage: Record<Language, TranslationObject> = {
   en: await readJson(resolve(root, "src/i18n/locales/en/common.json")),
   bn: await readJson(resolve(root, "src/i18n/locales/bn/common.json")),
+};
+const translationCatalogs = {
+  common: commonByLanguage,
+  home: homeByLanguage,
+  legal: legalByLanguage,
 };
 
 function renderAmpDocument({
@@ -146,18 +155,38 @@ function renderPageContent(language: Language, route: string): string {
         : "Only approved, published treatment-case information is shown here. Patient identity and private medical information remain confidential."}</p>
         <p><a href="/${language}/treatment-cases">${language === "bn" ? "চিকিৎসা কেস দেখুন" : "Browse treatment cases"}</a></p>`;
     case "privacy":
-      return `<p>We do not operate a backend or send submitted form data to B-MAKAM Welfare Foundation in this version.</p>
-        <p>Contact, volunteer, partnership and donation inquiry data is stored only in localStorage in the visitor's browser. Do not submit sensitive financial or payment information.</p>
-        <p>Language preference is stored locally under the key "bmakam_language".</p>
-        <p>Future API integration must use a documented retention policy and appropriate privacy safeguards.</p>`;
+      return renderLegalContent(language, "privacy");
     case "terms":
-      return `<p>Information on this website is provided for general nonprofit awareness and inquiry purposes.</p>
-        <p>Proposed initiatives are not operational facilities and do not represent completed projects or guaranteed services.</p>
-        <p>Healthcare information must not be interpreted as medical advice. Qualified professionals and relevant authorities determine services and approvals.</p>
-        <p>This version does not collect real payments or confirm donations.</p>`;
+      return renderLegalContent(language, "terms");
     default:
       throw new Error(`AMP content is not defined for route: ${route}`);
   }
+}
+
+function renderLegalContent(language: Language, kind: "privacy" | "terms"): string {
+  const key = `legal.${kind}`;
+  const sections = lookupTranslation(language, `${key}.sections`);
+  if (!Array.isArray(sections) || sections.length === 0) {
+    throw new Error(
+      `Invalid ${language} translation "${key}.sections" in ${translationFile(language, key)}: expected a non-empty list`,
+    );
+  }
+
+  return `<p class="lead">${escapeHtml(translate(language, `${key}.subtitle`))}</p>
+    <p>${escapeHtml(translate(language, `${key}.intro`))}</p>
+    ${sections.map((_, index) => {
+      const sectionKey = `${key}.sections.${index}`;
+      const title = escapeHtml(translate(language, `${sectionKey}.title`));
+      const paragraphs = lookupTranslation(language, `${sectionKey}.paragraphs`);
+      if (!Array.isArray(paragraphs) || paragraphs.length === 0) {
+        throw new Error(
+          `Invalid ${language} translation "${sectionKey}.paragraphs" in ${translationFile(language, key)}: expected a non-empty list`,
+        );
+      }
+      return `<section><h2>${title}</h2>${paragraphs.map((_, paragraphIndex) =>
+        `<p>${escapeHtml(translate(language, `${sectionKey}.paragraphs.${paragraphIndex}`))}</p>`,
+      ).join("")}</section>`;
+    }).join("")}`;
 }
 
 function renderCards(language: Language, items: ContentCard[]): string {
@@ -188,20 +217,43 @@ function getPageHeading(language: Language, route: string): string {
 }
 
 function translate(language: Language, key: string): string {
-  let value: unknown = key.startsWith("common.")
-    ? commonByLanguage[language]
-    : homeByLanguage[language];
-  const path = key.startsWith("common.") ? key.slice("common.".length) : key.slice("home.".length);
+  const value = lookupTranslation(language, key);
+  if (typeof value !== "string" || value.trim() === "") {
+    throw new Error(
+      `Invalid ${language} translation "${key}" in ${translationFile(language, key)}: expected non-empty text`,
+    );
+  }
+  return value;
+}
+
+function lookupTranslation(language: Language, key: string): unknown {
+  const namespace = key.startsWith("common.")
+    ? "common"
+    : key.startsWith("legal.")
+      ? "legal"
+      : "home";
+  let value: unknown = translationCatalogs[namespace][language];
+  const path = key.slice(namespace.length + 1);
 
   for (const segment of path.split(".")) {
-    if (typeof value !== "object" || value === null || !(segment in value)) {
-      throw new Error(`Missing ${language} translation: ${key}`);
+    if (typeof value !== "object" || value === null || !Object.hasOwn(value, segment)) {
+      throw new Error(
+        `Missing ${language} translation "${key}" in ${translationFile(language, key)}`,
+      );
     }
     value = (value as Record<string, unknown>)[segment];
   }
 
-  if (typeof value !== "string") throw new Error(`Translation is not text: ${key}`);
   return value;
+}
+
+function translationFile(language: Language, key: string): string {
+  const namespace = key.startsWith("common.")
+    ? "common"
+    : key.startsWith("legal.")
+      ? "legal"
+      : "home";
+  return resolve(root, `src/i18n/locales/${language}/${namespace}.json`);
 }
 
 async function readJson<T>(path: string): Promise<T> {
@@ -216,8 +268,8 @@ function escapeHtml(value: string): string {
     .replace(/>/g, "&gt;");
 }
 
-for (const language of seoLanguages) {
-  for (const slug of seoPageSlugs) {
+const generatedPages = seoLanguages.flatMap((language) =>
+  seoPageSlugs.map((slug) => {
     const route = slug === "home" ? "" : slug;
     const metadata = createSeoMetadata(language, route);
     const pagePath = resolve(outputDirectory, "amp", language, route, "index.html");
@@ -229,7 +281,11 @@ for (const language of seoLanguages) {
       content: renderPageContent(language, route),
     });
 
-    await mkdir(dirname(pagePath), { recursive: true });
-    await writeFile(pagePath, html);
-  }
+    return { pagePath, html };
+  }),
+);
+
+for (const { pagePath, html } of generatedPages) {
+  await mkdir(dirname(pagePath), { recursive: true });
+  await writeFile(pagePath, html);
 }
